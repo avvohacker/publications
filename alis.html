@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Artificial Legal Intelligence Society (ALIS) as an Open, Multi-Sided Platform for Law-as-Computation — CIDE 2025">
+  <title>ALIS: Law-as-Computation — CIDE 2025</title>
+  <style>
+/* CIDE 2025 — Petroleum-Gas University of Ploiești
+   Faculty of Economic Sciences
+   Proceedings Stylesheet */
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;600;700&family=Source+Code+Pro:wght@400&display=swap');
+
+:root {
+  --orange:     #E87722;
+  --orange-dk:  #C5611A;
+  --navy:       #1B2B4B;
+  --navy-lt:    #2C4270;
+  --white:      #FFFFFF;
+  --off-white:  #F7F6F3;
+  --gray-lt:    #EBEBEB;
+  --gray:       #999999;
+  --text:       #222222;
+  --text-sm:    #555555;
+
+  --font-body:  'EB Garamond', Georgia, 'Times New Roman', serif;
+  --font-ui:    'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:  'Source Code Pro', 'Courier New', monospace;
+
+  --max-width:  860px;
+  --col-gutter: 2rem;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text);
+  background: var(--white);
+}
+
+/* ---------- Header / Masthead ---------- */
+.cide-masthead {
+  background: var(--white);
+  border-bottom: 3px solid var(--orange);
+  padding: 1rem 2rem;
+}
+
+.masthead-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.masthead-logo-left,
+.masthead-logo-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--navy);
+  text-align: center;
+  line-height: 1.2;
+  min-width: 90px;
+}
+
+.masthead-logo-left .logo-badge,
+.masthead-logo-right .logo-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.58rem;
+  margin-bottom: 0.35rem;
+  color: var(--navy);
+  text-align: center;
+  line-height: 1.1;
+}
+
+.masthead-logo-right .logo-badge {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.masthead-center {
+  text-align: center;
+  flex: 1;
+}
+
+.masthead-center .cide-title {
+  font-family: var(--font-ui);
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--orange);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.masthead-center .cide-subtitle {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 0.2rem;
+}
+
+/* ---------- Breadcrumb / Nav ---------- */
+.cide-nav {
+  background: var(--navy);
+  padding: 0.5rem 2rem;
+}
+
+.cide-nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.65);
+}
+
+.cide-nav a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+}
+
+.cide-nav a:hover { color: var(--orange); }
+
+.cide-nav .sep { color: rgba(255,255,255,0.3); }
+
+.cide-nav .current { color: var(--white); }
+
+/* ---------- Main content ---------- */
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2.5rem var(--col-gutter) 4rem;
+}
+
+/* ---------- Paper header ---------- */
+.paper-header {
+  border-bottom: 1px solid var(--gray-lt);
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+}
+
+.paper-title {
+  font-family: var(--font-ui);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+
+.paper-authors {
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.paper-affiliations {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--text-sm);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.paper-affiliations a {
+  color: var(--orange);
+  text-decoration: none;
+}
+
+.paper-affiliations a:hover { text-decoration: underline; }
+
+.paper-meta {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: var(--gray);
+  font-style: italic;
+}
+
+/* ---------- Abstract box ---------- */
+.abstract-box {
+  background: var(--off-white);
+  border-left: 4px solid var(--orange);
+  padding: 1.25rem 1.5rem;
+  margin: 1.75rem 0;
+}
+
+.abstract-box .abstract-label {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--orange);
+  margin-bottom: 0.5rem;
+}
+
+.abstract-box p {
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+/* ---------- Keywords ---------- */
+.keywords-block {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--text-sm);
+  margin-bottom: 0.4rem;
+}
+
+.keywords-block strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---------- Sections & headings ---------- */
+section { margin-bottom: 2rem; }
+
+h2 {
+  font-family: var(--font-ui);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 2rem 0 0.75rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--gray-lt);
+}
+
+h3 {
+  font-family: var(--font-ui);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--navy-lt);
+  margin: 1.5rem 0 0.5rem;
+}
+
+h4 {
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 1.2rem 0 0.4rem;
+  font-style: italic;
+}
+
+p { margin-bottom: 0.85rem; }
+
+/* ---------- Tables ---------- */
+.table-wrap {
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+thead {
+  background: var(--navy);
+  color: var(--white);
+}
+
+thead th {
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+tbody tr:nth-child(even) { background: var(--off-white); }
+
+tbody td {
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--gray-lt);
+  vertical-align: top;
+}
+
+tfoot td {
+  padding: 0.5rem 0.8rem;
+  font-style: italic;
+  font-size: 0.78rem;
+  color: var(--text-sm);
+  border-top: 1px solid var(--gray-lt);
+}
+
+.table-caption {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--text-sm);
+  margin-top: 0.4rem;
+  font-style: italic;
+}
+
+/* ---------- Figures & diagrams ---------- */
+.figure-box {
+  background: var(--off-white);
+  border: 1px solid var(--gray-lt);
+  border-radius: 4px;
+  padding: 1.5rem;
+  margin: 1.75rem 0;
+  font-family: var(--font-ui);
+}
+
+.figure-box .figure-caption {
+  font-size: 0.8rem;
+  color: var(--text-sm);
+  font-style: italic;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+/* ALI Stack diagram */
+.ali-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ali-layer {
+  border-radius: 4px;
+  padding: 0.9rem 1.2rem;
+  position: relative;
+}
+
+.ali-layer.application { background: #fce8d8; border-left: 5px solid var(--orange); }
+.ali-layer.governance  { background: #fdf5d8; border-left: 5px solid #D4A017; }
+.ali-layer.service     { background: #d8eaf0; border-left: 5px solid #1A7FA0; }
+.ali-layer.commons     { background: #d8ead8; border-left: 5px solid #2A7A2A; }
+
+.ali-layer-name {
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--navy);
+  margin-bottom: 0.3rem;
+}
+
+.ali-layer-items {
+  font-size: 0.78rem;
+  color: var(--text-sm);
+  margin-bottom: 0.4rem;
+}
+
+.ali-layer-row {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.76rem;
+}
+
+.ali-layer-control, .ali-layer-open {
+  flex: 1;
+}
+
+.ali-layer-control strong { color: #A0320A; }
+.ali-layer-open strong   { color: #1A6A1A; }
+
+.ali-arrow {
+  text-align: center;
+  color: var(--gray);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+/* ---------- Code blocks ---------- */
+pre {
+  background: #1e1e2e;
+  color: #cdd6f4;
+  border-radius: 4px;
+  padding: 1.1rem 1.3rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  margin: 1.2rem 0;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--gray-lt);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+pre code { background: none; padding: 0; font-size: 1em; }
+
+/* ---------- Lists ---------- */
+ul, ol {
+  margin: 0.6rem 0 0.9rem 1.6rem;
+}
+
+li { margin-bottom: 0.3rem; }
+
+/* ---------- Math ---------- */
+.math-block {
+  text-align: center;
+  margin: 1.2rem 0;
+  overflow-x: auto;
+  padding: 0.5rem 0;
+}
+
+/* ---------- References ---------- */
+.references-section h2 { color: var(--navy); }
+
+.ref-list {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-sm);
+}
+
+.ref-list li { margin-bottom: 0.6rem; }
+
+.ref-list a {
+  color: var(--orange);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.ref-list a:hover { text-decoration: underline; }
+
+/* ---------- Note / callout ---------- */
+.note-box {
+  background: #fff8e8;
+  border: 1px solid #f0d080;
+  border-radius: 4px;
+  padding: 0.8rem 1.1rem;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--text-sm);
+  font-style: italic;
+  margin: 1rem 0;
+}
+
+/* ---------- Page footer ---------- */
+.cide-footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.6);
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  padding: 1.5rem 2rem;
+  margin-top: 4rem;
+  line-height: 1.7;
+}
+
+.cide-footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+.cide-footer a:hover { color: var(--orange); }
+
+.cide-footer .isbn {
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+}
+
+/* ---------- Index page ---------- */
+.proceedings-header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-lt) 100%);
+  color: var(--white);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.proceedings-header h1 {
+  font-family: var(--font-ui);
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 0.4rem;
+}
+
+.proceedings-header .conf-name {
+  font-family: var(--font-ui);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--orange);
+  margin-bottom: 0.3rem;
+}
+
+.proceedings-header .conf-sub {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  color: rgba(255,255,255,0.75);
+}
+
+.proceedings-header .conf-meta {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.5);
+  margin-top: 0.5rem;
+}
+
+.papers-grid {
+  max-width: var(--max-width);
+  margin: 3rem auto;
+  padding: 0 var(--col-gutter);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.paper-card {
+  border: 1px solid var(--gray-lt);
+  border-radius: 6px;
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 1.25rem;
+  align-items: start;
+  transition: box-shadow 0.2s, border-color 0.2s;
+  text-decoration: none;
+  color: inherit;
+}
+
+.paper-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.09);
+  border-color: var(--orange);
+}
+
+.paper-card-num {
+  font-family: var(--font-ui);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--orange);
+  opacity: 0.3;
+  line-height: 1;
+  padding-top: 0.2rem;
+}
+
+.paper-card-title {
+  font-family: var(--font-ui);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+  margin-bottom: 0.4rem;
+}
+
+.paper-card-authors {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--text-sm);
+  margin-bottom: 0.35rem;
+}
+
+.paper-card-abstract {
+  font-size: 0.88rem;
+  color: var(--text-sm);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.paper-card-pages {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  color: var(--gray);
+  margin-top: 0.4rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .masthead-inner { flex-direction: column; text-align: center; }
+  .masthead-logo-left, .masthead-logo-right { display: none; }
+  .masthead-center .cide-title { font-size: 2rem; }
+  main { padding: 1.5rem 1rem 3rem; }
+  .paper-title { font-size: 1.35rem; }
+  .ali-layer-row { flex-direction: column; gap: 0.3rem; }
+}
+
+
+
+</style>
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+      options: { skipHtmlTags: ['script','noscript','style','textarea'] }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+</head>
+<body>
+
+<header class="cide-masthead">
+  <div class="masthead-inner">
+    <div class="masthead-logo-left">
+      <div class="logo-badge">UPG<br>Ploiești</div>
+      Petroleum-Gas<br>University of Ploiești<br>Faculty of Economic Sciences
+    </div>
+    <div class="masthead-center">
+      <div class="cide-title">CIDE 2025</div>
+      <div class="cide-subtitle">4<sup>th</sup> International Conference · Creativity and Innovation in Digital Economy</div>
+    </div>
+    <div class="masthead-logo-right">
+      <div class="logo-badge">IDE<br>FES</div>
+      Faculty of<br>Economic Sciences<br>Proceedings
+    </div>
+  </div>
+</header>
+
+<nav class="cide-nav">
+  <div class="cide-nav-inner">
+    <a href="index.html">Proceedings</a>
+    <span class="sep">›</span>
+    <span class="current">ALIS: Law-as-Computation</span>
+  </div>
+</nav>
+
+<main>
+
+  <div class="paper-header">
+    <h1 class="paper-title">The Artificial Legal Intelligence Society (ALIS) as an Open, Multi-Sided Platform for Law-as-Computation</h1>
+
+    <div class="paper-authors">
+      Daniele Allega<sup>1*</sup>, Guglielmo Puzio<sup>2</sup>, Gabriele Rizzo<sup>3</sup>
+    </div>
+
+    <div class="paper-affiliations">
+      <sup>1</sup> Mercatorum University, Piazza Mattei 10, 00186 Roma RM, Italy<br>
+      <a href="https://orcid.org/0009-0006-5359-6102">orcid.org/0009-0006-5359-6102</a> ·
+      <a href="mailto:dallega@luiss.it">dallega@luiss.it</a> · <a href="mailto:daniele.allega@studenti.unimercatorum.it">daniele.allega@studenti.unimercatorum.it</a><br><br>
+      <sup>2</sup> Independent Student, LUISS "Guido Carli" University, Viale Romania 32, 00197 Roma RM, Italy<br>
+      <a href="https://orcid.org/0009-0001-4366-2632">orcid.org/0009-0001-4366-2632</a> ·
+      <a href="mailto:guglielmo.puzio@studenti.luiss.it">guglielmo.puzio@studenti.luiss.it</a><br><br>
+      <sup>3</sup> Independent Student, LUISS "Guido Carli" University, Viale Romania 32, 00197 Roma RM, Italy<br>
+      <a href="https://orcid.org/0009-0002-3388-9961">orcid.org/0009-0002-3388-9961</a> ·
+      <a href="mailto:gabriele.rizzo@studenti.luiss.it">gabriele.rizzo@studenti.luiss.it</a><br><br>
+      <em>* Corresponding author</em>
+    </div>
+
+    <div class="abstract-box">
+      <div class="abstract-label">Abstract</div>
+      <p>The deployment of artificial intelligence in legal domains has produced a distinctive power configuration: the emergence of a techno-legal aristocracy that concentrates influence at the intersection of technical capability and legal authority. This paper examines how platform dynamics in legal AI simultaneously promise democratization while enabling new forms of knowledge enclosure. We argue that existing approaches to legal technology development replicate and reinforce aristocratic structures through what we term <em>selective permeability</em>, the strategic control of access points that determines who can participate in law-as-computation and on what terms. Drawing on platform economics, techno-feudalism scholarship, and legal epistemology, we introduce the Artificial Legal Intelligence (ALI) Society (ALIS) as a design framework for community-governed infrastructure that reconceptualizes legal work as computable argumentation. The ALIS Framework addresses fundamental challenges through a four-layer architecture: a Commons Layer providing open ontologies and argument schemas as foundational infrastructure; a Service Layer delivering explainable inference through standardized APIs; a Governance Layer implementing transparency mechanisms and safety protocols; and an Application Layer enabling differentiated private offerings built on shared foundations. Rather than applying technology to law or regulating technology through law, the ALI Society proposes developing a new integrated language that transcends both the legal and technical vernaculars while remaining accountable to both domains.</p>
+    </div>
+
+    <div class="keywords-block">
+      <strong>Keywords:</strong> Legal Technology; Platform Economics; Techno-Feudalism; Knowledge Governance; Artificial Legal Intelligence; Design-Science Research
+    </div>
+    <div class="keywords-block">
+      <strong>JEL Classification:</strong> K00; L86; O33; D71; M15
+    </div>
+    <div class="paper-meta" style="margin-top:0.5rem">
+      pp. 66–75 · CIDE 2025 Proceedings · ISBN 978-973-719-956-0
+    </div>
+    <div class="note-box" style="margin-top:0.75rem">
+      <strong>Note:</strong> A prior version of this abstract is available in the references (Allega, 2025).
+    </div>
+  </div>
+
+  <!-- Section 1 -->
+  <section>
+    <h2>1. Introduction</h2>
+    <p>The deployment of artificial intelligence in legal contexts has exposed a fundamental tension. Powerful language models promise to democratize access to legal knowledge, reducing barriers that have historically concentrated expertise within professional guilds (Susskind, 2017; Remus &amp; Levy, 2017). Yet the infrastructure required to deliver these capabilities — computational resources, training data, domain expertise, and regulatory approval — creates new dependencies that may relocate rather than eliminate concentrations of power (Pasquale, 2015).</p>
+    <p>The current landscape of legal AI is characterized by fragmentation and opacity. Isolated point solutions optimize single tasks without establishing shared, auditable foundations (Surden, 2014). Each vendor constructs proprietary knowledge representations, creating interoperability barriers and vendor lock-in that limit AI's transformative potential in legal practice (Hildebrandt, 2018). The technical complexity of these systems renders them inaccessible to the legal professionals who must ultimately take responsibility for their outputs, widening the gap between those who build legal AI systems and those who use them (Flood, 2019).</p>
+    <p>We identify this configuration as the emergence of a <strong>techno-legal aristocracy</strong> — a power structure formed through the convergence of traditional legal authority and contemporary technical capability. This aristocracy operates through what we term <em>selective permeability</em>: the strategic management of access points that determines who can participate in law-as-computation and under what conditions. Understanding this dynamic requires situating legal AI within broader scholarly conversations about platform economics (Parker et al., 2016; Constantinides et al., 2018) and what Varoufakis (2023) has termed techno-feudalism.</p>
+    <p>Against this background, we introduce the Artificial Legal Intelligence (ALI) Society (ALIS) as a design framework for community-governed platform infrastructure (Allega, 2025). The ALIS Framework does not claim to resolve the tensions inherent in knowledge commoditization; indeed, as we have argued elsewhere (Allega &amp; Puzio, 2025a), such resolution may be structurally impossible. Rather, it proposes architectural and governance mechanisms designed to make these tensions visible, contestable, and subject to collective deliberation.</p>
+    <p>Our methodology follows design-science research principles (Hevner et al., 2004) combined with platform-ecosystem analysis (Kretschmer et al., 2022). We construct specific artifacts — schemas, protocols, and governance templates — then evaluate them against explicit utility criteria encompassing interoperability, auditability, safety, and maintainability.</p>
+  </section>
+
+  <!-- Section 2 -->
+  <section>
+    <h2>2. Theoretical Background</h2>
+
+    <h3>2.1 The Techno-Legal Aristocracy</h3>
+    <p>The concept of aristocracy invokes hereditary privilege and power concentration through self-reproducing mechanisms. In legal technology, we observe an analogous dynamic: the emergence of a new elite defined not by bloodline but by the capacity to operate simultaneously in legal and technical registers.</p>
+    <p>The asymmetry is structural. The technical aristocracy — comprising major technology platforms, AI laboratories, and the specialized talent they command — has demonstrated remarkable capacity to absorb other professional aristocracies. Medicine has witnessed technological incursions into diagnostics and drug discovery; finance has been transformed by algorithmic trading and platform-mediated lending (Sundararajan, 2016); academics find knowledge production increasingly dependent on proprietary computational infrastructure.</p>
+    <p>The legal profession presents a distinctive case. Unlike medicine or finance, law possesses peculiar institutional embeddedness: legal authority is a constitutive feature of the state apparatus itself (Abbott, 1988). This provides the legal aristocracy with defensive resources unavailable to other professions — the capacity to regulate, license, and define legitimate practice boundaries. Yet legal systems require information infrastructure; legal practice depends on document management, research databases, and increasingly on predictive analytics. The legal aristocracy cannot refuse engagement with the technical aristocracy without sacrificing efficiency gains that competitors will capture.</p>
+    <p>What emerges is a marriage of convenience conducted in the only language both parties reliably share: money. Commercial transactions mediate the relationship but do not produce mutual understanding. Legal professionals may use AI tools without comprehending their technical foundations; engineers may build legal applications without grasping the epistemic requirements of legal reasoning. The resulting systems may function commercially while failing epistemically.</p>
+
+    <h3>2.2 Platform Dynamics and Techno-Feudalism</h3>
+    <p>The techno-feudalism thesis holds that contemporary digital platforms create new forms of economic extraction paralleling feudal rent-seeking more closely than market competition (Varoufakis, 2023; Durand, 2020). Platform owners extract value through control of essential infrastructure — the digital equivalent of controlling land or trade routes. Zuboff's (2019) analysis of surveillance capitalism emphasizes how platforms extract behavioral data and transform it into prediction products, with concerning implications for legal AI systems trained on attorney work products and client communications.</p>
+    <p>Platform economics scholarship identifies several power-concentrating mechanisms (Srnicek, 2017; Parker et al., 2016). Network effects create winner-take-all dynamics; data feedback loops reinforce early-mover advantages; switching costs lock users into chosen platforms (Tilson et al., 2013; Eaton et al., 2015). Legal AI platforms exhibit all these dynamics while adding domain-specific complications: legal knowledge varies by jurisdiction, practice area, and interpretive tradition, creating opportunities for specialization strategies while professional and regulatory constraints reinforce the techno-legal aristocracy configuration.</p>
+
+    <h3>2.3 The Knowledge Commoditization Paradox</h3>
+    <p>Underlying the techno-legal aristocracy is the knowledge commoditization paradox (Allega &amp; Puzio, 2025a): the simultaneous necessity and impossibility of reducing complex organizational knowledge to tradable computational representations. Law operates through what Hart (1961) identified as a constitutive duality: abstract principles providing interpretive scaffolding and concrete rules governing specific situations. Competent legal reasoning requires navigating between these levels through multiple methodologies embodying distinct epistemological commitments (Allega &amp; Puzio, 2025b). Generic large language models, trained on undifferentiated corpora, collapse this epistemic structure into statistical patterns producing linguistically fluent but legally unfounded outputs.</p>
+    <p>The process of semantic vectorization introduces what we term <em>semantic entropy</em>: progressive degradation of contextual information through successive abstraction layers. Arrow's (1962) foundational analysis identified the information paradox — buyers cannot assess value without consuming information — while digital reproduction exhibits near-zero marginal costs. Yet creating high-quality legal knowledge representations requires substantial domain expertise, computational resources, and iterative refinement. Organizations face a dilemma: oversimplified representations failing to capture domain complexity, or elaborate encoding schemes reintroducing the transaction costs digitalization was meant to eliminate.</p>
+
+    <h3>2.4 Legal Epistemology and Computational Representation</h3>
+    <p>Legal reasoning possesses characteristics complicating computational representation beyond general knowledge management challenges. Dworkin (1986) argued that law operates as an interpretive enterprise where legal propositions derive truth conditions from constructive interpretation of legal practice as a whole. Alexy's (2002) theory formalizes this process, identifying rational discourse rules distinguishing valid from invalid legal arguments. A legal AI generating conclusions without exposing supporting reasoning violates basic legal epistemology requirements, regardless of correctness.</p>
+    <p>Moreover, legal systems exhibit what Luhmann (1993) characterized as operational closure combined with cognitive openness. Law determines validity through internal operations while remaining cognitively open to other social systems. Legal AI systems cannot simply import external accuracy or efficiency standards; they must operate according to criteria law itself recognizes as legitimate. Recent developments demonstrate that AI systems can achieve remarkable performance on legal examinations (Katz et al., 2024), yet such metrics capture only a fraction of what constitutes competent legal reasoning.</p>
+  </section>
+
+  <!-- Section 3 -->
+  <section>
+    <h2>3. The ALI Society Framework</h2>
+
+    <h3>3.1 Design Philosophy: Integration, Not Translation</h3>
+    <p>The ALI Society represents a design framework for community-governed platform infrastructure addressing the challenges identified above. The framework emerges from a specific diagnosis: the techno-legal aristocracy operates through the absence of a shared language adequate to law-as-computation demands.</p>
+    <p>One response would be translation: training specialists to render legal concepts in technical terms and vice versa. But translation preserves language separateness; the translator remains external to both domains. The ALI Society proposes instead <strong>integration</strong>: developing a new language — conceptual, computational, and institutional — incorporating elements of both legal and technical reasoning while reducible to neither. This integrative aspiration draws on insights from network-based social production (Benkler, 2006; Castells, 2015) and emerging practices in online dispute resolution (Katsh &amp; Rabinovich-Einy, 2017).</p>
+
+    <h3>3.2 The Four-Layer Architecture</h3>
+    <p>The following diagram represents the four-layer architecture of the ALI Society framework. Note that the Application Layer appears at the top and the Commons Layer at the bottom, in coherence with technical stack conventions.</p>
+
+    <div class="figure-box">
+      <div class="ali-stack">
+        <div class="ali-layer application">
+          <div class="ali-layer-name">Application Layer</div>
+          <div class="ali-layer-items">Third-Party Applications · Custom Workflows · Professional Services</div>
+          <div class="ali-layer-row">
+            <div class="ali-layer-control"><strong>CONTROL:</strong> Proprietary enhancements, curated datasets, professional warranties</div>
+            <div class="ali-layer-open"><strong>OPENNESS:</strong> Permissive building on shared infrastructure, interoperability standards</div>
+          </div>
+        </div>
+        <div class="ali-arrow">▲ ▼</div>
+        <div class="ali-layer governance">
+          <div class="ali-layer-name">Governance Layer</div>
+          <div class="ali-layer-items">Transparency Charter · Safety Review Board · RLCF Mechanisms · Contributor Agreements</div>
+          <div class="ali-layer-row">
+            <div class="ali-layer-control"><strong>CONTROL:</strong> Participation criteria, expertise filtering, safety review authority</div>
+            <div class="ali-layer-open"><strong>OPENNESS:</strong> Visible processes, public deliberation records, auditable decisions</div>
+          </div>
+        </div>
+        <div class="ali-arrow">▲ ▼</div>
+        <div class="ali-layer service">
+          <div class="ali-layer-name">Service Layer</div>
+          <div class="ali-layer-items">Retrieval APIs · Verification Services · Reasoning Engine · Risk Assessment · Safety Gates</div>
+          <div class="ali-layer-row">
+            <div class="ali-layer-control"><strong>CONTROL:</strong> Authentication required, abuse monitoring, rate limiting, policy routing</div>
+            <div class="ali-layer-open"><strong>OPENNESS:</strong> Public API documentation, explainable outputs, provenance tracking</div>
+          </div>
+        </div>
+        <div class="ali-arrow">▲ ▼</div>
+        <div class="ali-layer commons">
+          <div class="ali-layer-name">Commons Layer</div>
+          <div class="ali-layer-items">Legal Knowledge Graph · Open Ontologies · Citation Graphs · Argument Tree Schemas</div>
+          <div class="ali-layer-row">
+            <div class="ali-layer-control"><strong>CONTROL:</strong> Curation standards, validation requirements, change review processes</div>
+            <div class="ali-layer-open"><strong>OPENNESS:</strong> CC-licensed schemas, full version histories, unrestricted inspection and use</div>
+          </div>
+        </div>
+      </div>
+      <div class="figure-caption">Figure 1. The ALI Stack Architecture. The Commons Layer (bottom) provides maximally open foundational infrastructure, while upper layers implement progressively selective permeability.</div>
+    </div>
+
+    <p>The <strong>Commons Layer</strong> provides foundational infrastructure: open ontologies mapping legal concepts across jurisdictions; citation graphs tracing authority connections; and argument-tree schemas representing legal reasoning structure in machine-processable form. These assets are designed as non-rival public goods.</p>
+    <p>The Legal Knowledge Graph (LKG) represents the most substantial component. The LKG is designed as a labeled directed graph \(G=(V,E,\lambda,\tau)\) where \(V\) represents legal entities, \(E\) represents typed relationships, \(\lambda\) assigns node types, and \(\tau\) assigns temporal validity. Node types include normative entities, conceptual entities, jurisprudential entities, and doctrinal entities. Temporal versioning enables queries at specific points, supporting both synchronic and diachronic analysis.</p>
+    <p>Argument Trees capture legal reasoning's fundamentally argumentative structure — claims, warrants, evidence, and counter-arguments as first-class computational objects — enabling automated reasoning support, transparency, and learning.</p>
+    <p>The <strong>Service Layer</strong> delivers computational capabilities through standardized APIs: retrieval (semantic search with citation-based ranking), verification (checking claims against authoritative sources), reasoning (inference with provenance tracking), and risk assessment. Outputs must expose supporting reasoning, not merely provide answers. Safety Gates implement data minimization, redaction, and policy-based routing.</p>
+    <p>The <strong>Governance Layer</strong> addresses legitimacy: by what authority are platform decisions made? A Transparency Charter establishes information disclosure principles. Contributor Agreements specify terms for Commons Layer contributions. Safety Review processes evaluate new services against risk criteria. The Governance Layer incorporates RLCF mechanisms (Allega &amp; Puzio, 2025c): dynamic authority scoring weighting contributions by demonstrated competence, uncertainty-preserving aggregation maintaining legitimate disagreement, and Devil's Advocate mechanisms challenging emerging orthodoxies.</p>
+    <p>The <strong>Application Layer</strong> enables differentiated private offerings built on shared foundations. Third-party developers add proprietary value through specialized expertise, curated datasets, custom workflows, or professional warranties.</p>
+  </section>
+
+  <!-- Section 4 -->
+  <section>
+    <h2>4. Governance Mechanisms</h2>
+
+    <h3>4.1 Selective Permeability as Design Principle</h3>
+    <p>Platform governance faces fundamental tension: excessive openness enables exploitation; excessive control replicates aristocratic concentrations. The ALIS framework reverses the use of selective permeability, transforming it from a closure mechanism to a governance tool.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Layer</th><th>Openness Mechanisms</th><th>Control Mechanisms</th><th>Design Rationale</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Commons</strong></td>
+            <td>Open ontologies under CC licenses; public citation graphs; full version histories; unrestricted inspection, use, and criticism of all schemas and argument structures</td>
+            <td>Curation standards enforced by community review; validation requirements; formal change review processes before integration</td>
+            <td>Maximize positive externalities from shared knowledge infrastructure while maintaining quality through peer validation; foundational assets as non-rival public goods</td>
+          </tr>
+          <tr>
+            <td><strong>Service</strong></td>
+            <td>Publicly documented APIs; explainable outputs with full provenance tracking; standardized interfaces enabling interoperability</td>
+            <td>Authentication required for access; abuse monitoring and rate limiting; Safety Gates implementing data minimization, PII redaction, policy-based routing</td>
+            <td>Enable broad access to computational capabilities while preventing misuse; ensure accountability through explainability; protect sensitive data</td>
+          </tr>
+          <tr>
+            <td><strong>Governance</strong></td>
+            <td>Visible governance processes; public deliberation records; auditable decision trails; published Transparency Charter and Contributor Agreements</td>
+            <td>Participation criteria filtering for expertise and good faith; Safety Review Board authority to block deployments; dynamic authority scoring (RLCF)</td>
+            <td>Balance transparency with deliberative integrity; resist capture by dominant interests; ensure governance evolves through community learning</td>
+          </tr>
+          <tr>
+            <td><strong>Application</strong></td>
+            <td>Permissive building on shared infrastructure; standardized interoperability requirements; freedom to innovate within safety constraints</td>
+            <td>Proprietary enhancements remain private; curated datasets under commercial terms; professional warranties and liability structures</td>
+            <td>Enable commercial sustainability and innovation incentives; maintain clear distinction between verified commons and proprietary interpretations</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-caption">Table 1. Distribution of openness and control mechanisms across the four layers of the ALIS Framework.</p>
+
+    <h3>4.2 Authority and Expertise Recognition</h3>
+    <p>Traditional professional guilds establish authority through credentialing systems providing prima facie competence indicators (Noordegraaf, 2015). Platform governance must address expertise recognition without relying solely on such credentials, which may exclude relevant knowledge holders.</p>
+    <p>The ALIS Framework implements dynamic authority scoring (Allega &amp; Puzio, 2025c). Authority scores combine baseline credentials with track record metrics and recent performance indicators. Authority is domain-specific. The formula</p>
+    <div class="math-block">\[ A(t) = \alpha \cdot B + \beta \cdot T(t-1) + \gamma \cdot P(t) \]</div>
+    <p>weights these components emphasizing demonstrated competence over formal credentials, creating pathways for expertise recognition not dependent on existing power structures.</p>
+
+    <h3>4.3 Preserving Epistemic Plurality</h3>
+    <p>Legal domains frequently exhibit legitimate disagreement reflecting different but defensible views about legal authority's nature and sources. The ALIS Framework implements uncertainty-preserving aggregation mechanisms that maintain plurality. When expert contributors disagree beyond threshold levels (measured by normalized Shannon entropy), the system preserves structured disagreement representations. Users receive not the answer but a map of competing answers, supporting arguments, and relative standing.</p>
+    <p>The Devil's Advocate system ensures dominant views face systematic challenge, operationalizing Alexy's (2002) discourse-theoretic requirements: all claims must be challengeable, and determining which argument prevails requires seriously entertaining alternatives.</p>
+
+    <h3>4.4 Transparency and Auditability</h3>
+    <p>Current legal AI system opacity fundamentally conflicts with legal accountability requirements. The ALIS Framework implements comprehensive audit mechanisms ensuring every output can be traced to informational sources and reasoning steps. Audit Logs preserve complete operation records supporting both reproducibility and external review. The design target is end-to-end transparency: given any query, the system produces not merely an answer but a linked evidence bundle and traversable argument tree enabling human verification.</p>
+  </section>
+
+  <!-- Section 5 -->
+  <section>
+    <h2>5. Discussion</h2>
+
+    <h3>5.1 Implications for Legal Practice and Education</h3>
+    <p>The ALIS Framework would alter relationships between legal professionals and computational tools. Current AI systems position lawyers as consumers of externally-developed capabilities. The ALIS Framework positions legal professionals as contributors to shared infrastructure whose development they influence and whose operations they can inspect and contest (Hänninen et al., 2018).</p>
+    <p>This repositioning has educational implications. If law-as-computation becomes recognized practice, legal education must prepare students for critical engagement. The framework's transparency features — particularly Argument Tree representations — provide pedagogical resources: students can examine computational legal reasoning representations, identify limitations, and develop skills for working with AI systems as collaborators rather than oracles.</p>
+    <p>Access-to-justice implications are significant. Legal services remain expensive and unevenly distributed. The open Commons Layer could support low-cost legal information services, extending basic legal awareness to underserved populations while navigating unauthorized practice concerns.</p>
+
+    <h3>5.2 Implications for AI Governance</h3>
+    <p>The ALIS Framework contributes to AI governance conversations by demonstrating how domain-specific requirements can be built into technical architecture. Much AI governance discussion focuses on general-purpose systems and horizontal regulations; the ALIS Framework illustrates vertical governance — mechanisms tailored to particular domain epistemologies and institutional contexts.</p>
+    <p>The framework's alignment with emerging regulatory requirements, particularly the EU AI Act's provisions for high-risk systems, is by design. The audit logs, explainability features, and governance mechanisms respond directly to transparency, human oversight, and technical robustness requirements. By separating commons from applications, implementing dynamic rather than hereditary authority, and preserving rather than collapsing plurality, the framework attempts to capture platform organization efficiency benefits while avoiding concentration pathologies.</p>
+
+    <h3>5.3 Limitations and Future Research</h3>
+    <p>This paper presents a design framework, not an implemented system. Future research should include sandboxed trials, user studies examining practitioner interactions, and longitudinal governance mechanism assessments. Several design questions remain open: authority scoring parameters require empirical calibration; uncertainty thresholds must balance informativeness against confusion; Safety Review Board criteria need detailed specification.</p>
+    <p>Jurisdictional scope presents both challenge and opportunity. Implementation will necessarily begin within specific jurisdictions — the Italian legal system provides our initial reference point. Cross-jurisdictional extension represents a substantial future research agenda.</p>
+    <p>Economic sustainability remains uncertain. The framework assumes Commons Layer funding through non-commercial sources while Application Layer revenues sustain private development. Alternative models — cooperative ownership, data trusts, hybrid licensing — deserve exploration.</p>
+  </section>
+
+  <!-- Section 6 -->
+  <section>
+    <h2>6. Conclusion</h2>
+    <p>This paper has examined the emergence of a techno-legal aristocracy at the intersection of legal authority and technical capability and proposed the ALI Society framework as a design response. The analysis identified how platform dynamics in legal AI simultaneously promise democratization and enable new concentrations; characterized this configuration through selective permeability and the knowledge commoditization paradox; and developed an architectural framework intended to navigate resulting tensions.</p>
+    <p>The ALIS Framework's four-layer architecture — Commons, Service, Governance, and Application layers — operationalizes a particular vision: publicly funded and openly accessible at foundational levels, commercially vibrant at application levels, with governance mechanisms maintaining accountability while enabling evolution. Whether this vision is achievable depends on factors beyond architectural design — political will, institutional capacity, market dynamics, and community choices.</p>
+    <p>Trustworthy AI in legal domains requires not merely applying technical capabilities to legal problems nor regulating technical systems through legal mechanisms but developing integrated forms of reasoning and practice honoring commitments from both domains. The ALI Society framework is an attempt to specify what such integration might look like architecturally and institutionally. It offers not a solution but a proposal — a structured starting point for community deliberation determining how law and computation will shape each other in coming years.</p>
+    <p>Our contribution lies in demonstrating that identified tensions — between openness and control, expertise and accessibility, efficiency and integrity — are navigable through deliberate design, even if not definitively resolvable. The techno-legal aristocracy is not inevitable; it is a particular configuration emerging from particular choices. Different choices, embodied in different architectures, governance mechanisms, and institutional arrangements, can yield different configurations.</p>
+  </section>
+
+  <!-- References -->
+  <section class="references-section">
+    <h2>References</h2>
+    <ol class="ref-list">
+      <li>Abbott, A. (1988). <em>The system of professions: An essay on the division of expert labor.</em> University of Chicago Press. <a href="https://doi.org/10.7208/chicago/9780226189666.001.0001">doi:10.7208/chicago/9780226189666.001.0001</a></li>
+      <li>Alexy, R. (2002). <em>A theory of constitutional rights.</em> Oxford University Press.</li>
+      <li>Allega, D. (2025). The artificial legal intelligence society as an open, multi-sided platform for law-as-computation. In M. Panait et al. (Eds.), <em>Creativity and Innovation in Digital Economy: Book of Abstracts</em> (pp. 136–138). Petroleum-Gas University of Ploiești Publishing House. ISSN: 2971-9798</li>
+      <li>Allega, D., &amp; Puzio, G. (2025a). The knowledge commoditization paradox. In M. Panait et al. (Eds.), <em>Creativity and Innovation in Digital Economy: Book of Abstracts</em> (pp. 66–68). Petroleum-Gas University of Ploiești Publishing House.</li>
+      <li>Allega, D., &amp; Puzio, G. (2025b). MERL-T: A multi-expert architecture for trustworthy artificial legal intelligence. In M. Panait et al. (Eds.), <em>Creativity and Innovation in Digital Economy: Book of Abstracts</em> (pp. 170–171). Petroleum-Gas University of Ploiești Publishing House.</li>
+      <li>Allega, D., &amp; Puzio, G. (2025c). Reinforcement learning from community feedback (RLCF). In M. Panait et al. (Eds.), <em>Creativity and Innovation in Digital Economy: Book of Abstracts</em> (pp. 92–94). Petroleum-Gas University of Ploiești Publishing House.</li>
+      <li>Arrow, K. J. (1962). Economic welfare and the allocation of resources for invention. In <em>The rate and direction of inventive activity</em> (pp. 609–626). Princeton University Press. <a href="https://doi.org/10.1515/9781400879762-024">doi:10.1515/9781400879762-024</a></li>
+      <li>Benkler, Y. (2006). <em>The wealth of networks.</em> Yale University Press.</li>
+      <li>Castells, M. (2015). <em>Networks of outrage and hope</em> (2nd ed.). Polity Press.</li>
+      <li>Constantinides, P., Henfridsson, O., &amp; Parker, G. G. (2018). Platforms and infrastructures in the digital age. <em>Information Systems Research, 29</em>(2), 381–400. <a href="https://doi.org/10.1287/isre.2018.0794">doi:10.1287/isre.2018.0794</a></li>
+      <li>Durand, C. (2020). <em>Techno-féodalisme: Critique de l'économie numérique.</em> Zones.</li>
+      <li>Dworkin, R. (1986). <em>Law's empire.</em> Harvard University Press.</li>
+      <li>Eaton, B., Elaluf-Calderwood, S., Sørensen, C., &amp; Yoo, Y. (2015). Distributed tuning of boundary resources. <em>MIS Quarterly, 39</em>(1), 217–243. <a href="https://doi.org/10.25300/MISQ/2015/39.1.10">doi:10.25300/MISQ/2015/39.1.10</a></li>
+      <li>Flood, J. A. (2019). Legal professionals of the future. In M. DeStefano &amp; G. Dobrauz-Saldapenna (Eds.), <em>New suits: Appetite for disruption in the legal world.</em> Stämpfli Verlag.</li>
+      <li>Hänninen, M., Rusanen, O., &amp; Paavola, L. (2018). Creating the foundation for a functioning internal platform. In A. Smedlund et al. (Eds.), <em>Collaborative value co-creation in the platform economy</em> (pp. 147–165). Springer. <a href="https://doi.org/10.1007/978-981-10-8956-5_8">doi:10.1007/978-981-10-8956-5_8</a></li>
+      <li>Hart, H. L. A. (1961). <em>The concept of law.</em> Oxford University Press.</li>
+      <li>Hevner, A. R., March, S. T., Park, J., &amp; Ram, S. (2004). Design science in information systems research. <em>MIS Quarterly, 28</em>(1), 75–105. <a href="https://doi.org/10.2307/25148625">doi:10.2307/25148625</a></li>
+      <li>Hildebrandt, M. (2018). Law as computation in the era of artificial legal intelligence. <em>University of Toronto Law Journal, 68</em>(S1), 12–35. <a href="https://doi.org/10.3138/utlj.2017-0044">doi:10.3138/utlj.2017-0044</a></li>
+      <li>Katsh, E., &amp; Rabinovich-Einy, O. (2017). <em>Digital justice: Technology and the Internet of disputes.</em> Oxford University Press. <a href="https://doi.org/10.1093/acprof:oso/9780190464585.001.0001">doi:10.1093/acprof:oso/9780190464585.001.0001</a></li>
+      <li>Katz, D. M., Bommarito, M. J., Gao, S., &amp; Arredondo, P. (2024). GPT-4 passes the bar exam. <em>Philosophical Transactions of the Royal Society A, 382</em>(2270), 20230254. <a href="https://doi.org/10.1098/rsta.2023.0254">doi:10.1098/rsta.2023.0254</a></li>
+      <li>Kretschmer, T., Leiponen, A., Schilling, M. A., &amp; Vasudeva, G. (2022). Platform ecosystems as meta-organizations. <em>Strategic Management Journal, 43</em>(3), 405–424. <a href="https://doi.org/10.1002/smj.3250">doi:10.1002/smj.3250</a></li>
+      <li>Luhmann, N. (1993). <em>Das Recht der Gesellschaft.</em> Suhrkamp.</li>
+      <li>Noordegraaf, M. (2015). Hybrid professionalism and beyond. <em>Journal of Professions and Organization, 2</em>(2), 187–206. <a href="https://doi.org/10.1093/jpo/jov002">doi:10.1093/jpo/jov002</a></li>
+      <li>Parker, G. G., Van Alstyne, M. W., &amp; Choudary, S. P. (2016). <em>Platform revolution.</em> W. W. Norton &amp; Company.</li>
+      <li>Pasquale, F. (2015). <em>The black box society.</em> Harvard University Press. <a href="https://doi.org/10.4159/harvard.9780674736061">doi:10.4159/harvard.9780674736061</a></li>
+      <li>Remus, D., &amp; Levy, F. (2017). Can robots be lawyers? <em>Georgetown Journal of Legal Ethics, 30</em>(3), 501–558.</li>
+      <li>Srnicek, N. (2017). <em>Platform capitalism.</em> Polity Press.</li>
+      <li>Sundararajan, A. (2016). <em>The sharing economy.</em> MIT Press.</li>
+      <li>Surden, H. (2014). Machine learning and law. <em>Washington Law Review, 89</em>(1), 87–115.</li>
+      <li>Susskind, R. (2017). <em>Tomorrow's lawyers</em> (2nd ed.). Oxford University Press.</li>
+      <li>Tilson, D., Sørensen, C., &amp; Lyytinen, K. (2013). Platform complexity. <em>Proceedings of the 46th HICSS</em>, 4625–4634. <a href="https://doi.org/10.1109/HICSS.2013.449">doi:10.1109/HICSS.2013.449</a></li>
+      <li>Varoufakis, Y. (2023). <em>Technofeudalism: What killed capitalism.</em> Bodley Head.</li>
+      <li>Zuboff, S. (2019). <em>The age of surveillance capitalism.</em> PublicAffairs.</li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="cide-footer">
+  <p><strong>Petroleum-Gas University of Ploiești Publishing House</strong> · 39, Boulevard București, 100680 Ploiești, Romania</p>
+  <p class="isbn">ISBN 978-973-719-956-0 · CIDE 2025 Proceedings · pp. 66–75</p>
+  <p style="margin-top:0.5rem"><a href="index.html">← Back to Proceedings</a></p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MERL-T: A Multi-Expert Architecture for Trustworthy Artificial Legal Intelligence — CIDE 2025">
+  <title>MERL-T: Multi-Expert Legal AI — CIDE 2025</title>
+  <style>
+/* CIDE 2025 — Petroleum-Gas University of Ploiești
+   Faculty of Economic Sciences
+   Proceedings Stylesheet */
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;600;700&family=Source+Code+Pro:wght@400&display=swap');
+
+:root {
+  --orange:     #E87722;
+  --orange-dk:  #C5611A;
+  --navy:       #1B2B4B;
+  --navy-lt:    #2C4270;
+  --white:      #FFFFFF;
+  --off-white:  #F7F6F3;
+  --gray-lt:    #EBEBEB;
+  --gray:       #999999;
+  --text:       #222222;
+  --text-sm:    #555555;
+
+  --font-body:  'EB Garamond', Georgia, 'Times New Roman', serif;
+  --font-ui:    'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:  'Source Code Pro', 'Courier New', monospace;
+
+  --max-width:  860px;
+  --col-gutter: 2rem;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text);
+  background: var(--white);
+}
+
+/* ---------- Header / Masthead ---------- */
+.cide-masthead {
+  background: var(--white);
+  border-bottom: 3px solid var(--orange);
+  padding: 1rem 2rem;
+}
+
+.masthead-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.masthead-logo-left,
+.masthead-logo-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--navy);
+  text-align: center;
+  line-height: 1.2;
+  min-width: 90px;
+}
+
+.masthead-logo-left .logo-badge,
+.masthead-logo-right .logo-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.58rem;
+  margin-bottom: 0.35rem;
+  color: var(--navy);
+  text-align: center;
+  line-height: 1.1;
+}
+
+.masthead-logo-right .logo-badge {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.masthead-center {
+  text-align: center;
+  flex: 1;
+}
+
+.masthead-center .cide-title {
+  font-family: var(--font-ui);
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--orange);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.masthead-center .cide-subtitle {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 0.2rem;
+}
+
+/* ---------- Breadcrumb / Nav ---------- */
+.cide-nav {
+  background: var(--navy);
+  padding: 0.5rem 2rem;
+}
+
+.cide-nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.65);
+}
+
+.cide-nav a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+}
+
+.cide-nav a:hover { color: var(--orange); }
+
+.cide-nav .sep { color: rgba(255,255,255,0.3); }
+
+.cide-nav .current { color: var(--white); }
+
+/* ---------- Main content ---------- */
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2.5rem var(--col-gutter) 4rem;
+}
+
+/* ---------- Paper header ---------- */
+.paper-header {
+  border-bottom: 1px solid var(--gray-lt);
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+}
+
+.paper-title {
+  font-family: var(--font-ui);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+
+.paper-authors {
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.paper-affiliations {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--text-sm);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.paper-affiliations a {
+  color: var(--orange);
+  text-decoration: none;
+}
+
+.paper-affiliations a:hover { text-decoration: underline; }
+
+.paper-meta {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: var(--gray);
+  font-style: italic;
+}
+
+/* ---------- Abstract box ---------- */
+.abstract-box {
+  background: var(--off-white);
+  border-left: 4px solid var(--orange);
+  padding: 1.25rem 1.5rem;
+  margin: 1.75rem 0;
+}
+
+.abstract-box .abstract-label {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--orange);
+  margin-bottom: 0.5rem;
+}
+
+.abstract-box p {
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+/* ---------- Keywords ---------- */
+.keywords-block {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--text-sm);
+  margin-bottom: 0.4rem;
+}
+
+.keywords-block strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---------- Sections & headings ---------- */
+section { margin-bottom: 2rem; }
+
+h2 {
+  font-family: var(--font-ui);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 2rem 0 0.75rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--gray-lt);
+}
+
+h3 {
+  font-family: var(--font-ui);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--navy-lt);
+  margin: 1.5rem 0 0.5rem;
+}
+
+h4 {
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 1.2rem 0 0.4rem;
+  font-style: italic;
+}
+
+p { margin-bottom: 0.85rem; }
+
+/* ---------- Tables ---------- */
+.table-wrap {
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+thead {
+  background: var(--navy);
+  color: var(--white);
+}
+
+thead th {
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+tbody tr:nth-child(even) { background: var(--off-white); }
+
+tbody td {
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--gray-lt);
+  vertical-align: top;
+}
+
+tfoot td {
+  padding: 0.5rem 0.8rem;
+  font-style: italic;
+  font-size: 0.78rem;
+  color: var(--text-sm);
+  border-top: 1px solid var(--gray-lt);
+}
+
+.table-caption {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--text-sm);
+  margin-top: 0.4rem;
+  font-style: italic;
+}
+
+/* ---------- Figures & diagrams ---------- */
+.figure-box {
+  background: var(--off-white);
+  border: 1px solid var(--gray-lt);
+  border-radius: 4px;
+  padding: 1.5rem;
+  margin: 1.75rem 0;
+  font-family: var(--font-ui);
+}
+
+.figure-box .figure-caption {
+  font-size: 0.8rem;
+  color: var(--text-sm);
+  font-style: italic;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+/* ALI Stack diagram */
+.ali-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ali-layer {
+  border-radius: 4px;
+  padding: 0.9rem 1.2rem;
+  position: relative;
+}
+
+.ali-layer.application { background: #fce8d8; border-left: 5px solid var(--orange); }
+.ali-layer.governance  { background: #fdf5d8; border-left: 5px solid #D4A017; }
+.ali-layer.service     { background: #d8eaf0; border-left: 5px solid #1A7FA0; }
+.ali-layer.commons     { background: #d8ead8; border-left: 5px solid #2A7A2A; }
+
+.ali-layer-name {
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--navy);
+  margin-bottom: 0.3rem;
+}
+
+.ali-layer-items {
+  font-size: 0.78rem;
+  color: var(--text-sm);
+  margin-bottom: 0.4rem;
+}
+
+.ali-layer-row {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.76rem;
+}
+
+.ali-layer-control, .ali-layer-open {
+  flex: 1;
+}
+
+.ali-layer-control strong { color: #A0320A; }
+.ali-layer-open strong   { color: #1A6A1A; }
+
+.ali-arrow {
+  text-align: center;
+  color: var(--gray);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+/* ---------- Code blocks ---------- */
+pre {
+  background: #1e1e2e;
+  color: #cdd6f4;
+  border-radius: 4px;
+  padding: 1.1rem 1.3rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  margin: 1.2rem 0;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--gray-lt);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+pre code { background: none; padding: 0; font-size: 1em; }
+
+/* ---------- Lists ---------- */
+ul, ol {
+  margin: 0.6rem 0 0.9rem 1.6rem;
+}
+
+li { margin-bottom: 0.3rem; }
+
+/* ---------- Math ---------- */
+.math-block {
+  text-align: center;
+  margin: 1.2rem 0;
+  overflow-x: auto;
+  padding: 0.5rem 0;
+}
+
+/* ---------- References ---------- */
+.references-section h2 { color: var(--navy); }
+
+.ref-list {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-sm);
+}
+
+.ref-list li { margin-bottom: 0.6rem; }
+
+.ref-list a {
+  color: var(--orange);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.ref-list a:hover { text-decoration: underline; }
+
+/* ---------- Note / callout ---------- */
+.note-box {
+  background: #fff8e8;
+  border: 1px solid #f0d080;
+  border-radius: 4px;
+  padding: 0.8rem 1.1rem;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--text-sm);
+  font-style: italic;
+  margin: 1rem 0;
+}
+
+/* ---------- Page footer ---------- */
+.cide-footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.6);
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  padding: 1.5rem 2rem;
+  margin-top: 4rem;
+  line-height: 1.7;
+}
+
+.cide-footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+.cide-footer a:hover { color: var(--orange); }
+
+.cide-footer .isbn {
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+}
+
+/* ---------- Index page ---------- */
+.proceedings-header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-lt) 100%);
+  color: var(--white);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.proceedings-header h1 {
+  font-family: var(--font-ui);
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 0.4rem;
+}
+
+.proceedings-header .conf-name {
+  font-family: var(--font-ui);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--orange);
+  margin-bottom: 0.3rem;
+}
+
+.proceedings-header .conf-sub {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  color: rgba(255,255,255,0.75);
+}
+
+.proceedings-header .conf-meta {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.5);
+  margin-top: 0.5rem;
+}
+
+.papers-grid {
+  max-width: var(--max-width);
+  margin: 3rem auto;
+  padding: 0 var(--col-gutter);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.paper-card {
+  border: 1px solid var(--gray-lt);
+  border-radius: 6px;
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 1.25rem;
+  align-items: start;
+  transition: box-shadow 0.2s, border-color 0.2s;
+  text-decoration: none;
+  color: inherit;
+}
+
+.paper-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.09);
+  border-color: var(--orange);
+}
+
+.paper-card-num {
+  font-family: var(--font-ui);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--orange);
+  opacity: 0.3;
+  line-height: 1;
+  padding-top: 0.2rem;
+}
+
+.paper-card-title {
+  font-family: var(--font-ui);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+  margin-bottom: 0.4rem;
+}
+
+.paper-card-authors {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--text-sm);
+  margin-bottom: 0.35rem;
+}
+
+.paper-card-abstract {
+  font-size: 0.88rem;
+  color: var(--text-sm);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.paper-card-pages {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  color: var(--gray);
+  margin-top: 0.4rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .masthead-inner { flex-direction: column; text-align: center; }
+  .masthead-logo-left, .masthead-logo-right { display: none; }
+  .masthead-center .cide-title { font-size: 2rem; }
+  main { padding: 1.5rem 1rem 3rem; }
+  .paper-title { font-size: 1.35rem; }
+  .ali-layer-row { flex-direction: column; gap: 0.3rem; }
+}
+
+
+
+</style>
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+      options: { skipHtmlTags: ['script','noscript','style','textarea'] }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+</head>
+<body>
+
+<header class="cide-masthead">
+  <div class="masthead-inner">
+    <div class="masthead-logo-left">
+      <div class="logo-badge">UPG<br>Ploiești</div>
+      Petroleum-Gas<br>University of Ploiești<br>Faculty of Economic Sciences
+    </div>
+    <div class="masthead-center">
+      <div class="cide-title">CIDE 2025</div>
+      <div class="cide-subtitle">4<sup>th</sup> International Conference · Creativity and Innovation in Digital Economy</div>
+    </div>
+    <div class="masthead-logo-right">
+      <div class="logo-badge">IDE<br>FES</div>
+      Faculty of<br>Economic Sciences<br>Proceedings
+    </div>
+  </div>
+</header>
+
+<nav class="cide-nav">
+  <div class="cide-nav-inner">
+    <a href="index.html">Proceedings</a>
+    <span class="sep">›</span>
+    <span class="current">MERL-T: Multi-Expert Legal AI</span>
+  </div>
+</nav>
+
+<main>
+
+  <div class="paper-header">
+    <h1 class="paper-title">MERL-T: A Multi-Expert Architecture for Trustworthy Artificial Legal Intelligence</h1>
+
+    <div class="paper-authors">
+      Daniele Allega<sup>1*</sup>, Guglielmo Puzio<sup>2</sup>, Gabriele Rizzo<sup>3</sup>
+    </div>
+
+    <div class="paper-affiliations">
+      <sup>1</sup> Mercatorum University, Piazza Mattei 10, 00186 Roma RM, Italy<br>
+      <a href="https://orcid.org/0009-0006-5359-6102">orcid.org/0009-0006-5359-6102</a> ·
+      <a href="mailto:dallega@luiss.it">dallega@luiss.it</a><br><br>
+      <sup>2</sup> Independent Student, LUISS "Guido Carli" University, Viale Romania 32, 00197 Roma RM, Italy<br>
+      <a href="https://orcid.org/0009-0001-4366-2632">orcid.org/0009-0001-4366-2632</a> ·
+      <a href="mailto:guglielmo.puzio@studenti.luiss.it">guglielmo.puzio@studenti.luiss.it</a><br><br>
+      <sup>3</sup> Independent Student, LUISS "Guido Carli" University, Viale Romania 32, 00197 Roma RM, Italy<br>
+      <a href="https://orcid.org/0009-0002-3388-9961">orcid.org/0009-0002-3388-9961</a> ·
+      <a href="mailto:gabriele.rizzo@studenti.luiss.it">gabriele.rizzo@studenti.luiss.it</a><br><br>
+      <em>* Corresponding author</em>
+    </div>
+
+    <div class="abstract-box">
+      <div class="abstract-label">Abstract</div>
+      <p>Contemporary Large Language Models fail to capture the fundamental epistemic structure of legal reasoning. Law operates through a constitutive duality: abstract principles providing interpretive scaffolding and concrete rules governing specific situations. Generic LLMs collapse this duality into undifferentiated text, producing plausible but epistemically unfounded outputs. We introduce MERL-T (Multi-Expert Retrieval Legal Transformer), a five-layer pipeline architecture operationalizing legal epistemology through specialized components that preserve the heterogeneity of legal reasoning itself. MERL-T implements epistemic fidelity through: (1) a knowledge graph encoding legal relationships as explicit, navigable structures; (2) orchestrated retrieval agents integrating heterogeneous sources through LLM-based dynamic planning; (3) four expert modules grounded in distinct legal philosophies — literal interpretation, systemic-teleological reasoning, principles balancing, and precedent analysis — each maintaining internal coherence according to its epistemic commitments; (4) a synthesis layer employing convergent mode when experts agree on conclusions but reason differently, and divergent mode when disagreement reflects genuine legal ambiguity, refusing to force false consensus. Unlike monolithic approaches that collapse methodological plurality into single outputs, MERL-T preserves epistemic plurality by maintaining multiple valid interpretations when legal materials genuinely support divergent readings.</p>
+    </div>
+
+    <div class="keywords-block">
+      <strong>Keywords:</strong> Legal Epistemology; Multi-Expert Systems; Knowledge Graphs; Legal Reasoning; Artificial Legal Intelligence
+    </div>
+    <div class="keywords-block">
+      <strong>JEL Classification:</strong> C45; C55; K00; K40; O31
+    </div>
+    <div class="paper-meta" style="margin-top:0.5rem">
+      pp. 76–83 · CIDE 2025 Proceedings · ISBN 978-973-719-956-0
+    </div>
+    <div class="note-box" style="margin-top:0.75rem">
+      <strong>Note:</strong> The full version of this abstract is available in the references (Allega &amp; Puzio, 2025b).
+    </div>
+  </div>
+
+  <section>
+    <h2>1. Introduction</h2>
+    <p>Legal reasoning is specialized practical rationality operating through distinctive epistemic structures (Hart, 1961): abstract principles (constitutional values, fundamental rights) providing conceptual scaffolding, and concrete rules (statutory provisions, regulatory requirements) governing particular situations (Dworkin, 1977). Competent legal reasoning requires navigating between these levels through multiple interpretive methodologies. Contemporary LLMs, trained on undifferentiated corpora, fail to respect this epistemic structure, producing outputs that are linguistically fluent but epistemically unfounded through: (1) <em>epistemic opacity</em> — cannot explain why interpretations are legally valid; (2) <em>structural blindness</em> — miss hierarchical relationships structuring legal knowledge; and (3) <em>methodological monism</em> — collapse different interpretive approaches into single undifferentiated output.</p>
+    <p>If the problem is epistemic, the solution must be architectural: build epistemic structure into system design. MERL-T operationalizes legal epistemology through specialized components that (1) represent legal knowledge structure explicitly, (2) reason according to distinct legal methodologies, and (3) preserve epistemic plurality when disagreement reflects genuine ambiguity. This has three architectural consequences: <em>Explicit Knowledge Representation</em> (structured knowledge graph capturing relationships between concepts, norms, principles, precedents), <em>Methodological Specialization</em> (distributed across specialized expert modules grounded in distinct legal philosophies), and <em>Uncertainty Preservation</em> (preserve disagreement when multiple interpretations are valid).</p>
+    <p>MERL-T implements these through five layers: <em>Preprocessing</em> (query understanding + KG enrichment), <em>Orchestration</em> (LLM-based routing + retrieval agents), <em>Reasoning</em> (four specialized experts + synthesis), <em>Storage</em> (multi-database architecture), and <em>Learning</em> (community feedback with uncertainty preservation) (Allega &amp; Puzio, 2025c).</p>
+  </section>
+
+  <section>
+    <h2>2. The Five-Layer Architecture</h2>
+    <p>MERL-T processes Italian legal queries through five interconnected layers:</p>
+    <ul>
+      <li><strong>Preprocessing Layer:</strong> Six-stage adaptive processing: abbreviation expansion, entity extraction, concept mapping, intent classification, complexity estimation, temporal detection. KG Enrichment Engine maps concepts to norms/principles/precedents through graph traversal (Hamilton et al., 2017).</li>
+      <li><strong>Orchestration Layer:</strong> LLM-based Router generates dynamic execution plans selecting retrieval agents (KG Agent, API Agent, VectorDB Agent) and reasoning experts based on query characteristics (Brown et al., 2020; Anthropic, 2024).</li>
+      <li><strong>Reasoning Layer:</strong> Four specialized experts (Literal Interpreter, Systemic-Teleological Reasoner, Principles Balancer, Precedent Analyst) perform legal analysis grounded in distinct epistemological frameworks. Synthesizer combines outputs through convergent or divergent synthesis (Kipf &amp; Welling, 2017).</li>
+      <li><strong>Storage Layer:</strong> Neo4j KG for structured relationships, ChromaDB for semantic search, PostgreSQL for metadata. Data ingestion pipeline processes legislation, jurisprudence, doctrine (Bordes et al., 2013; Lehmann et al., 2015).</li>
+      <li><strong>Learning Layer:</strong> Community feedback with dynamic authority weighting enables progressive improvement while maintaining epistemic fidelity (Allega, 2025; Allega &amp; Puzio, 2025c).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. Knowledge Graph: Encoding Legal Epistemology</h2>
+    <p>The KG is an epistemic structure making implicit legal relationships explicit and navigable, serving three functions: conceptual scaffolding (representing abstract legal concepts and relationships), provenance grounding (linking concepts to authoritative sources), and temporal navigation (maintaining temporal versions for historical queries).</p>
+    <p>The KG is a labeled directed graph</p>
+    <div class="math-block">\[ G = (V, E, \lambda, \tau) \]</div>
+    <p>where \(V\) represents legal entities, \(E \subseteq V \times V\) represents typed relationships, \(\lambda: V \to T\) assigns node types, and \(\tau: V \to 2^T\) assigns temporal validity. Node types include: <em>Normative</em> (Norma, Principio, Comma/Lettera/Numero), <em>Conceptual</em> (Concetto Giuridico, Definizione Legale), <em>Jurisprudential</em> (Sentenza, Massima, Caso), and <em>Doctrinal</em> (Dottrina, Commentario). Edge types represent structural relations (CONTIENE, MODIFICA, ABROGA), semantic relations (REGOLA, DEFINISCE, PRESUPPONE), jurisprudential relations (APPLICA, INTERPRETA, SOSTITUISCE), and principled relations (CONFLIGGE, BILANCIA, DERIVA_DA).</p>
+    <p>For temporal versioning, each Norma node \(n\) maintains \(\text{Versions}(n) = \{(v_1,[t_1^s,t_1^e]),\ldots,(v_k,[t_k^s,t_k^e])\}\) enabling queries at specific times. The KG ensures three epistemic properties: <em>Explicitness</em> (implicit relationships become explicit edges), <em>Navigability</em> (traverse from concepts to related norms/principles/cases), and <em>Provenance</em> (every node/edge includes source metadata).</p>
+  </section>
+
+  <section>
+    <h2>4. Multi-Expert Reasoning</h2>
+    <p>Legal reasoning is heterogeneous — four methodologies (literal, teleological, principled, precedential) reflect fundamentally different epistemic commitments. Attempting all four in a single forward pass produces epistemically confused outputs. MERL-T implements methodological specialization through four distinct experts:</p>
+    <ol>
+      <li><strong>Literal Interpreter (legal positivism):</strong> Strict grammatical analysis and ordinary meaning (Kelsen, 1960). Prohibits considering legislative purpose, case law, or constitutional principles. Activated for clear rules, validity checks. <em>Example:</em> Art. 1350 c.c. requires written form for real estate — literal interpretation: oral contract is void.</li>
+      <li><strong>Systemic-Teleological Reasoner (legal teleology):</strong> Identifies the <em>ratio legis</em> and interprets text to achieve purpose while maintaining systemic consistency. Activated for ambiguous text, incomplete norms. <em>Example:</em> Art. 1350 — written form ensures certainty; therefore, electronic signatures providing equivalent certainty qualify.</li>
+      <li><strong>Principles Balancer (constitutional principalism):</strong> Resolves principle conflicts through proportionality analysis (legitimate aim, suitability, necessity, proportionality) (Dworkin, 1977, 1986; Alexy, 2002). Activated for constitutional questions, rights conflicts. <em>Example:</em> Defamation balances free expression vs. honor, with journalists receiving more protection due to public interest.</li>
+      <li><strong>Precedent Analyst (legal realism):</strong> Analyzes how courts actually applied norms in analogous cases (Holmes, 1897). Extracts <em>ratio decidendi</em>, tracks temporal evolution, weights by authority. Activated for novel applications, evolving standards.</li>
+    </ol>
+    <p>Why four experts? Each embodies distinct epistemic commitment about legal meaning — commitments mutually exclusive within a single reasoning chain. Separating experts ensures internal coherence according to epistemic commitments and makes methodology choice visible: which expert(s) were consulted, what reasoning each provided, and how outputs were synthesized.</p>
+  </section>
+
+  <section>
+    <h2>5. LLM-Based Orchestration</h2>
+    <p>Traditional MoE systems use gating networks (Jacobs et al., 1991; Shazeer et al., 2017) — non-interpretable, rigid, context-insensitive. MERL-T uses LLM-based orchestration: the Router is itself an LLM reasoning about optimal execution strategy. It receives query context, enriched context, and conversation history, and produces an <code>ExecutionPlan</code> (structured JSON) specifying <em>retrieval_plan</em>, <em>reasoning_plan</em>, and <em>iteration_strategy</em> with explicit rationale.</p>
+    <p>This offers four advantages: <em>Interpretability</em> (explicit rationale for every decision), <em>Adaptability</em> (adapts to novel queries without retraining), <em>Learning</em> (improves through feedback on execution plans), and <em>Compositionality</em> (decomposes complex queries into sub-plans). The Iteration Controller evaluates <code>ProvisionalAnswer</code> after each cycle based on confidence, expert consensus, norm ambiguity, and retrieval sufficiency, generating refinement plans when needed.</p>
+  </section>
+
+  <section>
+    <h2>6. Synthesis: Preserving Epistemic Plurality</h2>
+    <p>The Synthesizer integrates expert outputs through two modes:</p>
+    <p><strong>Convergent Synthesis</strong> (when experts agree on conclusion but reason differently) extracts common conclusion, integrates multiple reasoning lines, preserves methodology attribution, and builds composite provenance. <em>Example:</em> Minor's contract — Literal Interpreter cites Art. 2 c.c. (capacity at 18), Systemic-Teleological notes protective purpose. Synthesized answer provides both textual clarity and purposive coherence.</p>
+    <p><strong>Divergent Synthesis</strong> (when experts disagree substantively) identifies divergence points, explains sources, presents multiple perspectives with reasoning, and makes methodology visible. <em>Example:</em> Journalist publishing private photos — Principles Balancer applies proportionality test (permitted if newsworthy/proportional), Precedent Analyst cites Supreme Court trend (permitted for public figures). Both favor permission with different justifications — boundary context-dependent requiring case-by-case assessment.</p>
+    <p>Why preserve disagreement? Legal ambiguity is often a genuine feature of legal materials. Forcing false consensus: (1) misrepresents epistemic state, (2) obscures methodology, (3) reduces practical value. Divergent synthesis respects epistemic plurality — it tells the truth about legal complexity.</p>
+  </section>
+
+  <section>
+    <h2>7. Preliminary Empirical Evidence</h2>
+    <p>MERL-T is currently in an early implementation phase. Results should be interpreted as proof-of-concept feasibility. Full access to the repository is available at <a href="https://github.com/capazme/ALIS_CORE">github.com/capazme/ALIS_CORE</a>.</p>
+
+    <h3>7.1 Knowledge Graph Implementation</h3>
+    <p>The KG component has been implemented and populated with Italian legal sources. Data ingestion achieved 100% completion for the fourth book of the Italian Civil Code (887 articles) and Constitution (139 articles), with 92% doctrine enrichment.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Metric</th><th>Value</th><th>Interpretation</th></tr></thead>
+        <tbody>
+          <tr><td>Total Nodes</td><td>27,740</td><td>Includes articles, commi, references</td></tr>
+          <tr><td>Total Relationships</td><td>43,935</td><td>Semantically typed</td></tr>
+          <tr><td>Nodes per Article</td><td>~2.9</td><td>Reflects hierarchical structure</td></tr>
+          <tr><td>Relationships per Node</td><td>1.58</td><td>Moderately connected graph</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-caption">Table 1. Knowledge Graph Statistics.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Type</th><th>Percentage</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Norma (Norm)</td><td>45.1%</td><td>Laws, decrees, regulations</td></tr>
+          <tr><td>Articolo (Article)</td><td>29.6%</td><td>Base legal units</td></tr>
+          <tr><td>Comma (Paragraph)</td><td>14.8%</td><td>Numbered subdivisions</td></tr>
+          <tr><td>Concetto (Concept)</td><td>6.5%</td><td>Abstract concepts (e.g., "buona fede")</td></tr>
+          <tr><td>Principio (Principle)</td><td>2.3%</td><td>Fundamental principles</td></tr>
+          <tr><td>Sentenza (Sentence)</td><td>1.8%</td><td>Court rulings</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-caption">Table 2. Node Type Distribution.</p>
+
+    <h3>7.2 Retrieval Performance</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Metric</th><th>Value</th><th>Target</th><th>Status</th><th>Industry Benchmark</th></tr></thead>
+        <tbody>
+          <tr><td>NDCG@5</td><td>0.869</td><td>0.60</td><td>+44.8%</td><td>0.70–0.85</td></tr>
+          <tr><td>Hit Rate@5</td><td>96.67%</td><td>90%</td><td>+7.4%</td><td>85–95%</td></tr>
+          <tr><td>MRR</td><td>0.850</td><td>0.70</td><td>+21.4%</td><td>0.70–0.85</td></tr>
+          <tr><td>Perfect Match</td><td>93.3%</td><td>80%</td><td>+16.6%</td><td>75–90%</td></tr>
+          <tr><td>Latency (vector)</td><td>93 ms</td><td>&lt;200 ms</td><td>✓</td><td>50–150 ms</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-caption">Table 3. Retrieval Benchmark Results (gold standard: 30 queries).</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Query Type</th><th>Recall@5</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Institutional</td><td>96.7%</td><td>"Art. 1453 risoluzione contratto"</td></tr>
+          <tr><td>Numeric</td><td>93.3%</td><td>"Articolo 2043 codice civile"</td></tr>
+          <tr><td>Conceptual</td><td>61.1%</td><td>"Cos'è la buona fede contrattuale?"</td></tr>
+          <tr><td>Procedural</td><td>58.3%</td><td>"Come si calcola il risarcimento?"</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-caption">Table 4. Performance by Query Type. The system excels at specific articles but degrades on conceptual queries — a fundamental limitation of semantic search for distributed concepts.</p>
+
+    <h3>7.3 Multi-Expert Pipeline Validation</h3>
+    <p>The four-expert system was tested on 9 legal queries with full pipeline tracing.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Expert</th><th>Mean Latency</th><th>95% CI</th><th>% Total</th></tr></thead>
+        <tbody>
+          <tr><td>Literal Interpreter</td><td>8,682 ms</td><td>[7,155; 9,922]</td><td>15.0%</td></tr>
+          <tr><td>Systemic-Teleological</td><td>11,864 ms</td><td>[9,922; 13,535]</td><td>20.5%</td></tr>
+          <tr><td>Principles Balancer</td><td>10,228 ms</td><td>[7,673; 12,115]</td><td>17.7%</td></tr>
+          <tr><td>Precedent Analyst</td><td>11,133 ms</td><td>[10,166; 12,192]</td><td>19.3%</td></tr>
+          <tr><td>Orchestrator</td><td>~15,875 ms</td><td>—</td><td>27.5%</td></tr>
+          <tr><td><strong>Total Pipeline</strong></td><td><strong>57,782 ms</strong></td><td>[53,782; 61,565]</td><td>100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-caption">Table 5. Expert Latency Breakdown.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Expert</th><th>Mean Confidence</th><th>95% CI</th><th>Interpretation</th></tr></thead>
+        <tbody>
+          <tr><td>Literal</td><td>0.822</td><td>[0.611, 0.944]</td><td>High — explicit text</td></tr>
+          <tr><td>Systemic</td><td>0.811</td><td>[0.600, 0.933]</td><td>High — clear references</td></tr>
+          <tr><td>Principles</td><td>0.700</td><td>[0.400, 0.900]</td><td>Medium — broader interpretation</td></tr>
+          <tr><td>Precedent</td><td>0.789</td><td>[0.589, 0.900]</td><td>High — citable jurisprudence</td></tr>
+          <tr><td>Weighted Mean</td><td>0.788</td><td>[0.584, 0.909]</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-caption">Table 6. Expert Confidence Scores.</p>
+
+    <h3>7.4 Source Grounding Analysis</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Metric</th><th>Expert System</th><th>Baseline LLM</th><th>Delta</th></tr></thead>
+        <tbody>
+          <tr><td>Source Grounding</td><td>100.0%</td><td>96.6%</td><td>+3.4%</td></tr>
+          <tr><td>Hallucination Rate</td><td>0.0%</td><td>3.4%</td><td>−3.4%</td></tr>
+          <tr><td>Citations per Response</td><td>16.7</td><td>2.1</td><td>+695%</td></tr>
+          <tr><td>Average Latency</td><td>14,012 ms</td><td>9,940 ms</td><td>+41%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-caption">Table 7. Expert System vs. Baseline LLM (20 queries).</p>
+
+    <h3>7.5 Methodological Limitations</h3>
+    <ul>
+      <li><strong>Sample size:</strong> only 30 gold standard queries (N=30) and 9 pipeline traces (N=9). N≥100 planned for Phase 2.</li>
+      <li><strong>Italian Law Only:</strong> Current implementation is specific to Italian legal system. Generalization requires architectural adaptation.</li>
+    </ul>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Category</th><th>Tested</th><th>Passed</th><th>Failed</th><th>Rate</th></tr></thead>
+        <tbody>
+          <tr><td>Data Ingestion</td><td>10</td><td>10</td><td>0</td><td>100%</td></tr>
+          <tr><td>Knowledge Graph</td><td>4</td><td>4</td><td>0</td><td>100%</td></tr>
+          <tr><td>RAG Retrieval</td><td>15</td><td>11</td><td>4</td><td>73%</td></tr>
+          <tr><td>Expert System</td><td>10</td><td>4</td><td>6</td><td>40%</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>39</strong></td><td><strong>29</strong></td><td><strong>10</strong></td><td><strong>74%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-caption">Table 8. Hypothesis Success Rate. Foundational components are mature at 100%; higher-level components require iteration.</p>
+  </section>
+
+  <section>
+    <h2>8. Discussion</h2>
+
+    <h3>8.1 Architectural Necessity</h3>
+    <p>We claim this architecture is necessary for trustworthy legal AI. Legal reasoning requires navigating principles/rules through multiple methodologies (Premise 1). This epistemic structure cannot be adequately represented in implicit weights — it must be externalized in explicit components (Premise 2). Different methodologies embody mutually exclusive commitments and must be separated for coherence (Premise 3). Therefore, trustworthy legal AI must implement explicit knowledge structures (KG), separated interpretive specialists (Experts), and transparent synthesis through orchestrated pipelines. MERL-T's architecture follows necessarily from the epistemic requirements of legal reasoning.</p>
+
+    <h3>8.2 Comparative Advantages</h3>
+    <p>Compared to <em>monolithic LLMs</em>: explicit KG structure vs. implicit weights, four specialized methodologies vs. undifferentiated reasoning, dynamic planning vs. fixed forward pass, convergent/divergent synthesis vs. single output, full provenance vs. opacity, prompt evolution vs. retraining required, high epistemic fidelity vs. collapsed plurality.</p>
+    <p>Compared to <em>standard RAG</em> (Lewis et al., 2020): KG enrichment guides retrieval semantically and structurally vs. pure similarity, orchestrates heterogeneous sources vs. single corpus, provides expert interpretations with provenance vs. document chunks.</p>
+
+    <h3>8.3 Limitations and Future Work</h3>
+    <p>The four-expert model captures major methodologies but not all approaches (economic analysis, critical legal studies). KG requires ongoing curation for new legislation/case law/doctrine (Chalkidis et al., 2020; Ashley, 2017). Multi-expert architecture requires multiple LLM calls increasing latency/cost vs. monolithic models (mitigated through parallel execution, caching, custom models for simpler steps). Current design reflects the Italian legal system — other jurisdictions require adapted architectures.</p>
+  </section>
+
+  <section>
+    <h2>9. Conclusion</h2>
+    <p>Trustworthy legal AI requires architectural commitment to epistemic fidelity: system structure must mirror legal reasoning's epistemic structure. Generic LLMs cannot capture law's dual nature (principles vs. rules) or methodological plurality. MERL-T operationalizes legal epistemology through five layers: KG making implicit relationships explicit, LLM-based Router for dynamic planning, Specialized Experts grounded in distinct philosophies, Synthesis preserving epistemic plurality, and learning enabling evolution through community feedback.</p>
+    <p>The result is a system that reasons legally — navigating between principles and rules, applying distinct methodologies, preserving uncertainty when appropriate, providing full provenance. This is not a black box but a glass box making legal reasoning transparent, auditable, and epistemically grounded. For legal AI, architecture is epistemology. MERL-T demonstrates that architectural choices can operationalize complex domain epistemology, providing a model for trustworthy AI in specialized domains where reasoning structure matters as much as linguistic fluency.</p>
+  </section>
+
+  <section class="references-section">
+    <h2>References</h2>
+    <ol class="ref-list">
+      <li>Alexy, R. (2002). <em>A theory of constitutional rights.</em> Oxford University Press.</li>
+      <li>Allega, D. (2025). The Artificial Legal Intelligence Society as an open, multi-sided platform for law-as-computation. In M. Panait et al. (Eds.), <em>Book of abstracts: CIDE 2025</em> (pp. 136–138). Petroleum-Gas University of Ploiești Publishing House.</li>
+      <li>Allega, D., &amp; Puzio, G. (2025a). The knowledge commoditization paradox. In M. Panait et al. (Eds.), <em>Book of abstracts: CIDE 2025</em> (pp. 66–68).</li>
+      <li>Allega, D., &amp; Puzio, G. (2025b). MERL-T: A multi-expert architecture for trustworthy artificial legal intelligence. In M. Panait et al. (Eds.), <em>Book of abstracts: CIDE 2025</em> (pp. 170–171).</li>
+      <li>Allega, D., &amp; Puzio, G. (2025c). Reinforcement learning from community feedback (RLCF). In M. Panait et al. (Eds.), <em>Book of abstracts: CIDE 2025</em> (pp. 92–94).</li>
+      <li>Anthropic (2024). <em>Claude 3 model card</em> (Technical Report). <a href="https://assets.anthropic.com/m/61e7d27f8c8f5919/original/Claude-3-Model-Card.pdf">assets.anthropic.com</a></li>
+      <li>Ashley, K. D. (2017). <em>Artificial intelligence and legal analytics.</em> Cambridge University Press.</li>
+      <li>Bench-Capon, T., &amp; Sartor, G. (2003). A model of legal reasoning with cases. <em>Artificial Intelligence, 150</em>(1–2), 97–143. <a href="https://doi.org/10.1016/S0004-3702(03)00108-5">doi</a></li>
+      <li>Bordes, A., Usunier, N., Garcia-Duran, A., Weston, J., &amp; Yakhnenko, O. (2013). Translating embeddings for modeling multi-relational data. <em>NeurIPS 26</em>, 2787–2795.</li>
+      <li>Brown, T., et al. (2020). Language models are few-shot learners. <em>NeurIPS 33</em>, 1877–1901. <a href="https://arxiv.org/abs/2005.14165">arXiv:2005.14165</a></li>
+      <li>Chalkidis, I., et al. (2020). LEGAL-BERT: The muppets straight out of law school. <em>Findings of EMNLP 2020</em>, 2898–2904. <a href="https://arxiv.org/abs/2010.02559">arXiv:2010.02559</a></li>
+      <li>Dworkin, R. (1977). The model of rules. In <em>Taking rights seriously</em> (pp. 14–45). Harvard University Press.</li>
+      <li>Dworkin, R. (1986). <em>Law's empire.</em> Harvard University Press.</li>
+      <li>Hamilton, W. L., Ying, R., &amp; Leskovec, J. (2017). Inductive representation learning on large graphs. <em>NeurIPS 30</em>, 1024–1034. <a href="https://arxiv.org/abs/1706.02216">arXiv:1706.02216</a></li>
+      <li>Hart, H. L. A. (1961). <em>The concept of law.</em> Oxford University Press.</li>
+      <li>EU's High-Level Expert Group on Artificial Intelligence (2019). <em>Ethics guidelines for trustworthy AI.</em> European Commission.</li>
+      <li>Holmes, O. W. (1897). The path of the law. <em>Harvard Law Review, 10</em>(8), 457–478.</li>
+      <li>Jacobs, R. A., Jordan, M. I., Nowlan, S. J., &amp; Hinton, G. E. (1991). Adaptive mixtures of local experts. <em>Neural Computation, 3</em>(1), 79–87.</li>
+      <li>Kelsen, H. (1960). <em>Pure theory of law.</em> University of California Press.</li>
+      <li>Kipf, T. N., &amp; Welling, M. (2017). Semi-supervised classification with graph convolutional networks. <em>ICLR 5</em>. <a href="https://arxiv.org/abs/1609.02907">arXiv:1609.02907</a></li>
+      <li>Lehmann, J., et al. (2015). DBpedia — A large-scale, multilingual knowledge base. <em>Semantic Web Journal, 6</em>(2), 167–195.</li>
+      <li>Lewis, P., et al. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. <em>NeurIPS 33</em>, 9459–9474. <a href="https://arxiv.org/abs/2005.11401">arXiv:2005.11401</a></li>
+      <li>Puzio, G., &amp; Rizzo, G. (2026). <em>RLCF (0.1 alpha)</em> [Software]. GitHub. <a href="https://github.com/capazme/ALIS_CORE/tree/main/merlt">github.com/capazme/ALIS_CORE</a></li>
+      <li>Shazeer, N., et al. (2017). Outrageously large neural networks: The sparsely-gated mixture-of-experts layer. <em>ICLR 5</em>. <a href="https://arxiv.org/abs/1701.06538">arXiv:1701.06538</a></li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="cide-footer">
+  <p><strong>Petroleum-Gas University of Ploiești Publishing House</strong> · 39, Boulevard București, 100680 Ploiești, Romania</p>
+  <p class="isbn">ISBN 978-973-719-956-0 · CIDE 2025 Proceedings · pp. 76–83</p>
+  <p style="margin-top:0.5rem"><a href="index.html">← Back to Proceedings</a></p>
+</footer>
+
+</body>
+</html>
