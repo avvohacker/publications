@@ -29,13 +29,6 @@ cide2025/
 └── README.md
 ```
 
-## GitHub Pages setup
-
-1. Push this folder to a GitHub repository
-2. Go to **Settings → Pages**
-3. Set source to `main` branch, root folder `/`
-4. The site will be available at `https://<username>.github.io/<repo>/`
-
 ## License
 
 This repository uses a **dual license**:
