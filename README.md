@@ -1,6 +1,6 @@
 # Daniele Allega — Publications
 
-Web edition of the peer-reviewed publications of **Daniele Allega** (Universitas Mercatorum · LUISS Guido Carli): conference papers and book-of-abstracts contributions on artificial legal intelligence, platform economics and the digital economy.
+Personal publication site of **Daniele Allega** (Universitas Mercatorum · LUISS Guido Carli): conference papers and book-of-abstracts contributions on artificial legal intelligence, platform economics and the digital economy.
 
 All items were published at the **4th International Conference Creativity and Innovation in Digital Economy (CIDE 2025)**, Petroleum-Gas University of Ploiești, Faculty of Economic Sciences, Ploiești, Romania, October 16–17, 2025.
 
@@ -29,6 +29,12 @@ These contributions were accepted and published in the Book of Abstracts through
 | 7 | [The Artificial Legal Intelligence Society as an Open, Multi-Sided Platform for Law-as-Computation](boa-alis.html) | Allega | 136–138 |
 | 8 | [MERL-T: A Multi-Expert Architecture for Trustworthy Artificial Legal Intelligence](boa-merlt.html) | Allega, Puzio | 170–171 |
 
+## Bibliography
+
+The four proceedings papers cite 78 distinct works. [The bibliography](bibliography.html) consolidates them, deduplicates works cited by more than one paper and links each entry back to every paper's published reference number. The per-paper reference lists remain reproduced as published; the consolidated page is an editorial layer over them.
+
+[`corpus/references.json`](corpus/references.json) is the canonical index. It records the citation text, external links and the reference numbers in each paper. The verifier checks it against every list and, with the official PDFs, against the publisher's numbering and wording.
+
 ## Canonical corpus
 
 The single source of truth is [`corpus/`](corpus/):
@@ -36,14 +42,16 @@ The single source of truth is [`corpus/`](corpus/):
 - [`corpus/publications.jsonl`](corpus/publications.jsonl) — one JSON record per publication: bibliographic metadata, authors, abstract, source PDF/hash/page range, card text and confined HTML display fragments.
 - [`corpus/text/`](corpus/text/) — the four full-paper bodies in Markdown, with tables as GFM tables, formulas as LaTeX and the two figures as controlled HTML blocks.
 - [`corpus/formulas.json`](corpus/formulas.json) — the formula verification index: publication, display/inline kind, PDF page, LaTeX source, speech fallback and normalized PDF tokens.
+- [`corpus/references.json`](corpus/references.json) — the consolidated bibliography: one entry per cited work, with links and the reference number in each paper.
 
-The HTML pages, catalogue, BibTeX, CSL-JSON and sitemap are generated from that corpus. Edit the corpus, not the generated files. See [corpus/README.md](corpus/README.md) for the field layout and conventions.
+The HTML pages, catalogue, bibliography, BibTeX, CSL-JSON and sitemap are generated from that corpus. Edit the corpus, not the generated files. See [corpus/README.md](corpus/README.md) for the field layout and conventions.
 
 ## Repository structure
 
 ```
 publications/
 ├── index.html          # Generated catalogue
+├── bibliography.html   # Generated consolidated bibliography
 ├── alis.html           # Generated full paper 1
 ├── merlt.html          # Generated full paper 2
 ├── rlcf.html           # Generated full paper 3
@@ -58,11 +66,13 @@ publications/
 ├── corpus/
 │   ├── publications.jsonl
 │   ├── formulas.json   # Formula index for verification
+│   ├── references.json # Consolidated bibliography
 │   ├── text/           # Full-paper Markdown with LaTeX formulas
 │   └── README.md
 ├── templates/
-│   ├── page.html       # Shared publication shell
-│   └── index.html      # Catalogue shell
+│   ├── page.html         # Shared publication shell
+│   ├── index.html        # Catalogue shell
+│   └── bibliography.html # Bibliography shell
 ├── css/
 │   └── style.css       # Shared stylesheet for all pages
 ├── scripts/
@@ -89,13 +99,13 @@ python3 scripts/build_site.py
 
 ## Verification
 
-With no PDFs, the verifier checks that every generated file is exactly what the corpus produces, that corpus records are internally consistent, that every display formula has a unique label and a matching entry in `corpus/formulas.json`, and that every MathML block carries its TeX annotation and any indexed speech fallback:
+With no PDFs, the verifier checks that every generated file is exactly what the corpus produces, that corpus records are internally consistent, that every display formula has a unique label and a matching entry in `corpus/formulas.json`, that every MathML block carries its TeX annotation and any indexed speech fallback, and that every reference is indexed in `corpus/references.json` with the right number in each paper:
 
 ```sh
 python3 scripts/verify_sources.py
 ```
 
-With the official PDFs, it also checks the pinned SHA-256, verifies each abstract against its published pages, checks that every published proceedings body sentence is present, and matches every indexed formula token against its PDF page:
+With the official PDFs, it also checks the pinned SHA-256, verifies each abstract against its published pages, checks that every published proceedings body sentence is present, matches every indexed formula token against its PDF page, and compares every reference list with the publisher's numbering and wording:
 
 ```sh
 python3 -m pip install pypdf
@@ -104,12 +114,13 @@ python3 scripts/verify_sources.py \
   --boa /path/to/abstracts.pdf --full
 ```
 
-`--full` exits non-zero on any missing or paraphrased passage or formula token. Do not weaken it to make a page pass. See [corpus/README.md](corpus/README.md) for the source URLs, page ranges and hashes.
+`--full` exits non-zero on any missing or paraphrased passage, a missing formula token or a reference list that differs from the publisher PDF. Do not weaken it to make a page pass. See [corpus/README.md](corpus/README.md) for the source URLs, page ranges and hashes.
 
 ## Notes
 
 - The generated HTML/CSS works without JavaScript or a build step at serve time.
 - Mathematical formulas are authored as LaTeX in the Markdown corpus and converted to native MathML during the build, with a parallel TeX annotation and a hidden screen-reader speech description where needed; no client-side math renderer is loaded.
+- The consolidated bibliography is generated from `corpus/references.json`; each paper page keeps its own published reference list and gains stable `#ref-N` anchors for the bibliography links.
 - Fonts are served via Google Fonts and require an internet connection.
 - Abstract pages reproduce the text published in the Book of Abstracts; proceedings pages reproduce the published full papers. The corpus is pinned to the official PDFs.
 

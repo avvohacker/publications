@@ -1,14 +1,15 @@
 # Canonical corpus
 
 This directory is the single source of truth for the eight CIDE 2025
-publications. The HTML pages, catalogue, BibTeX, CSL-JSON and sitemap are
-generated from it.
+publications and the works they cite. The HTML pages, catalogue, consolidated
+bibliography, BibTeX, CSL-JSON and sitemap are generated from it.
 
 ## Files
 
 - `publications.jsonl` — one JSON object per line, ordered by catalogue number.
 - `text/<id>.md` — the full-paper body for the four proceedings papers.
 - `formulas.json` — the formula index used by the verifier, one entry per display or inline formula.
+- `references.json` — the consolidated bibliography, one entry per work cited by the four proceedings papers.
 
 The four Book of Abstracts texts are stored in the `abstract` field of their
 records; their pages have no separate body file. Full papers also carry their
@@ -97,6 +98,28 @@ display or complex inline formulas. The build emits it as `alttext` and as a
 hidden `aria-describedby` description; the verifier rejects a display formula
 without speech or a missing annotation.
 
+## Bibliography index
+
+`references.json` is the canonical bibliography behind `bibliography.html`. It
+deduplicates works cited by more than one paper without replacing the published
+reference lists, which remain verbatim in the Markdown bodies. Each key is a
+stable author-year slug; each value contains:
+
+| Field | Meaning |
+|---|---|
+| `citation` | Citation text without URLs, as printed in the papers (one canonical variant when they differ). |
+| `links` | External links as `{label, url}` objects; DOI, arXiv, source or repository. |
+| `cited_in` | Publication id → reference number in that paper's list. `null` marks an unnumbered supplementary note. |
+
+The verifier requires every numbered reference to be assigned exactly once,
+checks the citation core against the published list, rejects duplicate
+citations and links, and in `--full` mode compares every reference list with the
+official PDF. Do not silently correct a reference in the Markdown to make a
+check pass: keep the published text and report the discrepancy.
+
+Links are kept out of `citation` so the bibliography page can render them as
+links and the verifier can compare prose without URL noise.
+
 ## Official sources
 
 - Proceedings:
@@ -129,11 +152,13 @@ python3 scripts/build_site.py
 python3 scripts/verify_sources.py
 ```
 
-The default verifier checks the corpus, every generated file and the formula
-index (unique display labels, exact inline LaTeX, one generated block per
-display formula, a TeX annotation on every MathML block and the indexed speech
-fallbacks). With the official PDFs it also checks the pinned hashes, the
-published text and each formula's PDF page tokens:
+The default verifier checks the corpus, every generated file, the formula index
+(unique display labels, exact inline LaTeX, one generated block per display
+formula, a TeX annotation on every MathML block and the indexed speech
+fallbacks) and the bibliography index (one assignment per numbered reference,
+matching citation cores, no duplicate works or links). With the official PDFs
+it also checks the pinned hashes, the published text, each formula's PDF page
+tokens and every reference list:
 
 ```sh
 python3 scripts/verify_sources.py \

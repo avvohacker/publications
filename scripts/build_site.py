@@ -2,8 +2,9 @@
 """Build the CIDE 2025 publication site from corpus/publications.jsonl.
 
 The corpus is the single source of truth for metadata, abstracts and full-text
-paths. HTML pages, the catalogue, BibTeX, CSL-JSON and the sitemap are generated
-from it. Run with --check to verify committed output is current without writing.
+paths; corpus/references.json is the consolidated bibliography. HTML pages, the
+catalogue, bibliography, BibTeX, CSL-JSON and the sitemap are generated from
+them. Run with --check to verify committed output is current without writing.
 """
 
 from __future__ import annotations
@@ -13,6 +14,7 @@ import html
 import json
 import re
 import sys
+import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
@@ -25,8 +27,11 @@ except ImportError:  # pragma: no cover - exercised only on a bare checkout
 ROOT = Path(__file__).resolve().parent.parent
 CORPUS = ROOT / "corpus" / "publications.jsonl"
 FORMULAS = ROOT / "corpus" / "formulas.json"
+REFERENCES = ROOT / "corpus" / "references.json"
 TEMPLATES = ROOT / "templates"
 BASE_URL = "https://avvohacker.github.io/publications/"
+CITE_LABELS = {"alis": "ALIS", "merlt": "MERL-T", "rlcf": "RLCF", "kcp": "KCP"}
+CITE_ORDER = list(CITE_LABELS)
 
 
 def read_corpus() -> list[dict]:
@@ -43,8 +48,26 @@ def read_corpus() -> list[dict]:
     return records
 
 
+def read_references() -> dict[str, dict]:
+    try:
+        data = json.loads(REFERENCES.read_text(encoding="utf-8"))
+    except FileNotFoundError as exc:
+        raise SystemExit(f"Missing bibliography: {REFERENCES}") from exc
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"{REFERENCES}: invalid JSON: {exc}") from exc
+    if not isinstance(data, dict):
+        raise SystemExit("corpus/references.json must contain an object")
+    return data
+
+
 def esc(value: object) -> str:
     return html.escape(str(value), quote=True)
+
+
+def cite_html(text: str) -> str:
+    """Escape a citation and keep its simple *italic* emphasis."""
+    escaped = esc(text)
+    return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", escaped)
 
 
 FORMULA_BLOCK_RE = re.compile(
@@ -187,13 +210,45 @@ def reference_class(text: str) -> str:
     return before + after
 
 
+def anchor_references(text: str) -> str:
+    """Give each numbered reference a stable anchor for the bibliography page."""
+    marker = "<h2>References</h2>"
+    index = text.find(marker)
+    if index == -1:
+        return text
+    before, after = text[:index], text[index:]
+    after = after.replace(marker, '<h2 id="references">References</h2>', 1)
+
+    def ordered_list(match: re.Match[str]) -> str:
+        attrs, body = match.group(1), match.group(2)
+        start = re.search(r'start="(\d+)"', attrs)
+        number = int(start.group(1)) if start else 1
+
+        def item(match: re.Match[str]) -> str:
+            nonlocal number
+            anchor = f'<li id="ref-{number}">'
+            number += 1
+            content = re.sub(
+                r"(https?://[^\s<]+)",
+                r'<a href="\1">\1</a>',
+                match.group(1),
+            )
+            return anchor + content + "</li>"
+
+        body = re.sub(r"<li>(.*?)</li>", item, body, flags=re.DOTALL)
+        return f"<ol{attrs}>{body}</ol>"
+
+    after = re.sub(r"<ol\b([^>]*)>(.*?)</ol>", ordered_list, after, flags=re.DOTALL)
+    return before + after
+
+
 def wrap_sections(text: str) -> str:
-    parts = re.split(r"(?=<h2>)", text)
+    parts = re.split(r"(?=<h2\b)", text)
     out = []
     for part in parts:
         if not part.strip():
             continue
-        if part.startswith("<h2>"):
+        if part.startswith("<h2"):
             out.append("<section>\n" + part.strip() + "\n</section>")
         else:
             out.append(part.strip())
@@ -206,6 +261,7 @@ def body_html(record: dict) -> str:
     rendered = wrap_tables(rendered)
     rendered = caption_classes(rendered)
     rendered = reference_class(rendered)
+    rendered = anchor_references(rendered)
     return wrap_sections(rendered)
 
 
@@ -293,61 +349,109 @@ def index_head() -> str:
     lines = [
         '  <meta charset="UTF-8">',
         '  <meta name="viewport" content="width=device-width, initial-scale=1.0">',
+        '  <meta name="author" content="Daniele Allega">',
         '  <meta name="description" content="Peer-reviewed publications of Daniele Allega: conference papers and book-of-abstracts contributions on artificial legal intelligence, platforms and the digital economy (CIDE 2025).">',
         "  <title>Daniele Allega — Publications</title>",
         f'  <link rel="canonical" href="{BASE_URL}">',
         '  <link rel="alternate" type="application/x-bibtex" href="publications.bib" title="BibTeX">',
         '  <link rel="alternate" type="application/vnd.citationstyles.csl+json" href="publications.csl.json" title="CSL-JSON">',
         '  <link rel="alternate" type="application/x-ndjson" href="corpus/publications.jsonl" title="Canonical corpus (JSONL)">',
+        '  <link rel="alternate" type="application/json" href="corpus/references.json" title="Bibliography corpus (JSON)">',
         '  <link rel="stylesheet" href="css/style.css">',
     ]
     return "\n".join(lines)
 
 
-def nav(record: dict) -> str:
+def bibliography_head() -> str:
     lines = [
-        '<nav class="cide-nav">',
-        '  <div class="cide-nav-inner">',
+        '  <meta charset="UTF-8">',
+        '  <meta name="viewport" content="width=device-width, initial-scale=1.0">',
+        '  <meta name="author" content="Daniele Allega">',
+        '  <meta name="description" content="The works cited in the CIDE 2025 publications of Daniele Allega, consolidated and deduplicated.">',
+        "  <title>Bibliography — Daniele Allega</title>",
+        f'  <link rel="canonical" href="{BASE_URL}bibliography.html">',
+        '  <link rel="alternate" type="application/x-bibtex" href="publications.bib" title="BibTeX">',
+        '  <link rel="alternate" type="application/vnd.citationstyles.csl+json" href="publications.csl.json" title="CSL-JSON">',
+        '  <link rel="alternate" type="application/json" href="corpus/references.json" title="Bibliography corpus (JSON)">',
+        '  <link rel="stylesheet" href="css/style.css">',
+    ]
+    return "\n".join(lines)
+
+
+def header(active: str) -> str:
+    links = [
+        ("Publications", "index.html", "publications"),
+        ("Bibliography", "bibliography.html", "bibliography"),
+    ]
+    items = []
+    for label, href, key in links:
+        current = ' aria-current="page"' if key == active else ""
+        items.append(f'      <a href="{href}"{current}>{label}</a>')
+    items.append(
+        '      <a href="https://orcid.org/0009-0006-5359-6102" rel="me">ORCID</a>'
+    )
+    return "\n".join(
+        [
+            '<header class="site-header">',
+            '  <div class="site-header-inner">',
+            '    <a class="site-brand" href="index.html">',
+            '      <span class="site-brand-name">Daniele Allega</span>',
+            '      <span class="site-brand-tag">Publications</span>',
+            "    </a>",
+            '    <nav class="site-nav" aria-label="Site">',
+            *items,
+            "    </nav>",
+            "  </div>",
+            "</header>",
+        ]
+    )
+
+
+def breadcrumb(record: dict) -> str:
+    lines = [
+        '<nav class="breadcrumb" aria-label="Breadcrumb">',
+        '  <div class="breadcrumb-inner">',
         '    <a href="index.html">Publications</a>',
-        '    <span class="sep">›</span>',
+        '    <span class="sep" aria-hidden="true">/</span>',
     ]
     if record["kind"] == "abstract":
         lines += [
             "    <span>Book of Abstracts 2025</span>",
-            '    <span class="sep">›</span>',
+            '    <span class="sep" aria-hidden="true">/</span>',
         ]
     lines += [
-        f'    <span class="current">{esc(record["short_title"])}</span>',
+        f'    <span class="current" aria-current="page">{esc(record["short_title"])}</span>',
         "  </div>",
         "</nav>",
     ]
     return "\n".join(lines)
 
 
-def footer(record: dict) -> str:
-    ident = record["identifier"]
-    if record["kind"] == "full":
-        lines = [
-            '<footer class="cide-footer">',
-            f'  <p><strong>{esc(record["venue"]["publisher"])}</strong> · 39, Boulevard București, 100680 Ploiești, Romania</p>',
-            f'  <p class="isbn">{ident["type"]} {esc(ident["value"])} · CIDE 2025 Proceedings · pp. {esc(record["pages"]["printed"])}</p>',
-            '  <p style="margin-top:0.5rem"><a href="index.html">← Back to publications</a></p>',
+def footer() -> str:
+    return "\n".join(
+        [
+            '<footer class="site-footer">',
+            '  <div class="site-footer-inner">',
+            '    <p class="footer-name">Daniele Allega</p>',
+            "    <p>Universitas Mercatorum · LUISS Guido Carli</p>",
+            '    <p class="footer-links">',
+            '      <a href="https://orcid.org/0009-0006-5359-6102">ORCID 0009-0006-5359-6102</a>',
+            '      <span aria-hidden="true">·</span>',
+            '      <a href="index.html">Publications</a>',
+            '      <span aria-hidden="true">·</span>',
+            '      <a href="bibliography.html">Bibliography</a>',
+            "    </p>",
+            '    <p class="footer-rights">© 2026 Daniele Allega · All rights reserved</p>',
+            "  </div>",
             "</footer>",
         ]
-    else:
-        lines = [
-            '<footer class="cide-footer">',
-            f'  <p><strong>{esc(record["venue"]["publisher"])}</strong> · {esc(record["venue"]["label"])}</p>',
-            f'  <p>{ident["type"]} {esc(ident["value"])} · pp. {esc(record["pages"]["printed"])}</p>',
-            '  <p style="margin-top:0.5rem"><a href="index.html">← Back to publications</a></p>',
-            "</footer>",
-        ]
-    return "\n".join(lines)
+    )
 
 
 def main_full(record: dict) -> str:
     parts = [
         '  <div class="paper-header">',
+        f'    <div class="paper-kicker">{esc(record["venue"]["label"])} · pp. {esc(record["pages"]["printed"])}</div>',
         f'    <h1 class="paper-title">{esc(record["title"])}</h1>',
         "",
         '    <div class="paper-authors">',
@@ -460,9 +564,10 @@ def page(record: dict, by_id: dict[str, dict]) -> str:
         content = main_abstract(record, by_id[record["related"]])
     return (
         template.replace("{{head}}", head(record))
-        .replace("{{nav}}", nav(record))
+        .replace("{{header}}", header("publications"))
+        .replace("{{breadcrumb}}", breadcrumb(record))
         .replace("{{main}}", content)
-        .replace("{{footer}}", footer(record))
+        .replace("{{footer}}", footer())
         .replace("<br/>", "<br>")
     )
 
@@ -502,17 +607,108 @@ def card(record: dict, by_id: dict[str, dict]) -> str:
     )
 
 
-def index(records: list[dict]) -> str:
+def index(records: list[dict], references: dict[str, dict]) -> str:
     by_id = {r["id"]: r for r in records}
     full = [r for r in records if r["kind"] == "full"]
     abstracts = [r for r in records if r["kind"] == "abstract"]
-    cards = ['<div class="section-label">2026 · Conference Proceedings</div>', "", '<div class="papers-grid">', ""]
+    cards = ['  <h2 class="section-label">Proceedings · 2026</h2>', "", '  <div class="papers-grid">', ""]
     cards += [card(r, by_id) + "\n" for r in full]
-    cards += ["</div>", "", '<div class="section-label">2025 · Book of Abstracts</div>', "", '<div class="papers-grid">', ""]
+    cards += ["  </div>", "", '  <h2 class="section-label">Book of Abstracts · 2025</h2>', "", '  <div class="papers-grid">', ""]
     cards += [card(r, by_id) + "\n" for r in abstracts]
-    cards += ["</div>"]
+    cards += ["  </div>"]
+    stats = [
+        (str(len(records)), "publications"),
+        (str(len(full)), "proceedings papers"),
+        (str(len(abstracts)), "book abstracts"),
+        (str(len(references)), "cited works"),
+    ]
+    stats_html = "\n".join(
+        f'      <div class="stat"><dt class="stat-label">{label}</dt>'
+        f'<dd class="stat-value">{value}</dd></div>'
+        for value, label in stats
+    )
     template = (TEMPLATES / "index.html").read_text(encoding="utf-8")
-    return template.replace("{{head}}", index_head()).replace("{{cards}}", "\n".join(cards))
+    return (
+        template.replace("{{head}}", index_head())
+        .replace("{{header}}", header("publications"))
+        .replace("{{stats}}", stats_html)
+        .replace("{{cards}}", "\n".join(cards))
+        .replace("{{bib_count}}", str(len(references)))
+        .replace("{{footer}}", footer())
+    )
+
+
+def bibliography(records: list[dict], references: dict[str, dict]) -> str:
+    def sort_text(citation: str) -> str:
+        plain = unicodedata.normalize("NFKD", citation).encode("ascii", "ignore").decode()
+        return plain.casefold()
+
+    groups: dict[str, list[str]] = {}
+    for key in sorted(references, key=lambda key: sort_text(references[key]["citation"])):
+        letter = sort_text(references[key]["citation"])[:1].upper()
+        groups.setdefault(letter if letter.isalpha() else "#", []).append(key)
+
+    alpha = "".join(
+        f'<a href="#letter-{"other" if letter == "#" else letter.lower()}">{letter}</a>'
+        for letter in groups
+    )
+    alpha = (
+        '<nav class="alpha-nav" aria-label="Bibliography sections">'
+        f"{alpha}</nav>"
+    )
+
+    entries = []
+    known = {record["id"] for record in records}
+    for letter, keys in groups.items():
+        entries += [
+            f'<section class="bib-section" id="letter-{"other" if letter == "#" else letter.lower()}">',
+            f'  <h2 class="letter-heading">{letter}</h2>',
+            '  <ol class="bib-list">',
+        ]
+        for key in keys:
+            entry = references[key]
+            links = " ".join(
+                f'<a class="bib-link" href="{esc(link["url"])}">{esc(link["label"])}</a>'
+                for link in entry.get("links", [])
+            )
+            citation = cite_html(entry["citation"])
+            if links:
+                citation += f" {links}"
+            cited = []
+            for publication in CITE_ORDER:
+                if publication not in entry.get("cited_in", {}):
+                    continue
+                number = entry["cited_in"][publication]
+                label = esc(CITE_LABELS[publication])
+                if publication not in known:
+                    continue
+                if number is None:
+                    cited.append(
+                        f'<a href="{publication}.html#references">{label} '
+                        '<span class="bib-unnumbered">unnumbered</span></a>'
+                    )
+                else:
+                    cited.append(
+                        f'<a href="{publication}.html#ref-{number}">{label} <span class="bib-refnum">{number}</span></a>'
+                    )
+            entries += [
+                f'    <li class="bib-entry" id="bib-{key}">',
+                f'      <p class="bib-citation">{citation}</p>',
+                '      <p class="bib-meta"><span class="bib-cited-label">Cited in</span> '
+                + '<span class="bib-sep" aria-hidden="true">·</span>'.join(cited)
+                + "</p>",
+                "    </li>",
+            ]
+        entries += ["  </ol>", "</section>"]
+    template = (TEMPLATES / "bibliography.html").read_text(encoding="utf-8")
+    return (
+        template.replace("{{head}}", bibliography_head())
+        .replace("{{header}}", header("bibliography"))
+        .replace("{{count}}", str(len(references)))
+        .replace("{{alpha}}", alpha)
+        .replace("{{entries}}", "\n".join(entries))
+        .replace("{{footer}}", footer())
+    )
 
 
 def bibtex(records: list[dict]) -> str:
@@ -606,7 +802,7 @@ def csl(records: list[dict]) -> str:
 
 
 def sitemap(records: list[dict]) -> str:
-    urls = [BASE_URL] + [r["canonical"] for r in records]
+    urls = [BASE_URL, f"{BASE_URL}bibliography.html"] + [r["canonical"] for r in records]
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -619,9 +815,11 @@ def sitemap(records: list[dict]) -> str:
 
 def build() -> dict[str, str]:
     records = read_corpus()
+    references = read_references()
     by_id = {r["id"]: r for r in records}
     output = {f"{r['id']}.html": page(r, by_id) for r in records}
-    output["index.html"] = index(records)
+    output["index.html"] = index(records, references)
+    output["bibliography.html"] = bibliography(records, references)
     output["publications.bib"] = bibtex(records)
     output["publications.csl.json"] = csl(records)
     output["sitemap.xml"] = sitemap(records)

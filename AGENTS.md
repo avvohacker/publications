@@ -10,9 +10,10 @@ published by Petroleum-Gas University of Ploiești Publishing House.
 
 ## Repository at a glance
 
-The site is generated from a canonical corpus. The HTML, catalogue, BibTeX,
-CSL-JSON and sitemap are build output; edit the corpus and templates, never the
-generated files. There is no framework and no client-side JavaScript.
+The site is generated from a canonical corpus. The HTML, catalogue, consolidated
+bibliography, BibTeX, CSL-JSON and sitemap are build output; edit the corpus and
+templates, never the generated files. There is no framework and no client-side
+JavaScript.
 
 - `corpus/publications.jsonl` — the single source of truth: one record per
   publication with metadata, authors, abstract, source PDF/hash/page range,
@@ -21,13 +22,17 @@ generated files. There is no framework and no client-side JavaScript.
   with formulas as LaTeX.
 - `corpus/formulas.json` — the formula index: display/inline kind, publication,
   PDF page, LaTeX source, speech fallback and normalized PDF tokens.
-- `templates/page.html`, `templates/index.html` — shared page shells.
+- `corpus/references.json` — the consolidated bibliography: one entry per work
+  cited by the four proceedings papers, with links and the reference number in
+  each paper.
+- `templates/page.html`, `templates/index.html`, `templates/bibliography.html`
+  — shared page shells.
 - `scripts/build_site.py` — corpus → HTML/BibTeX/CSL/sitemap generator.
 - `scripts/verify_sources.py` — generated-output and corpus verifier, with an
   optional PDF mode.
-- `index.html`, `alis.html`, `merlt.html`, `rlcf.html`, `kcp.html`,
-  `boa-kcp.html`, `boa-rlcf.html`, `boa-alis.html`, `boa-merlt.html` —
-  generated pages; do not edit by hand.
+- `index.html`, `bibliography.html`, `alis.html`, `merlt.html`, `rlcf.html`,
+  `kcp.html`, `boa-kcp.html`, `boa-rlcf.html`, `boa-alis.html`, `boa-merlt.html`
+  — generated pages; do not edit by hand.
 - `publications.bib`, `publications.csl.json`, `sitemap.xml` — generated
   exports; do not edit by hand.
 - `css/style.css` — the only stylesheet. All pages link it; there are no
@@ -58,6 +63,13 @@ generated files. There is no framework and no client-side JavaScript.
   its published source and metadata are available.
 - Never fabricate a DOI, page, affiliation, quotation, citation or peer-review
   claim. If the source does not state it, do not add it.
+- The bibliography is a consolidated editorial layer, not a replacement for the
+  published reference lists. `corpus/references.json` deduplicates works across
+  papers; each paper still prints its own numbered list verbatim. A reference
+  number in `cited_in` must match that list exactly.
+- Never silently correct a published reference-list error. Keep the printed
+  list as published, and report the discrepancy to the author before deciding
+  whether to add a note or an erratum.
 
 ## Page structure
 
@@ -70,12 +82,18 @@ Every page has:
 - the personal masthead (name, subtitle, ORCID link) and the footer;
 - one `<h1>`.
 
-Inner pages add a `.cide-nav` breadcrumb (`Publications` → current title, with
-the venue as an intermediate crumb on abstract pages) and a `main` element. Abstract pages carry a `.pub-kicker`, the
-publication header, the abstract text, a `dl.pub-details` block, a
-`.citation-box` with "How to cite", and a `.related-pub` link. Full-paper pages
-carry the proceedings metadata line and a note linking the peer-reviewed
-abstract publication.
+Inner pages add a `.breadcrumb` (`Publications` → current title, with the venue
+as an intermediate crumb on abstract pages) and a `main` element. Abstract pages
+carry a `.pub-kicker`, the publication header, the abstract text, a
+`dl.pub-details` block, a `.citation-box` with "How to cite", and a
+`.related-pub` link. Full-paper pages carry a `.paper-kicker` with the venue and
+printed pages, and a note linking the peer-reviewed abstract publication.
+
+The catalogue homepage is a personal `main.home`: a `.home-hero` with name,
+research line, affiliations, counts and machine-readable links, then the
+publication collections and a bibliography teaser. The bibliography page
+carries `.page-intro`, an `.alpha-nav`, and one `.bib-section` per initial with
+`.bib-entry` items and "Cited in" links to each paper's `#ref-N` anchors.
 
 Use the existing semantic classes before inventing new ones. The HTML is
 generated, but new CSS belongs in `css/style.css`; keep one source of truth for
@@ -85,10 +103,11 @@ consistent with existing pages.
 
 ## Visual style
 
-- Academic, print-like layout: navy `#1B2B4B`, orange `#E87722`, off-white
-  `#F7F6F3`, 860px content width.
-- EB Garamond for body text, Source Sans 3 for interface and metadata, Source
-  Code Pro for code.
+- Personal academic identity, not a proceedings stylesheet: warm paper
+  `#FAF7F0`, ink `#1B1E1A`, rust accent `#8A3B2A`, soft rule `#DDD5C6`.
+- A 760px reading column for papers and a 1040px catalogue/bibliography width.
+- Newsreader for display and body text, Inter for interface and metadata, IBM
+  Plex Mono for code. No university masthead, journal badges or journal colours.
 - English is the content language. Preserve published spelling, accents, en
   dashes and `&amp;` escaping.
 - Formulas are authored as LaTeX and rendered to native MathML at build time.
@@ -99,8 +118,8 @@ consistent with existing pages.
 - There is currently no first-party JavaScript; external assets are limited to
   Google Fonts. The generator is server-side; every publication must remain
   readable and citable without JavaScript.
-- Keep the masthead, breadcrumb, header, body, details/citation/related blocks
-  and footer in the established order.
+- Keep the site header, breadcrumb, paper header, body, details/citation/related
+  blocks and footer in the established order.
 
 ## Publication workflow
 
@@ -120,16 +139,21 @@ consistent with existing pages.
    emits it as MathML `alttext` plus a hidden `aria-describedby` description,
    and preserves the LaTeX in a
    `<semantics>`/`<annotation encoding="application/x-tex">` block.
-5. For abstract records, put the published citation markup in
+5. When a body adds, removes or renumbers a citation, update
+   `corpus/references.json`: one entry per work with a stable key, the citation
+   text without URLs, its `links`, and `cited_in` numbers for every paper. The
+   number must match the published list exactly.
+6. For abstract records, put the published citation markup in
    `html.citation` and the related-publication citation in
    `html.related_citation`. For full papers, keep the metadata line and
    peer-review note in `html.meta`/`html.note` consistent with the source.
-6. If the item belongs to a new venue, add its venue label, book title and
+7. If the item belongs to a new venue, add its venue label, book title and
    identifier handling rather than forcing it into CIDE.
-7. Update the tables and structure tree in `README.md` and, if fields changed,
+8. Update the tables and structure tree in `README.md` and, if fields changed,
    `corpus/README.md`.
-8. Run `python3 scripts/build_site.py`, then the checks below; commit the corpus,
-   templates, formula index and regenerated output together, then push.
+9. Run `python3 scripts/build_site.py`, then the checks below; commit the corpus,
+   templates, formula index, bibliography and regenerated output together, then
+   push.
 
 ## Verification
 
@@ -147,11 +171,16 @@ browser check.
   one generated block per display formula, exact inline LaTeX, a TeX annotation
   on every MathML block and the indexed `alttext`/`aria-describedby` speech
   fallbacks.
+- The default verifier also checks `corpus/references.json`: every numbered
+  reference is assigned exactly once, its citation core matches the published
+  list, citations and links are not duplicated, and every link is well formed
+  and appears in at least one paper that cites the work.
 - Full-text mode checks the official PDFs and the four proceedings bodies:
   `python3 scripts/verify_sources.py --proceedings … --boa … --full` (requires
   `pypdf`). It must pass; it exits non-zero on any published body sentence that
-  is absent or paraphrased, or on a missing formula token on its PDF page. Do
-  not weaken the check to make it pass.
+  is absent or paraphrased, a missing formula token on its PDF page, or a
+  reference list whose numbering or wording differs from the PDF. Do not weaken
+  the check to make it pass.
 - Serve the site locally with `python3 -m http.server 3000` (add
   `--bind 0.0.0.0` when testing from a cloud preview).
 - Check that tags are balanced, every internal link resolves, each page has

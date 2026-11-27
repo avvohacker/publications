@@ -2,7 +2,8 @@
 """Verify the CIDE 2025 catalogue against its single canonical source.
 
 `corpus/publications.jsonl` is the source of truth for metadata and abstracts;
-`corpus/text/*.md` holds the four full-paper bodies. The HTML pages, catalogue,
+`corpus/text/*.md` holds the four full-paper bodies; `corpus/references.json`
+is the consolidated bibliography. The HTML pages, catalogue, bibliography,
 BibTeX, CSL-JSON and sitemap are generated from that corpus.
 
 Default mode (no PDFs needed):
@@ -12,8 +13,10 @@ Default mode (no PDFs needed):
 It checks that every committed generated file is byte-for-byte what the
 generator produces from the corpus, that the corpus is internally consistent,
 that every formula label and inline LaTeX source matches `corpus/formulas.json`,
-and that every MathML block has a TeX annotation and that indexed speech
-fallbacks have both an `alttext` and a valid hidden description reference.
+that every MathML block has a TeX annotation and that indexed speech fallbacks
+have both an `alttext` and a valid hidden description reference, and that every
+published numbered reference is indexed once in `corpus/references.json` with
+the right citation.
 
 Full mode also checks the corpus against the official publisher PDFs:
 
@@ -23,9 +26,11 @@ Full mode also checks the corpus against the official publisher PDFs:
 
 Full mode needs `pypdf` (`python3 -m pip install pypdf`). It first checks the
 pinned SHA-256, then verifies each abstract against the PDF, checks that every
-published proceedings body sentence is present, and checks each formula's
-normalized tokens on its indexed PDF page. It exits non-zero on drift, a
-missing sentence, a paraphrased passage or a missing formula token.
+published proceedings body sentence is present, checks each formula's
+normalized tokens on its indexed PDF page, and compares every reference list
+with the publisher's numbering and wording. It exits non-zero on drift, a
+missing sentence, a paraphrased passage, a missing formula token or a
+reference-list mismatch.
 """
 
 from __future__ import annotations
@@ -42,6 +47,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FORMULAS = ROOT / "corpus" / "formulas.json"
+REFERENCES = ROOT / "corpus" / "references.json"
 MATH_BLOCK_RE = re.compile(r"<math\b.*?</math>", re.DOTALL)
 ANNOTATION_RE = re.compile(
     r'<annotation encoding="application/x-tex">(.*?)</annotation>', re.DOTALL
@@ -155,6 +161,215 @@ def load_formulas() -> dict:
     if not isinstance(data, dict):
         raise SystemExit("corpus/formulas.json must contain an object")
     return data
+
+
+def load_references() -> dict:
+    if not REFERENCES.is_file():
+        raise SystemExit(f"bibliography index missing: {REFERENCES}")
+    data = json.loads(REFERENCES.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise SystemExit("corpus/references.json must contain an object")
+    return data
+
+
+def markdown_references(body: str) -> tuple[list[tuple[int, str]], list[str]]:
+    """Numbered reference items and unnumbered notes from a Markdown body."""
+    marker = "## References"
+    if marker not in body:
+        return [], []
+    numbered: list[list] = []
+    bullets: list[str] = []
+    current: list | None = None
+    for line in body.split(marker, 1)[1].splitlines():
+        match = re.match(r"^(\d+)\.\s+(.*)$", line)
+        if match:
+            current = [int(match.group(1)), match.group(2).strip()]
+            numbered.append(current)
+            continue
+        bullet = re.match(r"^[-*]\s+(.*)$", line)
+        if bullet:
+            bullets.append(bullet.group(1).strip())
+            current = None
+            continue
+        if current and line.strip():
+            current[1] += " " + line.strip()
+    return [(number, text) for number, text in numbered], bullets
+
+
+def reference_norm(value: str) -> str:
+    """Normalize a reference for comparison without erasing its wording."""
+    value = re.sub(r"https?://\S+", " ", value)
+    value = value.replace("\u00ad", "")
+    value = value.replace("\u2013", "-").replace("\u2014", "-").replace("\u2019", "'")
+    # The same work is cited as 2024 and 2024b in different papers.
+    value = re.sub(r"(?<=\d{4})[a-z](?=\))", "", value)
+    value = unicodedata.normalize("NFKC", value).casefold()
+    value = re.sub(r"[^a-z0-9\u00e0-\u00ff]+", " ", value)
+    return " ".join(value.split())
+
+
+def reference_core(value: str, words: int = 14) -> str:
+    return " ".join(reference_norm(value).split()[:words])
+
+
+def check_references(records: list[dict], references: dict) -> list[str]:
+    """Check the consolidated bibliography against every published list."""
+    errors: list[str] = []
+    by_id = {record["id"]: record for record in records}
+    bodies = {
+        record["id"]: (ROOT / "corpus" / record["body"]).read_text(encoding="utf-8")
+        for record in records
+        if record.get("kind") == "full" and record.get("body")
+    }
+    citations: dict[str, str] = {}
+    links: dict[str, str] = {}
+
+    for key, entry in references.items():
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
+            errors.append(f"{key}: invalid bibliography key")
+        citation = entry.get("citation")
+        if not isinstance(citation, str) or not citation.strip():
+            errors.append(f"{key}: missing citation")
+            continue
+        if "http" in citation:
+            errors.append(f"{key}: citation must keep URLs out of the citation text")
+        normalized = reference_norm(citation)
+        if normalized in citations:
+            errors.append(f"{key}: duplicate of {citations[normalized]}")
+        citations[normalized] = key
+        for link in entry.get("links", []):
+            if not isinstance(link, dict):
+                errors.append(f"{key}: link must be an object")
+                continue
+            if not isinstance(link.get("label"), str) or not link["label"].strip():
+                errors.append(f"{key}: link has no label")
+            url = link.get("url", "")
+            if not isinstance(url, str) or not re.match(r"https?://\S+$", url):
+                errors.append(f"{key}: invalid link URL {url!r}")
+                continue
+            if url in links and links[url] != key:
+                errors.append(f"{key}: link also used by {links[url]}: {url}")
+            links[url] = key
+            cited = entry.get("cited_in")
+            if isinstance(cited, dict) and not any(
+                url in bodies.get(publication, "") for publication in cited
+            ):
+                errors.append(f"{key}: link not found in any cited paper: {url}")
+        cited_in = entry.get("cited_in")
+        if not isinstance(cited_in, dict) or not cited_in:
+            errors.append(f"{key}: cited_in must be a non-empty object")
+            continue
+        for publication, number in cited_in.items():
+            if publication not in by_id:
+                errors.append(f"{key}: unknown publication {publication!r}")
+            if number is not None and (not isinstance(number, int) or number < 1):
+                errors.append(f"{key}: citation number must be a positive integer or null")
+
+    for record in records:
+        if record["kind"] != "full":
+            continue
+        body = (ROOT / "corpus" / record["body"]).read_text(encoding="utf-8")
+        numbered, bullets = markdown_references(body)
+        numbers = {number for number, _ in numbered}
+        items = dict(numbered)
+        if not numbered:
+            errors.append(f"{record['id']}: no numbered reference list found")
+            continue
+        section = " ".join(text for _, text in numbered) + " " + " ".join(bullets)
+        assigned: dict[int, str] = {}
+        for key, entry in references.items():
+            cited_in = entry.get("cited_in", {})
+            if record["id"] not in cited_in:
+                continue
+            number = cited_in[record["id"]]
+            if number is None:
+                if reference_core(entry["citation"]) not in reference_norm(section):
+                    errors.append(
+                        f"{key}: not present in the unnumbered notes of {record['id']}"
+                    )
+                continue
+            if number in assigned:
+                errors.append(
+                    f"{record['id']} reference {number}: assigned to both "
+                    f"{assigned[number]} and {key}"
+                )
+            assigned[number] = key
+            if number not in items:
+                errors.append(f"{key}: {record['id']} has no reference {number}")
+            elif not (
+                reference_core(items[number]).startswith(reference_core(entry["citation"]))
+                or reference_core(entry["citation"]).startswith(reference_core(items[number]))
+            ):
+                errors.append(
+                    f"{key}: does not match {record['id']} reference {number}: "
+                    f"{items[number][:120]}"
+                )
+        missing = sorted(numbers - set(assigned))
+        extra = sorted(set(assigned) - numbers)
+        if missing:
+            errors.append(f"{record['id']}: unindexed references {missing}")
+        if extra:
+            errors.append(f"{record['id']}: indexed numbers that do not exist {extra}")
+    return errors
+
+
+def pdf_references(pages: list[str]) -> list[tuple[int, str]]:
+    """Numbered references from the publisher PDF, dehyphenated."""
+    raw = clean_pages(pages)
+    index = raw.rfind("References")
+    if index == -1:
+        return []
+    section = raw[index + len("References"):]
+    items: list[list] = []
+    current: list | None = None
+    for line in section.splitlines():
+        text = line.strip()
+        if not text or re.fullmatch(r"\d{1,3}", text):
+            continue
+        match = re.match(r"^(\d+)\.\s+(.*)$", text)
+        expected = items[-1][0] + 1 if items else 1
+        if match and int(match.group(1)) == expected:
+            current = [int(match.group(1)), match.group(2)]
+            items.append(current)
+        elif current:
+            current[1] += " " + text
+    cleaned = []
+    for number, text in items:
+        text = re.sub(r"\s+", " ", text.replace("\u00ad", ""))
+        text = re.sub(r"-\s+", "-", text)
+        cleaned.append((number, text.strip()))
+    return cleaned
+
+
+def check_reference_pdf(record: dict, pages: list[str]) -> list[str]:
+    """Compare each published reference list with the official PDF."""
+    errors: list[str] = []
+    if record["kind"] != "full":
+        return errors
+    body = (ROOT / "corpus" / record["body"]).read_text(encoding="utf-8")
+    numbered, _ = markdown_references(body)
+    published = pdf_references(pages)
+    if [number for number, _ in numbered] != [number for number, _ in published]:
+        errors.append(
+            "reference numbering differs from the PDF "
+            f"(corpus {len(numbered)} items, PDF {len(published)})"
+        )
+    corpus_items = dict(numbered)
+    for number, pdf_text in published:
+        corpus_text = corpus_items.get(number)
+        if corpus_text is None:
+            errors.append(f"reference {number}: missing from the corpus")
+            continue
+        left, right = reference_norm(pdf_text), reference_norm(corpus_text)
+        if left.startswith(right) or right.startswith(left):
+            continue
+        ratio = SequenceMatcher(None, left, right).ratio()
+        if ratio < 0.97:
+            errors.append(
+                f"reference {number}: differs from the published PDF "
+                f"({pdf_text[:150]})"
+            )
+    return errors
 
 
 def check_formulas(records: list[dict], formulas: dict) -> list[str]:
@@ -419,8 +634,10 @@ def main() -> int:
 
     records = build_site.read_corpus()
     formulas = load_formulas()
+    references = load_references()
     errors = (
         check_corpus(records)
+        + check_references(records, references)
         + check_formulas(records, formulas)
         + check_math_accessibility(records, formulas)
         + check_generated(records)
@@ -446,7 +663,11 @@ def main() -> int:
             html = html_path.read_text(encoding="utf-8") if html_path.exists() else generated.get(f"{record['id']}.html", "")
             pdf = args.proceedings if record["source"]["pdf"] == "proceedings" else args.boa
             pages = load_record_pages(pdf, record)
-            record_errors = check_pdf(record, html, pages) + check_formula_pdf(record, pages, formulas)
+            record_errors = (
+                check_pdf(record, html, pages)
+                + check_formula_pdf(record, pages, formulas)
+                + check_reference_pdf(record, pages)
+            )
             if record_errors:
                 errors.append(f"{record['id']}.html:")
                 errors.extend(f"  {error}" for error in record_errors)
@@ -463,7 +684,7 @@ def main() -> int:
         mode += ", with PDF text checks"
     print(
         f"Source verification passed: 8 publications, {len(formulas)} formulas, "
-        f"{len(build_site.build())} generated files ({mode})."
+        f"{len(references)} cited works, {len(build_site.build())} generated files ({mode})."
     )
     return 0
 

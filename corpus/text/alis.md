@@ -181,25 +181,26 @@ Our contribution lies in demonstrating that identified tensions — between open
 8. Benkler, Y. (2006). The wealth of networks: How social production transforms markets and freedom. Yale University Press.
 9. Castells, M. (2015). Networks of outrage and hope: Social movements in the Internet age (2nd ed.). Polity Press.
 10. Constantinides, P., Henfridsson, O., & Parker, G. G. (2018). Platforms and infrastructures in the digital age. Information Systems Research, 29(2), 381–400. https://doi.org/10.1287/isre.2018.0794
-11. Durand, C. (2020). Techno-féodalisme: Critique de l'économie numérique. Zones. 12. Dworkin, R. (1986). Law's empire. Harvard University Press.
-12. Eaton, B., Elaluf-Calderwood, S., Sørensen, C., & Yoo, Y. (2015). Distributed tuning of boundary resources: The case of Apple's iOS service system. MIS Quarterly, 39(1), 217–243. https://doi.org/10.25300/MISQ/2015/39.1.10
-13. Flood, J. A. (2019). Legal professionals of the future: Their ethos, role and skills. In M. DeStefano & G. Dobrauz-Saldapenna (Eds.), New suits: Appetite for disruption in the legal world. Stämpfli Verlag.
-14. Hänninen, M., Rusanen, O., & Paavola, L. (2018). Creating the foundation for a functioning internal platform. In A. Smedlund, A. Lindblom, & L. Mitronen (Eds.), Collaborative value co-creation in the platform economy (pp. 147–165). Springer. https://doi.org/10.1007/978-981-10-8956-5_8
-15. Hart, H. L. A. (1961). The concept of law. Oxford University Press.
-16. Hevner, A. R., March, S. T., Park, J., & Ram, S. (2004). Design science in information systems research. MIS Quarterly, 28(1), 75–105. https://doi.org/10.2307/25148625
-17. Hildebrandt, M. (2018). Law as computation in the era of artificial legal intelligence: Speaking law to the power of statistics. University of Toronto Law Journal, 68(S1), 12–35. https://doi.org/10.3138/utlj.20170044
-18. Katsh, E., & Rabinovich-Einy, O. (2017). Digital justice: Technology and the Internet of disputes. Oxford University Press. https://doi.org/10.1093/acprof:oso/9780190464585.001.0001
-19. Katz, D. M., Bommarito, M. J., Gao, S., & Arredondo, P. (2024). GPT-4 passes the bar exam. Philosophical Transactions of the Royal Society A, 382(2270), 20230254. https://doi.org/10.1098/rsta.2023.0254
-20. Kretschmer, T., Leiponen, A., Schilling, M. A., & Vasudeva, G. (2022). Platform ecosystems as meta-organizations: Implications for platform strategies. Strategic Management Journal, 43(3), 405–424. https://doi.org/10.1002/smj.3250
-21. Luhmann, N. (1993). Das Recht der Gesellschaft. Suhrkamp.
-22. Noordegraaf, M. (2015). Hybrid professionalism and beyond: (New) forms of public professionalism in changing organizational and societal contexts. Journal of Professions and Organization, 2(2), 187–206. https://doi.org/10.1093/jpo/jov002
-23. Parker, G. G., Van Alstyne, M. W., & Choudary, S. P. (2016). Platform revolution: How networked markets are transforming the economy — and how to make them work for you. W. W. Norton & Company.
-24. Pasquale, F. (2015). The black box society: The secret algorithms that control money and information. Harvard University Press. https://doi.org/10.4159/harvard.9780674736061
-25. Remus, D., & Levy, F. (2017). Can robots be lawyers? Computers, lawyers, and the practice of law. Georgetown Journal of Legal Ethics, 30(3), 501–558.
-26. Srnicek, N. (2017). Platform capitalism. Polity Press.
-27. Sundararajan, A. (2016). The sharing economy: The end of employment and the rise of crowd-based capitalism. MIT Press.
-28. Surden, H. (2014). Machine learning and law. Washington Law Review, 89(1), 87–115. https://digitalcommons.law.uw.edu/wlr/vol89/iss1/5
-29. Susskind, R. (2017). Tomorrow's lawyers: An introduction to your future (2nd ed.). Oxford University Press.
-30. Tilson, D., Sørensen, C., & Lyytinen, K. (2013). Platform complexity: Lessons from the music industry. Proceedings of the 46th Hawaii International Conference on System Sciences (HICSS), 4625–4634. IEEE. https://doi.org/10.1109/HICSS.2013.449
-31. Varoufakis, Y. (2023). Technofeudalism: What killed capitalism. Bodley Head.
-32. Zuboff, S. (2019). The age of surveillance capitalism: The fight for a human future at the new frontier of power. PublicAffairs.
+11. Durand, C. (2020). Techno-féodalisme: Critique de l'économie numérique. Zones.
+12. Dworkin, R. (1986). Law's empire. Harvard University Press.
+13. Eaton, B., Elaluf-Calderwood, S., Sørensen, C., & Yoo, Y. (2015). Distributed tuning of boundary resources: The case of Apple's iOS service system. MIS Quarterly, 39(1), 217–243. https://doi.org/10.25300/MISQ/2015/39.1.10
+14. Flood, J. A. (2019). Legal professionals of the future: Their ethos, role and skills. In M. DeStefano & G. Dobrauz-Saldapenna (Eds.), New suits: Appetite for disruption in the legal world. Stämpfli Verlag.
+15. Hänninen, M., Rusanen, O., & Paavola, L. (2018). Creating the foundation for a functioning internal platform. In A. Smedlund, A. Lindblom, & L. Mitronen (Eds.), Collaborative value co-creation in the platform economy (pp. 147–165). Springer. https://doi.org/10.1007/978-981-10-8956-5_8
+16. Hart, H. L. A. (1961). The concept of law. Oxford University Press.
+17. Hevner, A. R., March, S. T., Park, J., & Ram, S. (2004). Design science in information systems research. MIS Quarterly, 28(1), 75–105. https://doi.org/10.2307/25148625
+18. Hildebrandt, M. (2018). Law as computation in the era of artificial legal intelligence: Speaking law to the power of statistics. University of Toronto Law Journal, 68(S1), 12–35. https://doi.org/10.3138/utlj.2017-0044
+19. Katsh, E., & Rabinovich-Einy, O. (2017). Digital justice: Technology and the Internet of disputes. Oxford University Press. https://doi.org/10.1093/acprof:oso/9780190464585.001.0001
+20. Katz, D. M., Bommarito, M. J., Gao, S., & Arredondo, P. (2024). GPT-4 passes the bar exam. Philosophical Transactions of the Royal Society A, 382(2270), 20230254. https://doi.org/10.1098/rsta.2023.0254
+21. Kretschmer, T., Leiponen, A., Schilling, M. A., & Vasudeva, G. (2022). Platform ecosystems as meta-organizations: Implications for platform strategies. Strategic Management Journal, 43(3), 405–424. https://doi.org/10.1002/smj.3250
+22. Luhmann, N. (1993). Das Recht der Gesellschaft. Suhrkamp.
+23. Noordegraaf, M. (2015). Hybrid professionalism and beyond: (New) forms of public professionalism in changing organizational and societal contexts. Journal of Professions and Organization, 2(2), 187–206. https://doi.org/10.1093/jpo/jov002
+24. Parker, G. G., Van Alstyne, M. W., & Choudary, S. P. (2016). Platform revolution: How networked markets are transforming the economy — and how to make them work for you. W. W. Norton & Company.
+25. Pasquale, F. (2015). The black box society: The secret algorithms that control money and information. Harvard University Press. https://doi.org/10.4159/harvard.9780674736061
+26. Remus, D., & Levy, F. (2017). Can robots be lawyers? Computers, lawyers, and the practice of law. Georgetown Journal of Legal Ethics, 30(3), 501–558.
+27. Srnicek, N. (2017). Platform capitalism. Polity Press.
+28. Sundararajan, A. (2016). The sharing economy: The end of employment and the rise of crowd-based capitalism. MIT Press.
+29. Surden, H. (2014). Machine learning and law. Washington Law Review, 89(1), 87–115. https://digitalcommons.law.uw.edu/wlr/vol89/iss1/5
+30. Susskind, R. (2017). Tomorrow's lawyers: An introduction to your future (2nd ed.). Oxford University Press.
+31. Tilson, D., Sørensen, C., & Lyytinen, K. (2013). Platform complexity: Lessons from the music industry. Proceedings of the 46th Hawaii International Conference on System Sciences (HICSS), 4625–4634. IEEE. https://doi.org/10.1109/HICSS.2013.449
+32. Varoufakis, Y. (2023). Technofeudalism: What killed capitalism. Bodley Head.
+33. Zuboff, S. (2019). The age of surveillance capitalism: The fight for a human future at the new frontier of power. PublicAffairs.
