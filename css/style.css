@@ -459,6 +459,13 @@ li { margin-bottom: 0.3rem; }
   margin: 1rem 0;
 }
 
+.note-box a {
+  color: var(--orange);
+  text-decoration: none;
+}
+
+.note-box a:hover { text-decoration: underline; }
+
 /* ---------- Page footer ---------- */
 .cide-footer {
   background: var(--navy);
@@ -588,6 +595,153 @@ li { margin-bottom: 0.3rem; }
   margin-top: 0.4rem;
 }
 
+/* ---------- Personal masthead ---------- */
+.masthead-logo-right a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.masthead-logo-right a:hover .logo-badge { background: var(--orange); color: var(--white); }
+
+/* ---------- Publications index ---------- */
+.section-label {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--orange);
+  font-weight: 700;
+  margin: 2.5rem auto 0.75rem;
+  max-width: var(--max-width);
+  padding: 0 var(--col-gutter);
+}
+
+.paper-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.paper-card-title a:hover { color: var(--orange); }
+
+.paper-card-type {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 0.35rem;
+}
+
+.paper-card-venue {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-sm);
+  margin-top: 0.35rem;
+}
+
+.paper-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin-top: 0.55rem;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.paper-card-links a {
+  color: var(--orange);
+  text-decoration: none;
+}
+
+.paper-card-links a:hover { text-decoration: underline; }
+
+.about-publications {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--col-gutter);
+  font-size: 0.95rem;
+  color: var(--text-sm);
+}
+
+/* ---------- Abstract publication pages ---------- */
+.pub-kicker {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--orange);
+  margin-bottom: 0.6rem;
+}
+
+.pub-details {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.4rem 1.25rem;
+  margin: 1.25rem 0 1.75rem;
+  padding: 1.1rem 1.35rem;
+  background: var(--off-white);
+  border: 1px solid var(--gray-lt);
+  border-radius: 4px;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.pub-details dt {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-sm);
+  padding-top: 0.15rem;
+}
+
+.pub-details dd { color: var(--text); }
+
+.pub-details dd a {
+  color: var(--orange);
+  text-decoration: none;
+}
+
+.pub-details dd a:hover { text-decoration: underline; }
+
+.citation-box {
+  border-left: 4px solid var(--navy);
+  background: var(--off-white);
+  padding: 1rem 1.25rem;
+  margin: 0 0 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-sm);
+}
+
+.related-pub {
+  border: 1px solid var(--gray-lt);
+  border-radius: 4px;
+  padding: 1rem 1.25rem;
+  margin: 2rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--text-sm);
+}
+
+.related-pub strong { color: var(--navy); }
+
+.related-pub a {
+  color: var(--orange);
+  text-decoration: none;
+}
+
+.related-pub a:hover { text-decoration: underline; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 640px) {
   .masthead-inner { flex-direction: column; text-align: center; }
@@ -596,6 +750,15 @@ li { margin-bottom: 0.3rem; }
   main { padding: 1.5rem 1rem 3rem; }
   .paper-title { font-size: 1.35rem; }
   .ali-layer-row { flex-direction: column; gap: 0.3rem; }
+  .paper-card { grid-template-columns: 1fr; gap: 0.5rem; }
+  .paper-card-num { font-size: 1.4rem; }
+  .pub-details { grid-template-columns: 1fr; gap: 0.1rem; }
+  .pub-details dt { margin-top: 0.55rem; }
+  .cide-nav { padding: 0.55rem 1rem; }
+  .cide-nav-inner { flex-wrap: wrap; row-gap: 0.15rem; line-height: 1.5; }
+  .cide-nav-inner > * { white-space: nowrap; }
+  .cide-nav-inner > span:not(.current):not(.sep) + .sep { display: none; }
+  .cide-footer a { white-space: nowrap; }
 }
 
 
