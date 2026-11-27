@@ -683,10 +683,7 @@ def bibliography(records: list[dict], references: dict[str, dict]) -> str:
                 if publication not in known:
                     continue
                 if number is None:
-                    cited.append(
-                        f'<a href="{publication}.html#references">{label} '
-                        '<span class="bib-unnumbered">unnumbered</span></a>'
-                    )
+                    cited.append(f'<a href="{publication}.html#references">{label}</a>')
                 else:
                     cited.append(
                         f'<a href="{publication}.html#ref-{number}">{label} <span class="bib-refnum">{number}</span></a>'

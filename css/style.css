@@ -891,7 +891,6 @@ li { overflow-wrap: anywhere; }
 
 .bib-meta a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 .bib-refnum { color: var(--accent); }
-.bib-unnumbered { color: var(--muted); font-style: italic; }
 .bib-sep { color: var(--rule-strong); }
 
 /* ---------- Footer ---------- */
