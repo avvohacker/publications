@@ -9,9 +9,11 @@ the version published by Petroleum-Gas University of Ploiești Publishing House.
 
 ## Repository at a glance
 
-This is a static HTML/CSS site. There is no build step, framework, package
-manager or test suite. Keep it that way: do not introduce a build step, a
-framework, a package manager or first-party JavaScript.
+The current implementation is a static HTML/CSS site: no build step, no
+framework, no package manager and no test suite. This describes the present
+state, not a permanent constraint. If the catalogue later needs generated
+pages, a build or a small script, document the decision here and keep a single
+source of truth for publication metadata.
 
 - `index.html` — the publications catalogue: eight records in two sections
   (2026 proceedings, 2025 Book of Abstracts), with masthead, hero, about and
@@ -64,9 +66,11 @@ publication header, the abstract text, a `dl.pub-details` block, a
 carry the proceedings metadata line and a note linking the peer-reviewed
 abstract publication.
 
-Use the existing semantic classes before inventing new ones. New CSS belongs in
-`css/style.css`; do not introduce a second stylesheet or a CSS framework. Avoid
-new inline styles except simple one-off spacing consistent with existing pages.
+Use the existing semantic classes before inventing new ones. While the site is
+hand-authored, new CSS belongs in `css/style.css`; keep one source of truth for
+styles and avoid a second stylesheet or a CSS framework unless a deliberate
+migration is documented. Avoid new inline styles except simple one-off spacing
+consistent with existing pages.
 
 ## Visual style
 
@@ -76,8 +80,10 @@ new inline styles except simple one-off spacing consistent with existing pages.
   Code Pro for code.
 - English is the content language. Preserve published spelling, accents, en
   dashes and `&amp;` escaping.
-- No first-party JavaScript. External assets are limited to Google Fonts and,
-  on full-paper pages only, MathJax 3 from jsDelivr.
+- There is currently no first-party JavaScript; external assets are limited to
+  Google Fonts and, on full-paper pages only, MathJax 3 from jsDelivr. If
+  interactivity or a generator is added, every publication must remain readable
+  and citable without it.
 - Keep the masthead, breadcrumb, header, body, details/citation/related blocks
   and footer in the established order.
 
@@ -105,8 +111,9 @@ new inline styles except simple one-off spacing consistent with existing pages.
 
 ## Verification
 
-There is no build or test command. Verify by inspection and, for visual
-changes, in a browser.
+There is currently no build or test command. Verify by inspection and, for
+visual changes, in a browser. If a build is introduced, add its check command
+and document it here.
 
 - Serve the site locally with `python3 -m http.server 3000` (add
   `--bind 0.0.0.0` when testing from a cloud preview).
@@ -153,5 +160,7 @@ changes, in a browser.
 - Verify once, narrowly; rerun only the check that failed.
 - For long-running previews, start the server in the background with a log and
   a recorded PID, and inspect readiness before using it.
+- When the architecture changes (build step, generator, data model), update
+  this file and `README.md` in the same change.
 - State assumptions and unresolved gaps plainly. Never present an unverified
   claim as verified.
