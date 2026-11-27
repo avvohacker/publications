@@ -57,10 +57,6 @@ python3 tools/make_manifest.py             # regenerate manifests after file cha
   not wait for a separate instruction to push. After the relevant checks pass,
   push the completed work so the owner can inspect it from GitHub Pages. Never
   leave finished work only on a cloud branch.
-- The remote is
-  `https://github.com/avvohacker/international-ai-cybersecurity-law-corpus`
-  (renamed from `international-ai-law-corpus`); use the current name in
-  documentation, code and links.
 - The sole author for every commit is `Avvohacker <avvohacker@gmail.com>`.
 - Do not add tool, assistant or co-author attribution to commits, source,
   documentation, generated files or GitHub metadata.
@@ -71,7 +67,5 @@ python3 tools/make_manifest.py             # regenerate manifests after file cha
 
 ## Output
 
-- Keep responses concise and sectioned: what changed, what was checked, and
-  what remains.
 - State assumptions and unresolved gaps plainly. Never present an unverified
   claim as verified.
