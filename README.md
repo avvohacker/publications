@@ -34,7 +34,8 @@ These contributions were accepted and published in the Book of Abstracts through
 The single source of truth is [`corpus/`](corpus/):
 
 - [`corpus/publications.jsonl`](corpus/publications.jsonl) — one JSON record per publication: bibliographic metadata, authors, abstract, source PDF/hash/page range, card text and confined HTML display fragments.
-- [`corpus/text/`](corpus/text/) — the four full-paper bodies in Markdown, with tables as GFM tables and the two figures as controlled HTML blocks.
+- [`corpus/text/`](corpus/text/) — the four full-paper bodies in Markdown, with tables as GFM tables, formulas as LaTeX and the two figures as controlled HTML blocks.
+- [`corpus/formulas.json`](corpus/formulas.json) — the formula verification index: publication, display/inline kind, PDF page, LaTeX source and normalized PDF tokens.
 
 The HTML pages, catalogue, BibTeX, CSL-JSON and sitemap are generated from that corpus. Edit the corpus, not the generated files. See [corpus/README.md](corpus/README.md) for the field layout and conventions.
 
@@ -56,7 +57,8 @@ publications/
 ├── sitemap.xml         # Generated sitemap
 ├── corpus/
 │   ├── publications.jsonl
-│   ├── text/           # Full-paper Markdown
+│   ├── formulas.json   # Formula index for verification
+│   ├── text/           # Full-paper Markdown with LaTeX formulas
 │   └── README.md
 ├── templates/
 │   ├── page.html       # Shared publication shell
@@ -73,7 +75,7 @@ publications/
 
 ## Build
 
-The generator needs Python 3 and [Markdown](https://python-markdown.github.io/).
+The generator needs Python 3, [Markdown](https://python-markdown.github.io/) and [latex2mathml](https://pypi.org/project/latex2mathml/).
 Use a virtual environment so the system Python stays untouched:
 
 ```sh
@@ -87,13 +89,13 @@ python3 scripts/build_site.py
 
 ## Verification
 
-With no PDFs, the verifier checks that every generated file is exactly what the corpus produces and that corpus records are internally consistent:
+With no PDFs, the verifier checks that every generated file is exactly what the corpus produces, that corpus records are internally consistent, and that every display formula has a unique label and a matching entry in `corpus/formulas.json`:
 
 ```sh
 python3 scripts/verify_sources.py
 ```
 
-With the official PDFs, it also checks the pinned SHA-256, verifies each abstract against its published pages, and checks that every published proceedings body sentence is present:
+With the official PDFs, it also checks the pinned SHA-256, verifies each abstract against its published pages, checks that every published proceedings body sentence is present, and matches every indexed formula token against its PDF page:
 
 ```sh
 python3 -m pip install pypdf
@@ -102,12 +104,12 @@ python3 scripts/verify_sources.py \
   --boa /path/to/abstracts.pdf --full
 ```
 
-`--full` exits non-zero on any missing or paraphrased passage. Do not weaken it to make a page pass. See [corpus/README.md](corpus/README.md) for the source URLs, page ranges and hashes.
+`--full` exits non-zero on any missing or paraphrased passage or formula token. Do not weaken it to make a page pass. See [corpus/README.md](corpus/README.md) for the source URLs, page ranges and hashes.
 
 ## Notes
 
 - The generated HTML/CSS works without JavaScript or a build step at serve time.
-- Mathematical formulas in the proceedings papers are reproduced as Unicode text; no client-side math renderer is loaded.
+- Mathematical formulas are authored as LaTeX in the Markdown corpus and converted to native MathML during the build; no client-side math renderer is loaded.
 - Fonts are served via Google Fonts and require an internet connection.
 - Abstract pages reproduce the text published in the Book of Abstracts; proceedings pages reproduce the published full papers. The corpus is pinned to the official PDFs.
 

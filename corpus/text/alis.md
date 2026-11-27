@@ -96,7 +96,7 @@ Note that, in the graphic rendering, the order of the layers sees the last layer
 
 **The Commons Layer** provides foundational infrastructure: open ontologies mapping legal concepts across jurisdictions; citation graphs tracing authority connections; and argument-tree schemas representing legal reasoning structure in machine-processable form. These assets are designed as non-rival public goods.
 
-The Legal Knowledge Graph (LKG) represents the most substantial component. Building on our prior work (Allega & Puzio, 2025b), the LKG is designed as a labeled directed graph G=(V,E,λ,τ) where V represents legal entities, E represents typed relationships, λ assigns node types, and τ assigns temporal validity. Node types include normative entities, conceptual entities, jurisprudential entities, and doctrinal entities. Temporal versioning enables queries at specific points, supporting both synchronic and diachronic analysis.
+The Legal Knowledge Graph (LKG) represents the most substantial component. Building on our prior work (Allega & Puzio, 2025b), the LKG is designed as a labeled directed graph $G=(V,E,\lambda,\tau)$ where $V$ represents legal entities, $E$ represents typed relationships, $\lambda$ assigns node types, and $\tau$ assigns temporal validity. Node types include normative entities, conceptual entities, jurisprudential entities, and doctrinal entities. Temporal versioning enables queries at specific points, supporting both synchronic and diachronic analysis.
 
 Argument Trees capture legal reasoning's fundamentally argumentative structure — claims, warrants, evidence, and counter-arguments as first-class computational objects — enabling automated reasoning support, transparency, and learning.
 
@@ -126,7 +126,7 @@ With this understanding (and use) of selective permeability, the Commons Layer i
 
 Traditional professional guilds establish authority through credentialing systems providing prima facie competence indicators (Noordegraaf, 2015). Platform governance must address expertise recognition without relying solely on such credentials, which may exclude relevant knowledge holders.
 
-The ALIS Framework implements dynamic authority scoring (Allega & Puzio, 2025c). Authority scores combine baseline credentials with track record metrics and recent performance indicators. Critically, authority is domain-specific. The formula A(t) = α·B + β·T(t-1) + γ·P(t) weights these components emphasizing demonstrated competence over formal credentials. This creates pathways for expertise recognition not dependent on existing power structures.
+The ALIS Framework implements dynamic authority scoring (Allega & Puzio, 2025c). Authority scores combine baseline credentials with track record metrics and recent performance indicators. Critically, authority is domain-specific. The formula $A(t) = \alpha \cdot B + \beta \cdot T(t-1) + \gamma \cdot P(t)$ weights these components emphasizing demonstrated competence over formal credentials. This creates pathways for expertise recognition not dependent on existing power structures.
 
 ### 4.3 Preserving Epistemic Plurality
 

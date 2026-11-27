@@ -61,20 +61,36 @@ The RLCF framework operationalizes four constitutional principles through mathem
 
 Authority is earned through demonstrated competence, not credentials alone. Unlike RLHF's static annotator panels, RLCF implements dynamic authority that continuously adapts based on peer-validated performance.
 
-𝐴𝑢(𝑡) = 𝛼⋅ 𝐵𝑢  + 𝛽⋅ 𝑇𝑢(𝑡−1) + 𝛾⋅ 𝑃𝑢(𝑡)<br>
+<!-- formula:rlcf-authority -->
+$$
+A_u(t) = \alpha \cdot B_u + \beta \cdot T_u(t-1) + \gamma \cdot P_u(t)
+$$
 
 where:
 
-𝐴𝑢(𝑡) = authority score for user *u* at time *t*
+$A_u(t)$ = authority score for user $u$ at time $t$
 
-𝐵𝑢 = baseline credentials (education, experience, publications);
+$B_u$ = baseline credentials (education, experience, publications);
 
-𝑇𝑢(𝑡−1) = track record score
+$T_u(t-1)$ = track record score
 
-𝑇𝑢(t) = λ · 𝑇𝑢(t −1) + (1− λ) · 𝑄𝑢(𝑡) (record score at a given time with exponential smoothing, λ=0.95)
+<!-- formula:rlcf-track-record -->
+$$
+T_u(t) = \lambda \cdot T_u(t-1) + (1-\lambda) \cdot Q_u(t)
+$$
+(record score at a given time with exponential smoothing, $\lambda = 0.95$)
 
-𝑄𝑢(t) = 1 ∑<sup>4</sup> 𝑥=1 𝑞𝑘(𝑡) (quality metrics: peer validation, accuracy, consistency, helpfulness) 4 𝑃𝑢(𝑡) = recent performance (last 10 evaluations);
-Range: 𝐴𝑢(𝑡) ∈ [0,1] if  𝐵𝑢, 𝑇𝑢, 𝑃𝑢∈ [0,1] Default weights: α = 0.3, β = 0.5, γ = 0.2.
+<!-- formula:rlcf-quality -->
+$$
+Q_u(t) = \frac{1}{4}\sum_{x=1}^{4} q_k(t)
+$$
+(quality metrics: peer validation, accuracy, consistency, helpfulness)
+
+$P_u(t)$ = recent performance (last 10 evaluations);
+
+Range: $A_u(t) \in [0,1]$ if $B_u, T_u, P_u \in [0,1]$
+
+Default weights: $\alpha = 0.3$, $\beta = 0.5$, $\gamma = 0.2$.
 
 This formulation creates a meritocratic ecosystem where influence continuously reflects demonstrated competence and peer validation rather than static credentials, directly addressing RLHF's annotator bias problem.
 
@@ -84,19 +100,25 @@ Disagreement among experts is information, not noise. Multiple valid interpretat
 
 Disagreement Quantification (Normalized Shannon Entropy):
 
-𝛿 =  𝐻(𝜌)<br>𝑙𝑜𝑔|𝑃|<br>
+<!-- formula:rlcf-entropy -->
+$$
+\delta = \frac{H(\rho)}{\log_2 |P|}
+$$
 
 where:
 
-*δ* = disagreement score; 𝐻(𝜌) = ∑{𝑝∈ 𝑃} 𝜌(𝑝)𝑙𝑜𝑔𝜌(𝑝) (Shannon Entropy); P = set of distinct expert positions; *ρ(p)* = authority-weighted probability of position *p* .
+- $\delta$ = disagreement score;
+- $H(\rho) = \sum_{p \in P} \rho(p)\log_2 \rho(p)$ (Shannon Entropy);
+- $P$ = set of distinct expert positions;
+- $\rho(p)$ = authority-weighted probability of position $p$.
 
-Range: δ ∈ [0,1]
+Range: $\delta \in [0,1]$
 
 Decision rule:
 
-if  δ > τ (empiric threshold = 0.4): preserve alternative positions with structured uncertainty information;
+if $\delta > \tau$ (empiric threshold = 0.4): preserve alternative positions with structured uncertainty information;
 
-if δ ≤ τ: provide consensus response with confidence calibration.
+if $\delta \le \tau$: provide consensus response with confidence calibration.
 
 This mechanism directly addresses RLHF's epistemological collapse by maintaining legitimate theoretical pluralism.
 
@@ -104,26 +126,46 @@ This mechanism directly addresses RLHF's epistemological collapse by maintaining
 
 All validation steps are auditable and reproducible. Bias detection is integral, not peripheral. Six-dimensional bias detection are being tested as starting point:
 
-6<br>2<br>𝐵𝑡𝑜𝑡𝑎𝑙 = √∑𝑏𝑖<br>𝑖=1<br>
+<!-- formula:rlcf-bias -->
+$$
+B_{\mathrm{total}} = \sqrt{\sum_{i=1}^{6} b_i^2}
+$$
 
 where:
 
-b1 = demographic correlation ∈ [0,1] b2 = professional clustering ∈ [0,1] b3 = temporal drift ∈ [0,1] b4 = geographic concentration ∈ [0,1] b5 = confirmation bias ∈ [0,1] b6 = anchoring bias ∈ [0,1]
-Range: 𝐵𝑡𝑜𝑡𝑎𝑙∈ [0, √6] ≈ [0, 2.45]
+- $b_1$ = demographic correlation $\in [0,1]$
+- $b_2$ = professional clustering $\in [0,1]$
+- $b_3$ = temporal drift $\in [0,1]$
+- $b_4$ = geographic concentration $\in [0,1]$
+- $b_5$ = confirmation bias $\in [0,1]$
+- $b_6$ = anchoring bias $\in [0,1]$
 
-Constitutional constraints: maximum credential weight α ≤ 0.6 (prevents credential elitism); minimum disagreement threshold τ ≥ 0.1 (preserves dialectical process); mandatory bias reporting when Btotal > 0.5. This framework directly addresses RLHF's opacity problem through algorithmic transparency.
+Range: $B_{\mathrm{total}} \in [0, \sqrt{6}] \approx [0, 2.45]$
+
+Constitutional constraints: maximum credential weight $\alpha \le 0.6$ (prevents credential elitism); minimum disagreement threshold $\tau \ge 0.1$ (preserves dialectical process); mandatory bias reporting when $B_{\mathrm{total}} > 0.5$. This framework directly addresses RLHF's opacity problem through algorithmic transparency.
 
 ### 3.1.4 Pillar IV: devil's advocate system
 
 Systematic critical evaluation prevents groupthink and disciplinary silos through probabilistic assignment. Devil’s advocate task allocation:
 
-𝑁𝐷𝐴 = 𝑚𝑎𝑥(1, 𝑚𝑖𝑛(⌈𝑝𝐷𝐴 × |𝐸|⌉, 𝑁𝑚𝑎𝑥 ))
+<!-- formula:rlcf-devils-advocate -->
+$$
+N_{DA} = \max\left(1, \min\left(\left\lceil p_{DA} \times |E| \right\rceil, N_{max}\right)\right)
+$$
 
 where:
 
-𝑁𝐷𝐴= number of assigner devil’s advocates |E| = number of eligible evaluators 𝑝𝐷𝐴 = target Nmax= absolute max to avoid the devils to become the majority
+- $N_{DA}$ = number of assigner devil’s advocates
+- $|E|$ = number of eligible evaluators
+- $p_{DA}$ = target
+- $N_{max}$ = absolute max to avoid the devils to become the majority
 
-𝑁𝐷𝐴 Probability of selection: 𝑃𝑢 = . |𝐸|
+Probability of selection:
+
+<!-- formula:rlcf-selection-probability -->
+$$
+P_u = \frac{N_{DA}}{|E|}
+$$
 
 Task-specific critical prompts challenge dominant interpretations, institutionalizing the critical scrutiny absent in RLHF's consensus-seeking mechanism.
 

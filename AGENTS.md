@@ -17,7 +17,10 @@ generated files. There is no framework and no client-side JavaScript.
 - `corpus/publications.jsonl` — the single source of truth: one record per
   publication with metadata, authors, abstract, source PDF/hash/page range,
   card text and confined HTML display fragments.
-- `corpus/text/<id>.md` — Markdown bodies for the four proceedings papers.
+- `corpus/text/<id>.md` — Markdown bodies for the four proceedings papers,
+  with formulas as LaTeX.
+- `corpus/formulas.json` — the formula index: display/inline kind, publication,
+  PDF page, LaTeX source and normalized PDF tokens.
 - `templates/page.html`, `templates/index.html` — shared page shells.
 - `scripts/build_site.py` — corpus → HTML/BibTeX/CSL/sitemap generator.
 - `scripts/verify_sources.py` — generated-output and corpus verifier, with an
@@ -29,7 +32,8 @@ generated files. There is no framework and no client-side JavaScript.
   exports; do not edit by hand.
 - `css/style.css` — the only stylesheet. All pages link it; there are no
   `<style>` blocks.
-- `requirements.txt` — the Python Markdown dependency needed to build.
+- `requirements.txt` — the Python build dependencies: Markdown and
+  latex2mathml.
 - `README.md`, `corpus/README.md` — catalogue, corpus layout, build and
   verification instructions.
 - `LICENSE` — proprietary All Rights Reserved notice with third-party
@@ -87,6 +91,8 @@ consistent with existing pages.
   Code Pro for code.
 - English is the content language. Preserve published spelling, accents, en
   dashes and `&amp;` escaping.
+- Formulas are authored as LaTeX and rendered to native MathML at build time.
+  Do not replace them with Unicode glyphs or add MathJax/KaTeX client-side.
 - There is currently no first-party JavaScript; external assets are limited to
   Google Fonts. The generator is server-side; every publication must remain
   readable and citable without JavaScript.
@@ -104,16 +110,19 @@ consistent with existing pages.
 3. Add the reciprocal `related` link: abstract → full paper, full paper →
    abstract publication. Never describe one as a mere version of the other in a
    way that erases its autonomy.
-4. For abstract records, put the published citation markup in
+4. For a formula, write LaTeX in the Markdown body: `<!-- formula:id -->`
+   followed by a `$$...$$` display block, or `$...$` inline. Add a matching
+   `corpus/formulas.json` entry with the PDF page and normalized PDF tokens.
+5. For abstract records, put the published citation markup in
    `html.citation` and the related-publication citation in
    `html.related_citation`. For full papers, keep the metadata line and
    peer-review note in `html.meta`/`html.note` consistent with the source.
-5. If the item belongs to a new venue, add its venue label, book title and
+6. If the item belongs to a new venue, add its venue label, book title and
    identifier handling rather than forcing it into CIDE.
-6. Update the tables and structure tree in `README.md` and, if fields changed,
+7. Update the tables and structure tree in `README.md` and, if fields changed,
    `corpus/README.md`.
-7. Run `python3 scripts/build_site.py`, then the checks below; commit the corpus,
-   templates and regenerated output together, then push.
+8. Run `python3 scripts/build_site.py`, then the checks below; commit the corpus,
+   templates, formula index and regenerated output together, then push.
 
 ## Verification
 
@@ -127,10 +136,13 @@ browser check.
   writing.
 - `python3 scripts/verify_sources.py` checks that all generated files match the
   corpus and that records are internally consistent (no PDFs needed).
+- The default verifier also checks the formula index: unique display labels,
+  one generated block per display formula, and exact inline LaTeX.
 - Full-text mode checks the official PDFs and the four proceedings bodies:
   `python3 scripts/verify_sources.py --proceedings … --boa … --full` (requires
   `pypdf`). It must pass; it exits non-zero on any published body sentence that
-  is absent or paraphrased. Do not weaken the check to make it pass.
+  is absent or paraphrased, or on a missing formula token on its PDF page. Do
+  not weaken the check to make it pass.
 - Serve the site locally with `python3 -m http.server 3000` (add
   `--bind 0.0.0.0` when testing from a cloud preview).
 - Check that tags are balanced, every internal link resolves, each page has
@@ -138,7 +150,8 @@ browser check.
 - Check that every class used in the HTML is defined in `css/style.css`.
 - Render at 1440×900 and 390×844. There must be no horizontal page overflow;
   breadcrumbs must wrap as whole items, not stack words vertically; wide tables
-  must scroll inside `.table-wrap`.
+  must scroll inside `.table-wrap` and keep readable column widths; figures and
+  formulas must not be clipped by the page. Long reference URLs must wrap.
 - Compare text, authors, affiliations, pages, identifiers and citations against
   the source PDF or Book of Abstracts. The verifier covers corpus consistency
   and, in `--full` mode, the published prose; it does not replace human review

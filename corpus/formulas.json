@@ -1,0 +1,98 @@
+{
+  "alis-authority": {
+    "publication": "alis",
+    "kind": "inline",
+    "pdf_page": 73,
+    "latex": "A(t) = \\alpha \\cdot B + \\beta \\cdot T(t-1) + \\gamma \\cdot P(t)",
+    "pdf_text": "A(t) = α·B + β·T(t-1) + γ·P(t)",
+    "pdf_tokens": ["a t", "b t t 1", "p t"]
+  },
+  "alis-graph": {
+    "publication": "alis",
+    "kind": "inline",
+    "pdf_page": 71,
+    "latex": "G=(V,E,\\lambda,\\tau)",
+    "pdf_text": "G=(V,E,λ,τ)",
+    "pdf_tokens": ["g v e"]
+  },
+  "merlt-graph": {
+    "publication": "merlt",
+    "kind": "inline",
+    "pdf_page": 78,
+    "latex": "G=(V,E,\\lambda,\\tau)",
+    "pdf_text": "G=(V,E,λ,τ)",
+    "pdf_tokens": ["g v e"]
+  },
+  "merlt-versions": {
+    "publication": "merlt",
+    "kind": "inline",
+    "pdf_page": 78,
+    "latex": "\\mathrm{Versions}(n) = \\{(v_1,[t^s_1,t^e_1]), \\dots, (v_k,[t^s_k,t^e_k])\\}",
+    "pdf_text": "Versions(n)={(v1,[t1s,t1e]),...,(vk,[tks,tke])}",
+    "pdf_tokens": ["versions n", "v1", "t1s", "t1e"]
+  },
+  "kcp-graph": {
+    "publication": "kcp",
+    "kind": "inline",
+    "pdf_page": 104,
+    "latex": "G=(V,E,\\lambda,\\tau)",
+    "pdf_text": "G=(V,E,λ,τ)",
+    "pdf_tokens": ["g v e"]
+  },
+  "rlcf-authority": {
+    "publication": "rlcf",
+    "kind": "display",
+    "pdf_page": 88,
+    "pdf_text": "A_u(t) = α · B_u + β · T_u(t − 1) + γ · P_u(t)",
+    "pdf_tokens": ["au t", "bu", "tu t 1", "pu t"]
+  },
+  "rlcf-track-record": {
+    "publication": "rlcf",
+    "kind": "display",
+    "pdf_page": 88,
+    "pdf_text": "T_u(t) = λ · T_u(t − 1) + (1 − λ) · Q_u(t)",
+    "pdf_tokens": ["tu t", "1 qu t"]
+  },
+  "rlcf-quality": {
+    "publication": "rlcf",
+    "kind": "display",
+    "pdf_page": 88,
+    "pdf_text": "Q_u(t) = 1/4 Σ_{x=1}^{4} q_k(t)",
+    "pdf_tokens": ["qu t", "qk t", "x 1"]
+  },
+  "rlcf-entropy": {
+    "publication": "rlcf",
+    "kind": "display",
+    "pdf_page": 89,
+    "pdf_text": "δ = H(ρ) / log_2 |P|",
+    "pdf_tokens": ["h log p"]
+  },
+  "rlcf-bias": {
+    "publication": "rlcf",
+    "kind": "display",
+    "pdf_page": 89,
+    "pdf_text": "B_total = sqrt(Σ_{i=1}^{6} b_i^2)",
+    "pdf_tokens": ["btotal", "bi 2", "6 i 1"]
+  },
+  "rlcf-devils-advocate": {
+    "publication": "rlcf",
+    "kind": "display",
+    "pdf_page": 90,
+    "pdf_text": "N_DA = max(1, min(ceil(p_DA × |E|), N_max))",
+    "pdf_tokens": ["nda max 1 min", "pda", "nmax"]
+  },
+  "rlcf-selection-probability": {
+    "publication": "rlcf",
+    "kind": "display",
+    "pdf_page": 90,
+    "pdf_text": "P_u = N_DA / |E|",
+    "pdf_tokens": ["pu nda e"]
+  },
+  "kcp-semantic-entropy": {
+    "publication": "kcp",
+    "kind": "display",
+    "pdf_page": 99,
+    "pdf_text": "S(K, V(K)) = H(K) − I(K; V(K))",
+    "pdf_tokens": ["s k v k", "h k", "i k v k"]
+  }
+}

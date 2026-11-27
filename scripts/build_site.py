@@ -17,6 +17,7 @@ from pathlib import Path
 
 try:
     import markdown
+    from latex2mathml.converter import convert as latex_to_mathml
 except ImportError:  # pragma: no cover - exercised only on a bare checkout
     sys.exit("Missing dependency: python3 -m pip install -r requirements.txt")
 
@@ -44,9 +45,50 @@ def esc(value: object) -> str:
     return html.escape(str(value), quote=True)
 
 
+FORMULA_BLOCK_RE = re.compile(
+    r"<!--\s*formula:([a-z0-9-]+)\s*-->\s*\$\$(.+?)\$\$", re.DOTALL
+)
+INLINE_FORMULA_RE = re.compile(r"(?<!\\)\$(?!\$)([^$\n]+?)\$(?!\$)")
+
+
+def render_formula(tex: str, *, display: bool, label: str | None = None) -> str:
+    try:
+        mathml = latex_to_mathml(tex.strip())
+    except Exception as exc:  # pragma: no cover - invalid formula authoring
+        raise SystemExit(f"Cannot render formula {label or tex!r}: {exc}") from exc
+    mathml = mathml.replace(
+        'display="inline"', f'display="{"block" if display else "inline"}"', 1
+    )
+    if not display:
+        return f'<span class="math-inline">{mathml}</span>'
+    return (
+        f'<div class="formula" id="formula-{label}" data-formula="{label}">\n'
+        f"{mathml}\n"
+        "</div>"
+    )
+
+
+def expand_math(text: str) -> str:
+    """Turn labelled display blocks and dollar-delimited inline formulas into MathML."""
+    seen: set[str] = set()
+
+    def display(match: re.Match[str]) -> str:
+        label, tex = match.group(1), match.group(2)
+        if label in seen:
+            raise SystemExit(f"Duplicate formula label: {label}")
+        seen.add(label)
+        return render_formula(tex, display=True, label=label)
+
+    text = FORMULA_BLOCK_RE.sub(display, text)
+    text = INLINE_FORMULA_RE.sub(
+        lambda match: render_formula(match.group(1), display=False), text
+    )
+    return text
+
+
 def md_html(text: str) -> str:
     return markdown.markdown(
-        text,
+        expand_math(text),
         extensions=["tables", "sane_lists", "md_in_html"],
         output_format="html5",
     )

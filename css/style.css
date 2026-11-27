@@ -418,11 +418,32 @@ ul, ol {
 li { margin-bottom: 0.3rem; }
 
 /* ---------- Math ---------- */
-.math-block {
+.formula {
   text-align: center;
-  margin: 1.2rem 0;
+  margin: 1.25rem 0;
   overflow-x: auto;
-  padding: 0.5rem 0;
+  padding: 0.45rem 0;
+}
+
+.formula math {
+  font-size: 1.08em;
+}
+
+.math-inline math {
+  font-size: 1.03em;
+}
+
+@media (max-width: 600px) {
+  .formula math { font-size: 0.98em; }
+  .math-inline {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    vertical-align: baseline;
+  }
+  .table-wrap table:has(th:nth-child(4)) { min-width: 600px; }
+  .table-wrap table:has(th:nth-child(5)) { min-width: 680px; }
+  .table-wrap table:has(th:nth-child(6)) { min-width: 760px; }
 }
 
 /* ---------- References ---------- */
@@ -437,6 +458,8 @@ li { margin-bottom: 0.3rem; }
 }
 
 .ref-list li { margin-bottom: 0.6rem; }
+
+li { overflow-wrap: anywhere; }
 
 .ref-list a {
   color: var(--orange);

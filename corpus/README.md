@@ -8,6 +8,7 @@ generated from it.
 
 - `publications.jsonl` — one JSON object per line, ordered by catalogue number.
 - `text/<id>.md` — the full-paper body for the four proceedings papers.
+- `formulas.json` — the formula index used by the verifier, one entry per display or inline formula.
 
 The four Book of Abstracts texts are stored in the `abstract` field of their
 records; their pages have no separate body file. Full papers also carry their
@@ -51,6 +52,38 @@ GFM tables; the ALIS stack diagram and the KCP recursive-complexity figure are
 kept as controlled HTML blocks because they are layout diagrams, not prose. Do
 not rewrite, paraphrase or silently correct published text when editing them.
 
+Formulas use LaTeX in the Markdown source. A display formula is labelled with
+an HTML comment and written as a `$$...$$` block:
+
+```markdown
+<!-- formula:rlcf-authority -->
+$$
+A_u(t) = \alpha \cdot B_u + \beta \cdot T_u(t-1) + \gamma \cdot P_u(t)
+$$
+```
+
+Inline formulas use `$...$`. The build converts both to native MathML with
+`latex2mathml`; do not paste Unicode formula glyphs into the Markdown. Every
+display label must be unique and must have an entry in `formulas.json`.
+
+## Formula index
+
+`formulas.json` is the formula-by-formula verification layer. Each key is the
+display label or an inline slug; each value contains:
+
+| Field | Meaning |
+|---|---|
+| `publication` | Full-paper id, e.g. `rlcf`. |
+| `kind` | `display` or `inline`. |
+| `pdf_page` | 1-based PDF page where the formula appears. |
+| `latex` | Exact inline LaTeX source; required for inline formulas. |
+| `pdf_text` | Human-readable rendering in the PDF, for review. |
+| `pdf_tokens` | Normalized tokens checked against that PDF page in `--full` mode. |
+
+Display formulas are discovered from their Markdown labels; inline formulas are
+found by their exact `$latex$` source. Add an entry whenever a formula is added,
+and keep the page and tokens aligned with the official PDF.
+
 ## Official sources
 
 - Proceedings:
@@ -83,8 +116,10 @@ python3 scripts/build_site.py
 python3 scripts/verify_sources.py
 ```
 
-The default verifier checks the corpus and every generated file. With the
-official PDFs it also checks the pinned hashes and the published text:
+The default verifier checks the corpus, every generated file and the formula
+index (unique display labels, exact inline LaTeX, one generated block per
+display formula). With the official PDFs it also checks the pinned hashes, the
+published text and each formula's PDF page tokens:
 
 ```sh
 python3 scripts/verify_sources.py \

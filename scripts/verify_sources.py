@@ -10,8 +10,9 @@ Default mode (no PDFs needed):
     python3 scripts/verify_sources.py
 
 It checks that every committed generated file is byte-for-byte what the
-generator produces from the corpus, and that the corpus is internally
-consistent.
+generator produces from the corpus, that the corpus is internally consistent,
+and that every formula label and inline LaTeX source matches
+`corpus/formulas.json`.
 
 Full mode also checks the corpus against the official publisher PDFs:
 
@@ -20,15 +21,17 @@ Full mode also checks the corpus against the official publisher PDFs:
         --boa /path/to/abstracts.pdf --full
 
 Full mode needs `pypdf` (`python3 -m pip install pypdf`). It first checks the
-pinned SHA-256, then verifies each abstract against the PDF and checks that
-every published proceedings body sentence is present. It exits non-zero on
-drift, a missing sentence or a paraphrased passage.
+pinned SHA-256, then verifies each abstract against the PDF, checks that every
+published proceedings body sentence is present, and checks each formula's
+normalized tokens on its indexed PDF page. It exits non-zero on drift, a
+missing sentence, a paraphrased passage or a missing formula token.
 """
 
 from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import re
 import sys
 import unicodedata
@@ -37,6 +40,7 @@ from html import unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+FORMULAS = ROOT / "corpus" / "formulas.json"
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_site  # noqa: E402
 
@@ -127,6 +131,87 @@ def check_generated(records: list[dict]) -> list[str]:
     return errors
 
 
+def load_formulas() -> dict:
+    if not FORMULAS.is_file():
+        raise SystemExit(f"formula index missing: {FORMULAS}")
+    data = json.loads(FORMULAS.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise SystemExit("corpus/formulas.json must contain an object")
+    return data
+
+
+def check_formulas(records: list[dict], formulas: dict) -> list[str]:
+    errors: list[str] = []
+    by_id = {r["id"]: r for r in records}
+    labels_seen: dict[str, int] = {}
+    for record in records:
+        if record["kind"] != "full":
+            continue
+        body_path = ROOT / "corpus" / record["body"]
+        body = body_path.read_text(encoding="utf-8")
+        for match in build_site.FORMULA_BLOCK_RE.finditer(body):
+            label = match.group(1)
+            labels_seen[label] = labels_seen.get(label, 0) + 1
+            entry = formulas.get(label)
+            if not entry:
+                errors.append(f"{record['id']}: unindexed display formula {label}")
+                continue
+            if entry.get("publication") != record["id"]:
+                errors.append(f"{label}: indexed under {entry.get('publication')}, found in {record['id']}")
+            if entry.get("kind") != "display":
+                errors.append(f"{label}: index kind is not display")
+        for label, count in labels_seen.items():
+            if count > 1:
+                errors.append(f"{label}: formula label appears {count} times in {record['id']}")
+
+    for label, entry in formulas.items():
+        publication = entry.get("publication")
+        if publication not in by_id:
+            errors.append(f"{label}: unknown publication {publication!r}")
+            continue
+        record = by_id[publication]
+        body = (ROOT / "corpus" / record["body"]).read_text(encoding="utf-8") if record.get("body") else ""
+        if entry.get("kind") == "display":
+            if labels_seen.get(label) != 1:
+                errors.append(f"{label}: display formula must appear exactly once (found {labels_seen.get(label, 0)})")
+            html = (ROOT / f"{record['id']}.html").read_text(encoding="utf-8")
+            if html.count(f'data-formula="{label}"') != 1:
+                errors.append(f"{label}: generated HTML does not contain one formula block")
+        elif entry.get("kind") == "inline":
+            latex = entry.get("latex", "")
+            if not latex:
+                errors.append(f"{label}: inline formula has no latex source")
+            elif body.count(f"${latex}$") != 1:
+                errors.append(f"{label}: inline LaTeX not found exactly once in {record['id']}")
+        else:
+            errors.append(f"{label}: kind must be display or inline")
+        page = entry.get("pdf_page")
+        if not isinstance(page, int):
+            errors.append(f"{label}: pdf_page must be an integer")
+        elif page not in range(record["source"]["pages"][0], record["source"]["pages"][1] + 1):
+            errors.append(f"{label}: pdf_page {page} outside {record['source']['pages']}")
+        if not entry.get("pdf_tokens"):
+            errors.append(f"{label}: pdf_tokens missing")
+    return errors
+
+
+def check_formula_pdf(record: dict, pages: list[str], formulas: dict) -> list[str]:
+    errors: list[str] = []
+    start, end = record["source"]["pages"]
+    page_norms = {start + i: norm(page) for i, page in enumerate(pages)}
+    for label, entry in formulas.items():
+        if entry.get("publication") != record["id"]:
+            continue
+        page = entry.get("pdf_page")
+        if page not in page_norms:
+            errors.append(f"{label}: page {page} not loaded")
+            continue
+        missing = [token for token in entry.get("pdf_tokens", []) if token not in page_norms[page]]
+        if missing:
+            errors.append(f"{label}: PDF page {page} missing token(s): {missing}")
+    return errors
+
+
 def load_record_pages(pdf_path: Path, record: dict) -> list[str]:
     try:
         from pypdf import PdfReader
@@ -197,6 +282,10 @@ def source_sentences(body: str) -> list[str]:
             sentence,
         ):
             continue
+        # Formula-bearing prose is checked formula-by-formula through the
+        # formula index, not as a plain sentence.
+        if "Versions(n)" in sentence or re.search(r"[\u2081-\u2089][\u02e2\u02e3]", sentence):
+            continue
         digits = sum(bool(re.search(r"\d", word)) for word in words)
         if digits / len(words) > 0.08:
             continue
@@ -261,7 +350,8 @@ def main() -> int:
         parser.error("--proceedings/--boa are only meaningful with --full")
 
     records = build_site.read_corpus()
-    errors = check_corpus(records) + check_generated(records)
+    formulas = load_formulas()
+    errors = check_corpus(records) + check_formulas(records, formulas) + check_generated(records)
 
     if args.full:
         pinned: dict[str, str] = {}
@@ -282,7 +372,8 @@ def main() -> int:
             html_path = ROOT / f"{record['id']}.html"
             html = html_path.read_text(encoding="utf-8") if html_path.exists() else generated.get(f"{record['id']}.html", "")
             pdf = args.proceedings if record["source"]["pdf"] == "proceedings" else args.boa
-            record_errors = check_pdf(record, html, load_record_pages(pdf, record))
+            pages = load_record_pages(pdf, record)
+            record_errors = check_pdf(record, html, pages) + check_formula_pdf(record, pages, formulas)
             if record_errors:
                 errors.append(f"{record['id']}.html:")
                 errors.extend(f"  {error}" for error in record_errors)
@@ -297,7 +388,10 @@ def main() -> int:
     mode = "corpus and generated files"
     if args.full:
         mode += ", with PDF text checks"
-    print(f"Source verification passed: 8 publications, {len(build_site.build())} generated files ({mode}).")
+    print(
+        f"Source verification passed: 8 publications, {len(formulas)} formulas, "
+        f"{len(build_site.build())} generated files ({mode})."
+    )
     return 0
 
 
