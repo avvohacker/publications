@@ -79,7 +79,7 @@ non-zero on any missing or paraphrased passage. See
 ## Notes
 
 - No build step: static HTML/CSS, opened directly or served by any web server.
-- Mathematical formulas in the proceedings papers are rendered via [MathJax 3](https://www.mathjax.org/) from a CDN.
+- Mathematical formulas in the proceedings papers are reproduced as Unicode text; no client-side math renderer is loaded.
 - Fonts are served via Google Fonts and require an internet connection.
 - Abstract pages reproduce the text published in the Book of Abstracts; proceedings pages reproduce the published full papers. The verifier pins both layers to the official PDFs.
 

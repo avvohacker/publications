@@ -86,9 +86,8 @@ consistent with existing pages.
 - English is the content language. Preserve published spelling, accents, en
   dashes and `&amp;` escaping.
 - There is currently no first-party JavaScript; external assets are limited to
-  Google Fonts and, on full-paper pages only, MathJax 3 from jsDelivr. If
-  interactivity or a generator is added, every publication must remain readable
-  and citable without it.
+  Google Fonts. If interactivity or a generator is added, every publication
+  must remain readable and citable without it.
 - Keep the masthead, breadcrumb, header, body, details/citation/related blocks
   and footer in the established order.
 
