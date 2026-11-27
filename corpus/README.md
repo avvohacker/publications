@@ -10,6 +10,7 @@ bibliography, BibTeX, CSL-JSON and sitemap are generated from it.
 - `text/<id>.md` — the full-paper body for the four proceedings papers.
 - `formulas.json` — the formula index used by the verifier, one entry per display or inline formula.
 - `references.json` — the consolidated bibliography, one entry per work cited by the four proceedings papers.
+- `reference_metadata.json` — the Crossref snapshot for bibliography entries that carry a DOI.
 
 The four Book of Abstracts texts are stored in the `abstract` field of their
 records; their pages have no separate body file. Full papers also carry their
@@ -120,6 +121,34 @@ check pass: keep the published text and report the discrepancy.
 Links are kept out of `citation` so the bibliography page can render them as
 links and the verifier can compare prose without URL noise.
 
+## Crossref metadata
+
+`reference_metadata.json` is a committed snapshot of the Crossref records behind
+the bibliography entries that carry a DOI. It is not fetched during the build.
+The `_meta` object records the schema, the Crossref endpoint, the retrieval date,
+the scope and the record count. Each remaining key is a bibliography key and
+contains the normalized DOI record: type, title, authors, editors, container,
+publisher, date, volume, issue, pages or article number, ISSN/ISBN, language and
+DOI URL, plus the exact Crossref source URL.
+
+Only the DOI subset is present (currently 23 works). `references.bib` and
+`references.csl.json` are generated from this snapshot. Refresh it deliberately
+with:
+
+```sh
+python3 scripts/fetch_reference_metadata.py
+```
+
+The script reads the DOI links in `references.json`, writes the snapshot only
+after every request succeeds, and stores no abstracts or full text. Crossref
+page values are retained as source metadata, but the exports prefer the page
+range printed in the citation: two Crossref records are known to disagree with
+the printed articles (`dwork-2014`, `hevner-2004`). Those differences are listed
+in `_meta.page_discrepancies` and checked by the verifier. The default verifier
+also checks that every DOI entry has a record, that the DOI and first author
+still match the citation, that the year and title are compatible, and that the
+snapshot declares its Crossref source and retrieval date.
+
 ## Official sources
 
 - Proceedings:
@@ -155,8 +184,12 @@ python3 scripts/verify_sources.py
 The default verifier checks the corpus, every generated file, the formula index
 (unique display labels, exact inline LaTeX, one generated block per display
 formula, a TeX annotation on every MathML block and the indexed speech
-fallbacks) and the bibliography index (one assignment per numbered reference,
-matching citation cores, no duplicate works or links). With the official PDFs
+fallbacks), the bibliography index (one assignment per numbered reference,
+matching citation cores, no duplicate works or links) and the Crossref snapshot
+(every DOI entry covered, DOI/author/year/title still agreeing with the
+citation, source and date declared). The generated exports `references.bib` and
+`references.csl.json` are checked byte-for-byte with every other build output.
+With the official PDFs
 it also checks the pinned hashes, the published text, each formula's PDF page
 tokens and every reference list:
 

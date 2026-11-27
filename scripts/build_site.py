@@ -2,9 +2,11 @@
 """Build the CIDE 2025 publication site from corpus/publications.jsonl.
 
 The corpus is the single source of truth for metadata, abstracts and full-text
-paths; corpus/references.json is the consolidated bibliography. HTML pages, the
-catalogue, bibliography, BibTeX, CSL-JSON and the sitemap are generated from
-them. Run with --check to verify committed output is current without writing.
+paths; corpus/references.json is the consolidated bibliography and
+corpus/reference_metadata.json is its Crossref snapshot. HTML pages, the
+catalogue, bibliography, publication/reference BibTeX and CSL-JSON and the
+sitemap are generated from them. Run with --check to verify committed output is
+current without writing.
 """
 
 from __future__ import annotations
@@ -17,6 +19,8 @@ import sys
 import unicodedata
 from functools import lru_cache
 from pathlib import Path
+
+from reference_formats import read_reference_metadata, reference_bibtex, reference_csl
 
 try:
     import markdown
@@ -370,8 +374,8 @@ def bibliography_head() -> str:
         '  <meta name="description" content="The works cited in the CIDE 2025 publications of Daniele Allega, consolidated and deduplicated.">',
         "  <title>Bibliography — Daniele Allega</title>",
         f'  <link rel="canonical" href="{BASE_URL}bibliography.html">',
-        '  <link rel="alternate" type="application/x-bibtex" href="publications.bib" title="BibTeX">',
-        '  <link rel="alternate" type="application/vnd.citationstyles.csl+json" href="publications.csl.json" title="CSL-JSON">',
+        '  <link rel="alternate" type="application/x-bibtex" href="references.bib" title="Bibliography BibTeX">',
+        '  <link rel="alternate" type="application/vnd.citationstyles.csl+json" href="references.csl.json" title="Bibliography CSL-JSON">',
         '  <link rel="alternate" type="application/json" href="corpus/references.json" title="Bibliography corpus (JSON)">',
         '  <link rel="stylesheet" href="css/style.css">',
     ]
@@ -813,12 +817,15 @@ def sitemap(records: list[dict]) -> str:
 def build() -> dict[str, str]:
     records = read_corpus()
     references = read_references()
+    metadata = read_reference_metadata()
     by_id = {r["id"]: r for r in records}
     output = {f"{r['id']}.html": page(r, by_id) for r in records}
     output["index.html"] = index(records, references)
     output["bibliography.html"] = bibliography(records, references)
     output["publications.bib"] = bibtex(records)
     output["publications.csl.json"] = csl(records)
+    output["references.bib"] = reference_bibtex(references, metadata)
+    output["references.csl.json"] = reference_csl(references, metadata)
     output["sitemap.xml"] = sitemap(records)
     return output
 

@@ -1,0 +1,748 @@
+[
+  {
+    "id": "abbott-1988",
+    "type": "book",
+    "title": "The System of Professions: An Essay on the Division of Expert Labor",
+    "author": [
+      {
+        "family": "Abbott",
+        "given": "Andrew"
+      }
+    ],
+    "publisher": "University of Chicago Press",
+    "issued": {
+      "date-parts": [
+        [
+          1988
+        ]
+      ]
+    },
+    "DOI": "10.7208/chicago/9780226189666.001.0001",
+    "URL": "https://doi.org/10.7208/chicago/9780226189666.001.0001",
+    "ISBN": "9780226000695, 9780226000688, 9780226189666",
+    "language": "en"
+  },
+  {
+    "id": "arrow-1962",
+    "type": "chapter",
+    "title": "Economic Welfare and the Allocation of Resources for Invention",
+    "author": [
+      {
+        "family": "Arrow",
+        "given": "Kenneth J."
+      }
+    ],
+    "container-title": "The Rate and Direction of Inventive Activity",
+    "publisher": "Princeton University Press",
+    "issued": {
+      "date-parts": [
+        [
+          1962,
+          12,
+          31
+        ]
+      ]
+    },
+    "page": "609-626",
+    "DOI": "10.1515/9781400879762-024",
+    "URL": "https://doi.org/10.1515/9781400879762-024",
+    "ISBN": "9781400879762"
+  },
+  {
+    "id": "barney-1991",
+    "type": "article-journal",
+    "title": "Firm Resources and Sustained Competitive Advantage",
+    "author": [
+      {
+        "family": "Barney",
+        "given": "Jay"
+      }
+    ],
+    "container-title": "Journal of Management",
+    "publisher": "SAGE Publications",
+    "issued": {
+      "date-parts": [
+        [
+          1991,
+          3
+        ]
+      ]
+    },
+    "volume": "17",
+    "issue": "1",
+    "page": "99-120",
+    "DOI": "10.1177/014920639101700108",
+    "URL": "https://doi.org/10.1177/014920639101700108",
+    "ISSN": "0149-2063, 1557-1211",
+    "language": "en"
+  },
+  {
+    "id": "bender-2020",
+    "type": "paper-conference",
+    "title": "Climbing towards NLU: On Meaning, Form, and Understanding in the Age of Data",
+    "author": [
+      {
+        "family": "Bender",
+        "given": "Emily M."
+      },
+      {
+        "family": "Koller",
+        "given": "Alexander"
+      }
+    ],
+    "container-title": "Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics",
+    "publisher": "Association for Computational Linguistics",
+    "publisher-place": "Stroudsburg, PA, USA",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "page": "5185-5198",
+    "DOI": "10.18653/v1/2020.acl-main.463",
+    "URL": "https://doi.org/10.18653/v1/2020.acl-main.463"
+  },
+  {
+    "id": "brynjolfsson-2019",
+    "type": "article-journal",
+    "title": "Using massive online choice experiments to measure changes in well-being",
+    "author": [
+      {
+        "family": "Brynjolfsson",
+        "given": "Erik"
+      },
+      {
+        "family": "Collis",
+        "given": "Avinash"
+      },
+      {
+        "family": "Eggers",
+        "given": "Felix"
+      }
+    ],
+    "container-title": "Proceedings of the National Academy of Sciences",
+    "publisher": "National Academy of Sciences",
+    "issued": {
+      "date-parts": [
+        [
+          2019,
+          4,
+          9
+        ]
+      ]
+    },
+    "volume": "116",
+    "issue": "15",
+    "page": "7250-7255",
+    "DOI": "10.1073/pnas.1815663116",
+    "URL": "https://doi.org/10.1073/pnas.1815663116",
+    "ISSN": "0027-8424, 1091-6490",
+    "language": "en"
+  },
+  {
+    "id": "constantinides-2018",
+    "type": "article-journal",
+    "title": "Introduction—Platforms and Infrastructures in the Digital Age",
+    "author": [
+      {
+        "family": "Constantinides",
+        "given": "Panos"
+      },
+      {
+        "family": "Henfridsson",
+        "given": "Ola"
+      },
+      {
+        "family": "Parker",
+        "given": "Geoffrey G."
+      }
+    ],
+    "container-title": "Information Systems Research",
+    "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)",
+    "issued": {
+      "date-parts": [
+        [
+          2018,
+          6
+        ]
+      ]
+    },
+    "volume": "29",
+    "issue": "2",
+    "page": "381-400",
+    "DOI": "10.1287/isre.2018.0794",
+    "URL": "https://doi.org/10.1287/isre.2018.0794",
+    "ISSN": "1047-7047, 1526-5536",
+    "language": "en"
+  },
+  {
+    "id": "devlin-2019",
+    "type": "paper-conference",
+    "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "author": [
+      {
+        "family": "Devlin",
+        "given": "Jacob"
+      },
+      {
+        "family": "Chang",
+        "given": "Ming-Wei"
+      },
+      {
+        "family": "Lee",
+        "given": "Kenton"
+      },
+      {
+        "family": "Toutanova",
+        "given": "Kristina"
+      }
+    ],
+    "container-title": "Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)",
+    "publisher": "Association for Computational Linguistics",
+    "publisher-place": "Stroudsburg, PA, USA",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "page": "4171-4186",
+    "DOI": "10.18653/v1/n19-1423",
+    "URL": "https://doi.org/10.18653/v1/n19-1423"
+  },
+  {
+    "id": "dwork-2014",
+    "type": "article-journal",
+    "title": "The Algorithmic Foundations of Differential Privacy",
+    "author": [
+      {
+        "family": "Dwork",
+        "given": "Cynthia"
+      },
+      {
+        "family": "Roth",
+        "given": "Aaron"
+      }
+    ],
+    "container-title": "Foundations and Trends® in Theoretical Computer Science",
+    "publisher": "Emerald",
+    "issued": {
+      "date-parts": [
+        [
+          2014,
+          8,
+          11
+        ]
+      ]
+    },
+    "volume": "9",
+    "issue": "3-4",
+    "page": "211-407",
+    "DOI": "10.1561/0400000042",
+    "URL": "https://doi.org/10.1561/0400000042",
+    "ISSN": "1551-305X, 1551-3068",
+    "language": "en"
+  },
+  {
+    "id": "eaton-2015",
+    "type": "article-journal",
+    "title": "Distributed Tuning of Boundary Resources: The Case of Apple’s iOS Service System",
+    "author": [
+      {
+        "family": "Eaton",
+        "given": "Ben"
+      },
+      {
+        "family": "Elaluf-Calderwood",
+        "given": "Silvia"
+      },
+      {
+        "family": "Sørensen",
+        "given": "Carsten"
+      },
+      {
+        "family": "Yoo",
+        "given": "Youngjin"
+      }
+    ],
+    "container-title": "MIS Quarterly",
+    "publisher": "MIS Quarterly",
+    "issued": {
+      "date-parts": [
+        [
+          2015,
+          3,
+          1
+        ]
+      ]
+    },
+    "volume": "39",
+    "issue": "1",
+    "page": "217-243",
+    "DOI": "10.25300/misq/2015/39.1.10",
+    "URL": "https://doi.org/10.25300/misq/2015/39.1.10",
+    "ISSN": "0276-7783, 2162-9730",
+    "language": "en"
+  },
+  {
+    "id": "geva-2019",
+    "type": "paper-conference",
+    "title": "Are We Modeling the Task or the Annotator? An Investigation of Annotator Bias in Natural Language Understanding Datasets",
+    "author": [
+      {
+        "family": "Geva",
+        "given": "Mor"
+      },
+      {
+        "family": "Goldberg",
+        "given": "Yoav"
+      },
+      {
+        "family": "Berant",
+        "given": "Jonathan"
+      }
+    ],
+    "container-title": "Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)",
+    "publisher": "Association for Computational Linguistics",
+    "publisher-place": "Stroudsburg, PA, USA",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "page": "1161-1166",
+    "DOI": "10.18653/v1/d19-1107",
+    "URL": "https://doi.org/10.18653/v1/d19-1107"
+  },
+  {
+    "id": "hanninen-2018",
+    "type": "chapter",
+    "title": "Creating the Foundation for a Functioning Internal Platform",
+    "author": [
+      {
+        "family": "Hänninen",
+        "given": "Mikko"
+      },
+      {
+        "family": "Rusanen",
+        "given": "Olli"
+      },
+      {
+        "family": "Paavola",
+        "given": "Lauri"
+      }
+    ],
+    "container-title": "Translational Systems Sciences: Collaborative Value Co-creation in the Platform Economy",
+    "publisher": "Springer Singapore",
+    "publisher-place": "Singapore",
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "page": "147-165",
+    "DOI": "10.1007/978-981-10-8956-5_8",
+    "URL": "https://doi.org/10.1007/978-981-10-8956-5_8",
+    "ISSN": "2197-8832, 2197-8840",
+    "ISBN": "9789811089558, 9789811089565",
+    "language": "en"
+  },
+  {
+    "id": "hevner-2004",
+    "type": "article-journal",
+    "title": "Design Science in Information Systems Research",
+    "author": [
+      {
+        "family": "Hevner",
+        "given": "Alan R."
+      },
+      {
+        "family": "March",
+        "given": "Salvatore T."
+      },
+      {
+        "family": "Park",
+        "given": "Jinsoo"
+      },
+      {
+        "family": "Ram",
+        "given": "Sudha"
+      }
+    ],
+    "container-title": "MIS Quarterly",
+    "publisher": "MIS Quarterly",
+    "issued": {
+      "date-parts": [
+        [
+          2004,
+          3,
+          1
+        ]
+      ]
+    },
+    "volume": "28",
+    "issue": "1",
+    "page": "75-105",
+    "DOI": "10.2307/25148625",
+    "URL": "https://doi.org/10.2307/25148625",
+    "ISSN": "0276-7783, 2162-9730",
+    "language": "en"
+  },
+  {
+    "id": "hildebrandt-2018",
+    "type": "article-journal",
+    "title": "Law as computation in the era of artificial legal intelligence: Speaking law to the power of statistics",
+    "author": [
+      {
+        "family": "Hildebrandt",
+        "given": "Mireille"
+      }
+    ],
+    "container-title": "University of Toronto Law Journal",
+    "publisher": "University of Toronto Press Inc. (UTPress)",
+    "issued": {
+      "date-parts": [
+        [
+          2018,
+          1
+        ]
+      ]
+    },
+    "volume": "68",
+    "issue": "supplement 1",
+    "page": "12-35",
+    "DOI": "10.3138/utlj.2017-0044",
+    "URL": "https://doi.org/10.3138/utlj.2017-0044",
+    "ISSN": "0042-0220, 1710-1174",
+    "language": "en"
+  },
+  {
+    "id": "katsh-2017",
+    "type": "book",
+    "title": "Digital Justice: Technology and the Internet of Disputes",
+    "author": [
+      {
+        "family": "Katsh",
+        "given": "Ethan"
+      },
+      {
+        "family": "Rabinovich-Einy",
+        "given": "Orna"
+      }
+    ],
+    "publisher": "Oxford University Press",
+    "issued": {
+      "date-parts": [
+        [
+          2017,
+          5,
+          23
+        ]
+      ]
+    },
+    "DOI": "10.1093/acprof:oso/9780190464585.001.0001",
+    "URL": "https://doi.org/10.1093/acprof:oso/9780190464585.001.0001",
+    "ISBN": "9780190464585"
+  },
+  {
+    "id": "katz-2024",
+    "type": "article-journal",
+    "title": "GPT-4 passes the bar exam",
+    "author": [
+      {
+        "family": "Katz",
+        "given": "Daniel Martin"
+      },
+      {
+        "family": "Bommarito",
+        "given": "Michael James"
+      },
+      {
+        "family": "Gao",
+        "given": "Shang"
+      },
+      {
+        "family": "Arredondo",
+        "given": "Pablo"
+      }
+    ],
+    "container-title": "Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences",
+    "publisher": "The Royal Society",
+    "issued": {
+      "date-parts": [
+        [
+          2024,
+          4,
+          15
+        ]
+      ]
+    },
+    "volume": "382",
+    "issue": "2270",
+    "page": "20230254",
+    "DOI": "10.1098/rsta.2023.0254",
+    "URL": "https://doi.org/10.1098/rsta.2023.0254",
+    "ISSN": "1364-503X, 1471-2962",
+    "language": "en"
+  },
+  {
+    "id": "kretschmer-2022",
+    "type": "article-journal",
+    "title": "Platform ecosystems as meta-organizations: Implications for platform strategies",
+    "author": [
+      {
+        "family": "Kretschmer",
+        "given": "Tobias"
+      },
+      {
+        "family": "Leiponen",
+        "given": "Aija"
+      },
+      {
+        "family": "Schilling",
+        "given": "Melissa"
+      },
+      {
+        "family": "Vasudeva",
+        "given": "Gurneeta"
+      }
+    ],
+    "container-title": "Strategic Management Journal",
+    "publisher": "Wiley",
+    "issued": {
+      "date-parts": [
+        [
+          2022,
+          3
+        ]
+      ]
+    },
+    "volume": "43",
+    "issue": "3",
+    "page": "405-424",
+    "DOI": "10.1002/smj.3250",
+    "URL": "https://doi.org/10.1002/smj.3250",
+    "ISSN": "0143-2095, 1097-0266",
+    "language": "en"
+  },
+  {
+    "id": "noordegraaf-2015",
+    "type": "article-journal",
+    "title": "Hybrid professionalism and beyond: (New) Forms of public professionalism in changing organizational and societal contexts",
+    "author": [
+      {
+        "family": "Noordegraaf",
+        "given": "Mirko"
+      }
+    ],
+    "container-title": "Journal of Professions and Organization",
+    "publisher": "Oxford University Press (OUP)",
+    "issued": {
+      "date-parts": [
+        [
+          2015,
+          9
+        ]
+      ]
+    },
+    "volume": "2",
+    "issue": "2",
+    "page": "187-206",
+    "DOI": "10.1093/jpo/jov002",
+    "URL": "https://doi.org/10.1093/jpo/jov002",
+    "ISSN": "2051-8803, 2051-8811",
+    "language": "en"
+  },
+  {
+    "id": "pachidi-2021",
+    "type": "article-journal",
+    "title": "Make Way for the Algorithms: Symbolic Actions and Change in a Regime of Knowing",
+    "author": [
+      {
+        "family": "Pachidi",
+        "given": "Stella"
+      },
+      {
+        "family": "Berends",
+        "given": "Hans"
+      },
+      {
+        "family": "Faraj",
+        "given": "Samer"
+      },
+      {
+        "family": "Huysman",
+        "given": "Marleen"
+      }
+    ],
+    "container-title": "Organization Science",
+    "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)",
+    "issued": {
+      "date-parts": [
+        [
+          2021,
+          1
+        ]
+      ]
+    },
+    "volume": "32",
+    "issue": "1",
+    "page": "18-41",
+    "DOI": "10.1287/orsc.2020.1377",
+    "URL": "https://doi.org/10.1287/orsc.2020.1377",
+    "ISSN": "1047-7039, 1526-5455",
+    "language": "en"
+  },
+  {
+    "id": "pasquale-2015",
+    "type": "book",
+    "title": "The Black Box Society: The Secret Algorithms That Control Money and Information",
+    "author": [
+      {
+        "family": "Pasquale",
+        "given": "Frank"
+      }
+    ],
+    "publisher": "Harvard University Press",
+    "issued": {
+      "date-parts": [
+        [
+          2015,
+          1,
+          5
+        ]
+      ]
+    },
+    "DOI": "10.4159/harvard.9780674736061",
+    "URL": "https://doi.org/10.4159/harvard.9780674736061",
+    "ISBN": "9780674736061"
+  },
+  {
+    "id": "pennington-2014",
+    "type": "paper-conference",
+    "title": "Glove: Global Vectors for Word Representation",
+    "author": [
+      {
+        "family": "Pennington",
+        "given": "Jeffrey"
+      },
+      {
+        "family": "Socher",
+        "given": "Richard"
+      },
+      {
+        "family": "Manning",
+        "given": "Christopher"
+      }
+    ],
+    "container-title": "Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+    "publisher": "Association for Computational Linguistics",
+    "publisher-place": "Stroudsburg, PA, USA",
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "page": "1532-1543",
+    "DOI": "10.3115/v1/d14-1162",
+    "URL": "https://doi.org/10.3115/v1/d14-1162"
+  },
+  {
+    "id": "shannon-1948",
+    "type": "article-journal",
+    "title": "A Mathematical Theory of Communication",
+    "author": [
+      {
+        "family": "Shannon",
+        "given": "C. E."
+      }
+    ],
+    "container-title": "Bell System Technical Journal",
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "issued": {
+      "date-parts": [
+        [
+          1948,
+          7
+        ]
+      ]
+    },
+    "volume": "27",
+    "issue": "3",
+    "page": "379-423",
+    "DOI": "10.1002/j.1538-7305.1948.tb01338.x",
+    "URL": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
+    "ISSN": "0005-8580",
+    "language": "en"
+  },
+  {
+    "id": "stiglitz-2000",
+    "type": "article-journal",
+    "title": "The Contributions of the Economics of Information to Twentieth Century Economics",
+    "author": [
+      {
+        "family": "Stiglitz",
+        "given": "J. E."
+      }
+    ],
+    "container-title": "The Quarterly Journal of Economics",
+    "publisher": "Oxford University Press (OUP)",
+    "issued": {
+      "date-parts": [
+        [
+          2000,
+          11,
+          1
+        ]
+      ]
+    },
+    "volume": "115",
+    "issue": "4",
+    "page": "1441-1478",
+    "DOI": "10.1162/003355300555015",
+    "URL": "https://doi.org/10.1162/003355300555015",
+    "ISSN": "0033-5533, 1531-4650",
+    "language": "en"
+  },
+  {
+    "id": "tilson-2013",
+    "type": "paper-conference",
+    "title": "Platform Complexity: Lessons from the Music Industry",
+    "author": [
+      {
+        "family": "Tilson",
+        "given": "David"
+      },
+      {
+        "family": "Sorensen",
+        "given": "Carsten"
+      },
+      {
+        "family": "Lyytinen",
+        "given": "Kalle"
+      }
+    ],
+    "container-title": "2013 46th Hawaii International Conference on System Sciences",
+    "publisher": "IEEE",
+    "issued": {
+      "date-parts": [
+        [
+          2013,
+          1
+        ]
+      ]
+    },
+    "page": "4625-4634",
+    "DOI": "10.1109/hicss.2013.449",
+    "URL": "https://doi.org/10.1109/hicss.2013.449"
+  }
+]

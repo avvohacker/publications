@@ -14,9 +14,10 @@ It checks that every committed generated file is byte-for-byte what the
 generator produces from the corpus, that the corpus is internally consistent,
 that every formula label and inline LaTeX source matches `corpus/formulas.json`,
 that every MathML block has a TeX annotation and that indexed speech fallbacks
-have both an `alttext` and a valid hidden description reference, and that every
+have both an `alttext` and a valid hidden description reference, that every
 published numbered reference is indexed once in `corpus/references.json` with
-the right citation.
+the right citation, and that every DOI record in `corpus/reference_metadata.json`
+still matches its citation.
 
 Full mode also checks the corpus against the official publisher PDFs:
 
@@ -59,6 +60,7 @@ SPEECH_SPAN_RE = re.compile(
 )
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_site  # noqa: E402
+import reference_formats  # noqa: E402
 
 
 def norm(value: str) -> str:
@@ -310,6 +312,123 @@ def check_references(records: list[dict], references: dict) -> list[str]:
             errors.append(f"{record['id']}: unindexed references {missing}")
         if extra:
             errors.append(f"{record['id']}: indexed numbers that do not exist {extra}")
+    return errors
+
+
+def reference_doi(entry: dict) -> str | None:
+    for link in entry.get("links", []):
+        match = re.fullmatch(r"https?://(?:dx\.)?doi\.org/(.+)", link.get("url", ""))
+        if match:
+            return match.group(1)
+    return None
+
+
+def metadata_title_matches(citation: str, title: str) -> bool:
+    cited = reference_norm(citation)
+    meta = reference_norm(title)
+    if meta in cited:
+        return True
+    # Crossref records the Constantinides introduction with its editorial prefix.
+    if meta.startswith("introduction ") and meta[len("introduction "):] in cited:
+        return True
+    words = [word for word in meta.split() if len(word) > 3]
+    return bool(words) and sum(word in cited.split() for word in words) / len(words) >= 0.6
+
+
+def check_reference_metadata(references: dict, metadata: dict) -> list[str]:
+    """Check the Crossref snapshot against the bibliography and its citations."""
+    errors: list[str] = []
+    meta = metadata.get("_meta", {})
+    entries = reference_formats.records(metadata)
+    doi_keys = {key for key, entry in references.items() if reference_doi(entry)}
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(meta.get("retrieved", ""))):
+        errors.append("reference metadata: retrieved must be an ISO date")
+    if meta.get("count") != len(entries):
+        errors.append("reference metadata: count does not match the number of records")
+    if "Crossref" not in str(meta.get("source", "")):
+        errors.append("reference metadata: source must name Crossref")
+    missing = sorted(doi_keys - set(entries))
+    extra = sorted(set(entries) - doi_keys)
+    if missing:
+        errors.append(f"reference metadata: missing DOI records {missing}")
+    if extra:
+        errors.append(f"reference metadata: records without a DOI reference {extra}")
+    discrepancies = meta.get("page_discrepancies", {})
+    if not isinstance(discrepancies, dict):
+        errors.append("reference metadata: page_discrepancies must be an object")
+        discrepancies = {}
+    elif set(discrepancies) - doi_keys:
+        errors.append("reference metadata: page discrepancy for an unknown DOI entry")
+
+    for key in sorted(set(entries) & doi_keys):
+        cited = reference_formats.citation_page_range(references[key]["citation"])
+        crossref_page = str(entries[key].get("page", "")).replace("\u2013", "-")
+        if cited and crossref_page and cited != crossref_page:
+            if key not in discrepancies:
+                errors.append(f"{key}: Crossref page differs from the citation and is not documented")
+            elif discrepancies[key] != {"crossref": crossref_page, "citation": cited}:
+                errors.append(f"{key}: page discrepancy record does not match the sources")
+
+    for key in sorted(set(entries) & doi_keys):
+        entry = entries[key]
+        citation = references[key]["citation"]
+        doi = reference_doi(references[key])
+        if str(entry.get("doi", "")).casefold() != str(doi or "").casefold():
+            errors.append(f"{key}: Crossref DOI does not match the bibliography DOI")
+        if not str(entry.get("source_url", "")).startswith("https://api.crossref.org/works/"):
+            errors.append(f"{key}: missing Crossref source URL")
+        if not entry.get("title"):
+            errors.append(f"{key}: Crossref record has no title")
+        authors = entry.get("authors", [])
+        if not authors:
+            errors.append(f"{key}: Crossref record has no authors")
+        else:
+            family = authors[0].get("family") or authors[0].get("name", "")
+            if reference_norm(family) not in reference_norm(citation):
+                errors.append(f"{key}: first Crossref author is absent from the citation")
+        if str(entry.get("year", "")) not in citation:
+            errors.append(f"{key}: Crossref year is absent from the citation")
+        if entry.get("title") and not metadata_title_matches(citation, entry["title"]):
+            errors.append(f"{key}: Crossref title does not match the citation")
+    return errors
+
+
+def check_reference_exports(metadata: dict) -> list[str]:
+    """Check the two generated exports are complete and structurally sound."""
+    errors: list[str] = []
+    expected = set(reference_formats.records(metadata))
+    csl_path = ROOT / "references.csl.json"
+    try:
+        csl = json.loads(csl_path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        errors.append("references.csl.json: missing generated export")
+    except json.JSONDecodeError as exc:
+        errors.append(f"references.csl.json: invalid JSON: {exc}")
+    else:
+        csl_ids = {item.get("id") for item in csl}
+        if csl_ids != expected:
+            errors.append("references.csl.json: ids do not match the Crossref snapshot")
+        for item in csl:
+            if not item.get("title") or not item.get("author"):
+                errors.append(f"references.csl.json: incomplete record {item.get('id')}")
+
+    bib_path = ROOT / "references.bib"
+    try:
+        bib = bib_path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        errors.append("references.bib: missing generated export")
+    else:
+        keys = re.findall(r"^@\w+\{([^,]+),", bib, flags=re.M)
+        if set(keys) != expected:
+            errors.append("references.bib: keys do not match the Crossref snapshot")
+        for key in expected:
+            block = re.search(r"^@\w+\{" + re.escape(key) + r",.*?^\}", bib, flags=re.M | re.S)
+            if not block:
+                errors.append(f"references.bib: missing entry {key}")
+                continue
+            for field in ("author", "title", "year"):
+                if f"  {field}" not in block.group(0):
+                    errors.append(f"references.bib: {key} has no {field}")
     return errors
 
 
@@ -635,9 +754,12 @@ def main() -> int:
     records = build_site.read_corpus()
     formulas = load_formulas()
     references = load_references()
+    metadata = reference_formats.read_reference_metadata()
     errors = (
         check_corpus(records)
         + check_references(records, references)
+        + check_reference_metadata(references, metadata)
+        + check_reference_exports(metadata)
         + check_formulas(records, formulas)
         + check_math_accessibility(records, formulas)
         + check_generated(records)
