@@ -28,12 +28,12 @@
       ]
     },
     "page": "66-75",
-    "ISBN": "978-973-719-956-0",
     "URL": "https://avvohacker.github.io/publications/alis.html",
     "language": "en",
     "genre": "Conference paper",
     "event-title": "4th International Conference Creativity and Innovation in Digital Economy (CIDE 2025)",
-    "event-place": "Ploiești, Romania"
+    "event-place": "Ploiești, Romania",
+    "ISBN": "978-973-719-956-0"
   },
   {
     "id": "allega2026merlt",
@@ -64,12 +64,12 @@
       ]
     },
     "page": "76-83",
-    "ISBN": "978-973-719-956-0",
     "URL": "https://avvohacker.github.io/publications/merlt.html",
     "language": "en",
     "genre": "Conference paper",
     "event-title": "4th International Conference Creativity and Innovation in Digital Economy (CIDE 2025)",
-    "event-place": "Ploiești, Romania"
+    "event-place": "Ploiești, Romania",
+    "ISBN": "978-973-719-956-0"
   },
   {
     "id": "allega2026rlcf",
@@ -100,12 +100,12 @@
       ]
     },
     "page": "84-94",
-    "ISBN": "978-973-719-956-0",
     "URL": "https://avvohacker.github.io/publications/rlcf.html",
     "language": "en",
     "genre": "Conference paper",
     "event-title": "4th International Conference Creativity and Innovation in Digital Economy (CIDE 2025)",
-    "event-place": "Ploiești, Romania"
+    "event-place": "Ploiești, Romania",
+    "ISBN": "978-973-719-956-0"
   },
   {
     "id": "allega2026kcp",
@@ -136,12 +136,12 @@
       ]
     },
     "page": "95-107",
-    "ISBN": "978-973-719-956-0",
     "URL": "https://avvohacker.github.io/publications/kcp.html",
     "language": "en",
     "genre": "Conference paper",
     "event-title": "4th International Conference Creativity and Innovation in Digital Economy (CIDE 2025)",
-    "event-place": "Ploiești, Romania"
+    "event-place": "Ploiești, Romania",
+    "ISBN": "978-973-719-956-0"
   },
   {
     "id": "allega2025kcpabs",
@@ -168,12 +168,12 @@
       ]
     },
     "page": "66-68",
-    "ISSN": "2971-9798",
     "URL": "https://avvohacker.github.io/publications/boa-kcp.html",
     "language": "en",
     "genre": "Conference abstract",
     "event-title": "4th International Conference Creativity and Innovation in Digital Economy (CIDE 2025)",
-    "event-place": "Ploiești, Romania"
+    "event-place": "Ploiești, Romania",
+    "ISSN": "2971-9798"
   },
   {
     "id": "allega2025rlcfabs",
@@ -200,12 +200,12 @@
       ]
     },
     "page": "92-94",
-    "ISSN": "2971-9798",
     "URL": "https://avvohacker.github.io/publications/boa-rlcf.html",
     "language": "en",
     "genre": "Conference abstract",
     "event-title": "4th International Conference Creativity and Innovation in Digital Economy (CIDE 2025)",
-    "event-place": "Ploiești, Romania"
+    "event-place": "Ploiești, Romania",
+    "ISSN": "2971-9798"
   },
   {
     "id": "allega2025alisabs",
@@ -228,12 +228,12 @@
       ]
     },
     "page": "136-138",
-    "ISSN": "2971-9798",
     "URL": "https://avvohacker.github.io/publications/boa-alis.html",
     "language": "en",
     "genre": "Conference abstract",
     "event-title": "4th International Conference Creativity and Innovation in Digital Economy (CIDE 2025)",
-    "event-place": "Ploiești, Romania"
+    "event-place": "Ploiești, Romania",
+    "ISSN": "2971-9798"
   },
   {
     "id": "allega2025merltabs",
@@ -260,11 +260,11 @@
       ]
     },
     "page": "170-171",
-    "ISSN": "2971-9798",
     "URL": "https://avvohacker.github.io/publications/boa-merlt.html",
     "language": "en",
     "genre": "Conference abstract",
     "event-title": "4th International Conference Creativity and Innovation in Digital Economy (CIDE 2025)",
-    "event-place": "Ploiești, Romania"
+    "event-place": "Ploiești, Romania",
+    "ISSN": "2971-9798"
   }
 ]

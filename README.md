@@ -29,59 +29,87 @@ These contributions were accepted and published in the Book of Abstracts through
 | 7 | [The Artificial Legal Intelligence Society as an Open, Multi-Sided Platform for Law-as-Computation](boa-alis.html) | Allega | 136–138 |
 | 8 | [MERL-T: A Multi-Expert Architecture for Trustworthy Artificial Legal Intelligence](boa-merlt.html) | Allega, Puzio | 170–171 |
 
+## Canonical corpus
+
+The single source of truth is [`corpus/`](corpus/):
+
+- [`corpus/publications.jsonl`](corpus/publications.jsonl) — one JSON record per publication: bibliographic metadata, authors, abstract, source PDF/hash/page range, card text and confined HTML display fragments.
+- [`corpus/text/`](corpus/text/) — the four full-paper bodies in Markdown, with tables as GFM tables and the two figures as controlled HTML blocks.
+
+The HTML pages, catalogue, BibTeX, CSL-JSON and sitemap are generated from that corpus. Edit the corpus, not the generated files. See [corpus/README.md](corpus/README.md) for the field layout and conventions.
+
 ## Repository structure
 
 ```
 publications/
-├── index.html          # Publications catalogue
-├── alis.html           # Full paper 1
-├── merlt.html          # Full paper 2
-├── rlcf.html           # Full paper 3
-├── kcp.html            # Full paper 4
-├── boa-kcp.html        # Book of Abstracts 5
-├── boa-rlcf.html       # Book of Abstracts 6
-├── boa-alis.html       # Book of Abstracts 7
-├── boa-merlt.html      # Book of Abstracts 8
+├── index.html          # Generated catalogue
+├── alis.html           # Generated full paper 1
+├── merlt.html          # Generated full paper 2
+├── rlcf.html           # Generated full paper 3
+├── kcp.html            # Generated full paper 4
+├── boa-kcp.html        # Generated Book of Abstracts 5
+├── boa-rlcf.html       # Generated Book of Abstracts 6
+├── boa-alis.html       # Generated Book of Abstracts 7
+├── boa-merlt.html      # Generated Book of Abstracts 8
+├── publications.bib    # Generated BibTeX
+├── publications.csl.json # Generated CSL-JSON
+├── sitemap.xml         # Generated sitemap
+├── corpus/
+│   ├── publications.jsonl
+│   ├── text/           # Full-paper Markdown
+│   └── README.md
+├── templates/
+│   ├── page.html       # Shared publication shell
+│   └── index.html      # Catalogue shell
 ├── css/
 │   └── style.css       # Shared stylesheet for all pages
-├── sources/
-│   ├── abstracts.json  # Pinned metadata and abstracts + source hashes
-│   └── README.md       # Provenance and page ranges
 ├── scripts/
+│   ├── build_site.py   # Corpus → HTML/BibTeX/CSL/sitemap
 │   └── verify_sources.py
+├── requirements.txt
 ├── LICENSE
 └── README.md
 ```
 
-Each publication page carries its own metadata (venue, pages, identifiers, peer-review status), the abstract or full text, a “How to cite” entry and a link to the related publication, where one exists.
+## Build
+
+The generator needs Python 3 and [Markdown](https://python-markdown.github.io/).
+Use a virtual environment so the system Python stays untouched:
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 scripts/build_site.py
+```
+
+`python3 scripts/build_site.py --check` reports drift without writing. Generated files are committed so the site remains directly serveable.
 
 ## Verification
 
-Metadata and abstracts are checked against `sources/abstracts.json`, which pins
-the official PDF URLs, page ranges and SHA-256 values:
+With no PDFs, the verifier checks that every generated file is exactly what the corpus produces and that corpus records are internally consistent:
 
 ```sh
 python3 scripts/verify_sources.py
 ```
 
-Full-text mode checks the official PDFs and measures how much of each
-proceedings body is present:
+With the official PDFs, it also checks the pinned SHA-256, verifies each abstract against its published pages, and checks that every published proceedings body sentence is present:
 
 ```sh
 python3 -m pip install pypdf
-python3 scripts/verify_sources.py --proceedings /path/to/proceedings.pdf --boa /path/to/abstracts.pdf --full
+python3 scripts/verify_sources.py \
+  --proceedings /path/to/proceedings.pdf \
+  --boa /path/to/abstracts.pdf --full
 ```
 
-`--full` checks that every published body sentence is present; it exits
-non-zero on any missing or paraphrased passage. See
-[sources/README.md](sources/README.md) for provenance.
+`--full` exits non-zero on any missing or paraphrased passage. Do not weaken it to make a page pass. See [corpus/README.md](corpus/README.md) for the source URLs, page ranges and hashes.
 
 ## Notes
 
-- No build step: static HTML/CSS, opened directly or served by any web server.
+- The generated HTML/CSS works without JavaScript or a build step at serve time.
 - Mathematical formulas in the proceedings papers are reproduced as Unicode text; no client-side math renderer is loaded.
 - Fonts are served via Google Fonts and require an internet connection.
-- Abstract pages reproduce the text published in the Book of Abstracts; proceedings pages reproduce the published full papers. The verifier pins both layers to the official PDFs.
+- Abstract pages reproduce the text published in the Book of Abstracts; proceedings pages reproduce the published full papers. The corpus is pinned to the official PDFs.
 
 ## License
 

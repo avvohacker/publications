@@ -98,7 +98,6 @@
 </nav>
 
 <main>
-
   <div class="paper-header">
     <h1 class="paper-title">MERL-T: A Multi-Expert Architecture for Trustworthy Artificial Legal Intelligence</h1>
 
@@ -108,20 +107,20 @@
 
     <div class="paper-affiliations">
       <sup>1</sup> Mercatorum University, Piazza Mattei 10, 00186 Roma RM, Italy<br>
-      <a href="https://orcid.org/0009-0006-5359-6102">orcid.org/0009-0006-5359-6102</a> ·
+<a href="https://orcid.org/0009-0006-5359-6102">orcid.org/0009-0006-5359-6102</a> ·
       <a href="mailto:dallega@luiss.it">dallega@luiss.it</a><br><br>
-      <sup>2</sup> Independent Student, LUISS "Guido Carli" University, Viale Romania 32, 00197 Roma RM, Italy<br>
-      <a href="https://orcid.org/0009-0001-4366-2632">orcid.org/0009-0001-4366-2632</a> ·
+<sup>2</sup> Independent Student, LUISS "Guido Carli" University, Viale Romania 32, 00197 Roma RM, Italy<br>
+<a href="https://orcid.org/0009-0001-4366-2632">orcid.org/0009-0001-4366-2632</a> ·
       <a href="mailto:guglielmo.puzio@studenti.luiss.it">guglielmo.puzio@studenti.luiss.it</a><br><br>
-      <sup>3</sup> Independent Student, LUISS "Guido Carli" University, Viale Romania 32, 00197 Roma RM, Italy<br>
-      <a href="https://orcid.org/0009-0002-3388-9961">orcid.org/0009-0002-3388-9961</a> ·
+<sup>3</sup> Independent Student, LUISS "Guido Carli" University, Viale Romania 32, 00197 Roma RM, Italy<br>
+<a href="https://orcid.org/0009-0002-3388-9961">orcid.org/0009-0002-3388-9961</a> ·
       <a href="mailto:gabriele.rizzo@studenti.luiss.it">gabriele.rizzo@studenti.luiss.it</a><br><br>
-      <em>* Corresponding author</em>
+<em>* Corresponding author</em>
     </div>
 
     <div class="abstract-box">
       <div class="abstract-label">Abstract</div>
-      <p>Contemporary Large Language Models fail to capture the fundamental epistemic structure of legal reasoning. Law operates through a constitutive duality: abstract principles providing interpretive scaffolding and concrete rules governing specific situations. Generic LLMs collapse this duality into undifferentiated text, producing plausible but epistemically unfounded outputs. We introduce MERL-T (Multi-Expert Retrieval Legal Transformer), a five-layer pipeline architecture operationalizing legal epistemology through specialized components that preserve the heterogeneity of legal reasoning itself. MERL-T implements epistemic fidelity through: (1) a knowledge graph (KG) encoding legal relationships as explicit, navigable structures rather than implicit weights, distinguishing normative, conceptual, jurisprudential, and doctrinal entities with temporal versioning; (2) orchestrated retrieval agents integrating heterogeneous sources (structured norms, case law, doctrine) through LLM-based dynamic planning; (3) four expert modules grounded in distinct legal philosophies—literal interpretation (legal positivism), systemic-teleological reasoning (legal teleology), principles balancing (constitutional principalism), and precedent analysis (legal realism)—each maintaining internal coherence according to its epistemic commitments; (4) a synthesis layer employing convergent mode when experts agree on conclusions but reason differently, and divergent mode when disagreement reflects genuine legal ambiguity, refusing to force false consensus. Unlike monolithic approaches that collapse methodological plurality into single outputs, MERL-T preserves epistemic plurality by maintaining multiple valid interpretations when legal materials genuinely support divergent readings. Our architectural analysis demonstrates how each design choice follows necessarily from the epistemic requirements of legal reasoning itself, providing a model for trustworthy AI in specialized domains where reasoning structure matters as much as linguistic fluency.</p>
+<p>Contemporary Large Language Models fail to capture the fundamental epistemic structure of legal reasoning. Law operates through a constitutive duality: abstract principles providing interpretive scaffolding and concrete rules governing specific situations. Generic LLMs collapse this duality into undifferentiated text, producing plausible but epistemically unfounded outputs. We introduce MERL-T (Multi-Expert Retrieval Legal Transformer), a five-layer pipeline architecture operationalizing legal epistemology through specialized components that preserve the heterogeneity of legal reasoning itself. MERL-T implements epistemic fidelity through: (1) a knowledge graph (KG) encoding legal relationships as explicit, navigable structures rather than implicit weights, distinguishing normative, conceptual, jurisprudential, and doctrinal entities with temporal versioning; (2) orchestrated retrieval agents integrating heterogeneous sources (structured norms, case law, doctrine) through LLM-based dynamic planning; (3) four expert modules grounded in distinct legal philosophies—literal interpretation (legal positivism), systemic-teleological reasoning (legal teleology), principles balancing (constitutional principalism), and precedent analysis (legal realism)—each maintaining internal coherence according to its epistemic commitments; (4) a synthesis layer employing convergent mode when experts agree on conclusions but reason differently, and divergent mode when disagreement reflects genuine legal ambiguity, refusing to force false consensus. Unlike monolithic approaches that collapse methodological plurality into single outputs, MERL-T preserves epistemic plurality by maintaining multiple valid interpretations when legal materials genuinely support divergent readings. Our architectural analysis demonstrates how each design choice follows necessarily from the epistemic requirements of legal reasoning itself, providing a model for trustworthy AI in specialized domains where reasoning structure matters as much as linguistic fluency.</p>
     </div>
 
     <div class="keywords-block">
@@ -138,80 +137,62 @@
     </div>
   </div>
 
-  <section>
+<section>
 <h2>1. Introduction</h2>
 <p>Legal reasoning is specialized practical rationality operating through distinctive epistemic structures (Hart, 1961): abstract principles (constitutional values, fundamental rights) providing conceptual scaffolding, and concrete rules (statutory provisions, regulatory requirements) governing particular situations (Dworkin, 1977). Competent legal reasoning requires navigating between these levels through multiple interpretive methodologies. Contemporary LLMs, trained on undifferentiated corpora, fail to respect this epistemic structure, producing outputs that are linguistically fluent but epistemically unfounded through: (1) epistemic opacity - cannot explain why interpretations are legally valid, (2) structural blindness - miss hierarchical relationships structuring legal knowledge, and (3) methodological monism - collapse different interpretive approaches into single undifferentiated output. If the problem is epistemic, the solution must be architectural: build epistemic structure into system design. MERL-T (Allega &amp; Puzio, 2025b) operationalizes legal epistemology through specialized components that (1) represent legal knowledge structure explicitly (Allega &amp; Puzio, 2025a), (2) reason
-according to distinct legal methodologies, and (3) preserve epistemic plurality when disagreement reflects genuine ambiguity (Allega &amp; Puzio, 2025c). This has three architectural consequences: <em>Explicit Knowledge Representation</em> (structured knowledge graph (KG) capturing relationships between concepts, norms, principles, precedents), <em>Methodological Specialization</em> (distributed across specialized expert modules grounded in distinct legal philosophies), and <em>Uncertainty Preservation</em> (preserve disagreement when multiple interpretations are valid). MERL-T implements these through five layers: <em>Preprocessing</em> (query understanding + KG enrichment), <em>Orchestration</em> (LLM-based routing + retrieval agents), <em>Reasoning</em> (four specialized experts + synthesis), <em>Storage</em> (multi-database architecture), and <em>Learning</em> (community feedback with uncertainty preservation) (Allega &amp; Puzio, 2025c). </p>
+according to distinct legal methodologies, and (3) preserve epistemic plurality when disagreement reflects genuine ambiguity (Allega &amp; Puzio, 2025c). This has three architectural consequences: <em>Explicit Knowledge Representation</em> (structured knowledge graph (KG) capturing relationships between concepts, norms, principles, precedents), <em>Methodological Specialization</em> (distributed across specialized expert modules grounded in distinct legal philosophies), and <em>Uncertainty Preservation</em> (preserve disagreement when multiple interpretations are valid). MERL-T implements these through five layers: <em>Preprocessing</em> (query understanding + KG enrichment), <em>Orchestration</em> (LLM-based routing + retrieval agents), <em>Reasoning</em> (four specialized experts + synthesis), <em>Storage</em> (multi-database architecture), and <em>Learning</em> (community feedback with uncertainty preservation) (Allega &amp; Puzio, 2025c).</p>
 </section>
 
 <section>
 <h2>2. Literature Review on the Five-layer architecture</h2>
-<p>MERL-T processes Italian legal queries through five interconnected layers: </p>
+<p>MERL-T processes Italian legal queries through five interconnected layers:</p>
 <ul>
-<li>
-<p>A. <strong>Preprocessing Layer:</strong> six-stage adaptive processing: abbreviation expansion, entity extraction, concept mapping, intent classification, complexity estimation, temporal detection. KG Enrichment Engine maps concepts to norms/principles/precedents through graph traversal. (Hamilton et al., 2017) </p>
-</li>
-<li>
-<p>B. <strong>Orchestration Layer:</strong> LLM-based Router generates dynamic execution plans selecting retrieval agents (KG Agent, API Agent, VectorDB Agent) and reasoning experts based on query characteristics (Brown et al., 2020; Anthropic, 2024). </p>
-</li>
-<li>
-<p>C. <strong>Reasoning Layer:</strong> four specialized experts (Literal Interpreter, Systemic-Teleological Reasoner, Principles Balancer, Precedent Analyst) perform legal analysis grounded in distinct epistemological frameworks. Synthesizer combines outputs through convergent or divergent synthesis. (Kipf &amp; Welling, 2017) </p>
-</li>
-<li>
-<p>D. <strong>Storage Layer:</strong> Neo4j KG for structured relationships, ChromaDB for semantic search, PostgreSQL for metadata. Data ingestion pipeline processes legislation, jurisprudence, doctrine. (Bordes et al., 2013; Lehmann et al., 2015). </p>
-</li>
-<li>
-<p>E. <strong>Learning Layer:</strong> community feedback with dynamic authority weighting enables progressive improvement while maintaining epistemic fidelity (Allega, 2025; Allega &amp; Puzio 2025c). </p>
-</li>
+<li>A. <strong>Preprocessing Layer:</strong> six-stage adaptive processing: abbreviation expansion, entity extraction, concept mapping, intent classification, complexity estimation, temporal detection. KG Enrichment Engine maps concepts to norms/principles/precedents through graph traversal. (Hamilton et al., 2017)</li>
+<li>B. <strong>Orchestration Layer:</strong> LLM-based Router generates dynamic execution plans selecting retrieval agents (KG Agent, API Agent, VectorDB Agent) and reasoning experts based on query characteristics (Brown et al., 2020; Anthropic, 2024).</li>
+<li>C. <strong>Reasoning Layer:</strong> four specialized experts (Literal Interpreter, Systemic-Teleological Reasoner, Principles Balancer, Precedent Analyst) perform legal analysis grounded in distinct epistemological frameworks. Synthesizer combines outputs through convergent or divergent synthesis. (Kipf &amp; Welling, 2017)</li>
+<li>D. <strong>Storage Layer:</strong> Neo4j KG for structured relationships, ChromaDB for semantic search, PostgreSQL for metadata. Data ingestion pipeline processes legislation, jurisprudence, doctrine. (Bordes et al., 2013; Lehmann et al., 2015).</li>
+<li>E. <strong>Learning Layer:</strong> community feedback with dynamic authority weighting enables progressive improvement while maintaining epistemic fidelity (Allega, 2025; Allega &amp; Puzio 2025c).</li>
 </ul>
 </section>
 
 <section>
 <h2>3. Knowledge graph: encoding legal epistemology</h2>
-<p>The KG is an epistemic structure making implicit legal relationships explicit and navigable, serving three functions: conceptual scaffolding (representing abstract legal concepts and relationships), provenance grounding (linking concepts to authoritative sources), and temporal navigation (maintaining temporal versions for historical queries). </p>
-<p>The KG is a labeled directed graph G=(V,E,λ,τ) where V represents legal entities, E⊆V×V represents typed relationships, λ:V→T assigns node types, and τ:V→2^T assigns temporal validity. Node types include: <em>Normative</em> (it. “Norma”, “Principio”, “Comma/Lettera/Numero”), <em>Conceptual</em> (it. “Concetto Giuridico”, “Definizione Legale”), <em>Jurisprudential</em> (it. “Sentenza”, “Massima”, “Caso”), and <em>Doctrinal</em> (it. “Dottrina”, “Commentario”). Edge types represent: <em>Structural Relations</em> (it. “CONTIENE”, “MODIFICA”, “ABROGA”), Semantic Relations (it. “REGOLA”, “DEFINISCE”, “PRESUPPONE”), <em>Jurisprudential Relations</em> (it. “APPLICA”, “INTERPRETA”, “SOSTITUISCE”), and <em>Principled Relations</em> (it. “CONFLIGGE”, “BILANCIA”, “DERIVA_DA”). </p>
-<p>For temporal versioning, each Norma node <em>n</em> maintains Versions(n)={(v₁,[t₁ˢ,t₁ᵉ]),...,(vₖ,[tₖˢ,tₖᵉ])} enabling queries at specific times. The KG ensures three epistemic properties: <em>Explicitness</em> (implicit relationships become explicit edges), <em>Navigability</em> (traverse from concepts to related norms/principles/cases), and <em>Provenance</em> (every node/edge includes source metadata). While vector embeddings provide semantic similarity, explicit graph structure distinguishes relationship types, supports complex queries, and makes semantics queryable and explainable. MERL-T uses both: KG for epistemic structure, vectors for flexible retrieval. </p>
+<p>The KG is an epistemic structure making implicit legal relationships explicit and navigable, serving three functions: conceptual scaffolding (representing abstract legal concepts and relationships), provenance grounding (linking concepts to authoritative sources), and temporal navigation (maintaining temporal versions for historical queries).</p>
+<p>The KG is a labeled directed graph G=(V,E,λ,τ) where V represents legal entities, E⊆V×V represents typed relationships, λ:V→T assigns node types, and τ:V→2^T assigns temporal validity. Node types include: <em>Normative</em> (it. “Norma”, “Principio”, “Comma/Lettera/Numero”), <em>Conceptual</em> (it. “Concetto Giuridico”, “Definizione Legale”), <em>Jurisprudential</em> (it. “Sentenza”, “Massima”, “Caso”), and <em>Doctrinal</em> (it. “Dottrina”, “Commentario”). Edge types represent: <em>Structural Relations</em> (it. “CONTIENE”, “MODIFICA”, “ABROGA”), Semantic Relations (it. “REGOLA”, “DEFINISCE”, “PRESUPPONE”), <em>Jurisprudential Relations</em> (it. “APPLICA”, “INTERPRETA”, “SOSTITUISCE”), and <em>Principled Relations</em> (it. “CONFLIGGE”, “BILANCIA”, “DERIVA_DA”).</p>
+<p>For temporal versioning, each Norma node <em>n</em> maintains Versions(n)={(v₁,[t₁ˢ,t₁ᵉ]),...,(vₖ,[tₖˢ,tₖᵉ])} enabling queries at specific times. The KG ensures three epistemic properties: <em>Explicitness</em> (implicit relationships become explicit edges), <em>Navigability</em> (traverse from concepts to related norms/principles/cases), and <em>Provenance</em> (every node/edge includes source metadata). While vector embeddings provide semantic similarity, explicit graph structure distinguishes relationship types, supports complex queries, and makes semantics queryable and explainable. MERL-T uses both: KG for epistemic structure, vectors for flexible retrieval.</p>
 </section>
 
 <section>
 <h2>4. Multi-Expert Reasoning</h2>
-<p>Legal reasoning is heterogeneous - four methodologies (literal, teleological, principled, precedential) reflect fundamentally different epistemic commitments: literal treats law as text (semiotic analysis), teleological as purposive system (intentionalist hermeneutics), principled as normative hierarchy (value reasoning), precedential as social practice (analogical reasoning). Attempting all four in a single forward pass produces epistemically confused outputs. MERL-T implements methodological specialization through four distinct experts: </p>
+<p>Legal reasoning is heterogeneous - four methodologies (literal, teleological, principled, precedential) reflect fundamentally different epistemic commitments: literal treats law as text (semiotic analysis), teleological as purposive system (intentionalist hermeneutics), principled as normative hierarchy (value reasoning), precedential as social practice (analogical reasoning). Attempting all four in a single forward pass produces epistemically confused outputs. MERL-T implements methodological specialization through four distinct experts:</p>
 <ol>
-<li>
-<p><strong>Literal Interpreter (legal positivism):</strong> strict grammatical analysis and ordinary meaning (Kelsen, 1960). Prohibits considering legislative purpose, case law, or constitutional principles. Activated for clear rules, validity checks. Example: (it.) Art. 1350 c.c. requires written form for real estate - literal interpretation: oral contract is void. </p>
-</li>
-<li>
-<p><strong>Systemic-teleological Reasoner (legal teleology):</strong> identifies the <em>ratio legis</em> and interprets text to achieve purpose while maintaining systemic consistency. Activated for ambiguous text, incomplete norms. Example: (it.) Art. 1350 - why written form? Ensure certainty. Therefore, interpret to include electronic signatures providing equivalent certainty. </p>
-</li>
-<li>
-<p><strong>Principles Balancer (constitutional principlism):</strong> resolves principle conflicts through proportionality analysis (legitimate aim, suitability, necessity, proportionality) (Dworkin, 1977, 1986; Alexy, 2002). Activated for constitutional questions, rights conflicts. Example: defamation balances free expression vs. honor, with journalists receiving more protection due to public interest. </p>
-</li>
-<li>
-<p><strong>Precedent Analyst (legal realism):</strong> analyzes how courts actually applied norms in analogous cases (Holmes, 1897). Extracts <em>ratio decidendi</em> , tracks temporal evolution, weights by authority. Activated for novel applications, evolving standards. Example: "good faith" in (it.) Art. 1337 c.c. requires consulting Supreme Court decisions (Bench-Capon &amp; Sartor, 2003). </p>
-</li>
+<li><strong>Literal Interpreter (legal positivism):</strong> strict grammatical analysis and ordinary meaning (Kelsen, 1960). Prohibits considering legislative purpose, case law, or constitutional principles. Activated for clear rules, validity checks. Example: (it.) Art. 1350 c.c. requires written form for real estate - literal interpretation: oral contract is void.</li>
+<li><strong>Systemic-teleological Reasoner (legal teleology):</strong> identifies the <em>ratio legis</em> and interprets text to achieve purpose while maintaining systemic consistency. Activated for ambiguous text, incomplete norms. Example: (it.) Art. 1350 - why written form? Ensure certainty. Therefore, interpret to include electronic signatures providing equivalent certainty.</li>
+<li><strong>Principles Balancer (constitutional principlism):</strong> resolves principle conflicts through proportionality analysis (legitimate aim, suitability, necessity, proportionality) (Dworkin, 1977, 1986; Alexy, 2002). Activated for constitutional questions, rights conflicts. Example: defamation balances free expression vs. honor, with journalists receiving more protection due to public interest.</li>
+<li><strong>Precedent Analyst (legal realism):</strong> analyzes how courts actually applied norms in analogous cases (Holmes, 1897). Extracts <em>ratio decidendi</em> , tracks temporal evolution, weights by authority. Activated for novel applications, evolving standards. Example: "good faith" in (it.) Art. 1337 c.c. requires consulting Supreme Court decisions (Bench-Capon &amp; Sartor, 2003).</li>
 </ol>
-<p>Why four experts? Each embodies distinct epistemic commitment about legal meaning - commitments mutually exclusive within a single reasoning chain. Separating experts ensures internal coherence according to epistemic commitments. Each methodology requires specialized context (e.g., only Principles Balancer receives constitutional precedents). Separation makes methodology choice visible: which expert(s) consulted, what reasoning each provided, how outputs synthesized. </p>
+<p>Why four experts? Each embodies distinct epistemic commitment about legal meaning - commitments mutually exclusive within a single reasoning chain. Separating experts ensures internal coherence according to epistemic commitments. Each methodology requires specialized context (e.g., only Principles Balancer receives constitutional precedents). Separation makes methodology choice visible: which expert(s) consulted, what reasoning each provided, how outputs synthesized.</p>
 </section>
 
 <section>
 <h2>5. LLM-Based orchestration</h2>
-<p>The Router must decide: which retrieval agents, which experts, what synthesis mode, when to iterate. Traditional MoE systems use gating networks (Jacobs et al., 1991; Shazeer et al., 2017) - non-interpretable, rigid, context-insensitive. MERL-T uses LLM-based orchestration: Router is itself an LLM reasoning about optimal execution strategy. It receives query context, enriched context, conversation history and produces <em>ExecutionPlan</em> (structured JSON) specifying <em>retrieval_plan</em> , <em>reasoning_plan</em> , <em>iteration_strategy</em> with explicit rationale. </p>
-<p>This offers four advantages: <em>Interpretability</em> (explicit rationale for every decision), Adaptability (adapts to novel queries without retraining), <em>Learning</em> (improves through feedback on execution plans), and <em>Compositionality</em> (decomposes complex queries into sub-plans). The <em>Iteration Controller</em> evaluates <em>ProvisionalAnswer</em> after each cycle based on confidence, expert consensus, norm ambiguity, and retrieval sufficiency, generating refinement plans when needed until stopping conditions are satisfied. </p>
+<p>The Router must decide: which retrieval agents, which experts, what synthesis mode, when to iterate. Traditional MoE systems use gating networks (Jacobs et al., 1991; Shazeer et al., 2017) - non-interpretable, rigid, context-insensitive. MERL-T uses LLM-based orchestration: Router is itself an LLM reasoning about optimal execution strategy. It receives query context, enriched context, conversation history and produces <em>ExecutionPlan</em> (structured JSON) specifying <em>retrieval_plan</em> , <em>reasoning_plan</em> , <em>iteration_strategy</em> with explicit rationale.</p>
+<p>This offers four advantages: <em>Interpretability</em> (explicit rationale for every decision), Adaptability (adapts to novel queries without retraining), <em>Learning</em> (improves through feedback on execution plans), and <em>Compositionality</em> (decomposes complex queries into sub-plans). The <em>Iteration Controller</em> evaluates <em>ProvisionalAnswer</em> after each cycle based on confidence, expert consensus, norm ambiguity, and retrieval sufficiency, generating refinement plans when needed until stopping conditions are satisfied.</p>
 </section>
 
 <section>
 <h2>6. Synthesis: preserving epistemic plurality</h2>
 <p>The Synthesizer integrates expert outputs through two modes: <em>Convergent Synthesis</em> (when experts agree on conclusion but reason differently) extracts common conclusion, integrates multiple reasoning lines, preserves methodology attribution, and builds composite provenance. Example: minor's contract - Literal Interpreter cites Art. 2 c.c. (capacity at 18), Systemic-Teleological notes protective purpose. Synthesized answer provides both textual clarity and purposive coherence. <em>Divergent Synthesis</em> (when
-experts disagree substantively) identifies divergence points, explains sources, presents multiple perspectives with reasoning, and makes methodology visible. Example: journalist publishing private photos - Principles Balancer applies proportionality test (permitted if newsworthy/proportional), Precedent Analyst cites Supreme Court trend (permitted for public figures). Both favor permission with different justifications - boundary context-dependent requiring case-by-case assessment. </p>
-<p>Why preserve disagreement? Legal ambiguity is often a genuine feature of legal materials. Forcing false consensus: (1) misrepresents epistemic state, (2) obscures methodology, (3) reduces practical value. Divergent synthesis respects epistemic plurality - tells the truth about legal complexity. </p>
+experts disagree substantively) identifies divergence points, explains sources, presents multiple perspectives with reasoning, and makes methodology visible. Example: journalist publishing private photos - Principles Balancer applies proportionality test (permitted if newsworthy/proportional), Precedent Analyst cites Supreme Court trend (permitted for public figures). Both favor permission with different justifications - boundary context-dependent requiring case-by-case assessment.</p>
+<p>Why preserve disagreement? Legal ambiguity is often a genuine feature of legal materials. Forcing false consensus: (1) misrepresents epistemic state, (2) obscures methodology, (3) reduces practical value. Divergent synthesis respects epistemic plurality - tells the truth about legal complexity.</p>
 </section>
 
 <section>
 <h2>7. Preliminary Empirical Evidence</h2>
-<p>MERL-T is currently in an early implementation phase. We present preliminary empirical evidence demonstrating proof-of-concept feasibility while acknowledging the significant validation work that remains. Full access to the repository is available via Github. </p>
+<p>MERL-T is currently in an early implementation phase. We present preliminary empirical evidence demonstrating proof-of-concept feasibility while acknowledging the significant validation work that remains. Full access to the repository is available via Github.</p>
 <h3>7.1 Knowledge Graph Implementation</h3>
-<p>The Knowledge Graph component has been implemented and populated with Italian legal sources. Data ingestion achieved 100% completion for the fourth book of Italian Civil Code (887 articles) and Constitution (139 articles), with 92% doctrine enrichment. </p>
-<p class="table-caption"><strong>Table 1.</strong> Knowledge Graph Statistics </p>
+<p>The Knowledge Graph component has been implemented and populated with Italian legal sources. Data ingestion achieved 100% completion for the fourth book of Italian Civil Code (887 articles) and Constitution (139 articles), with 92% doctrine enrichment.</p>
+<p class="table-caption"><strong>Table 1.</strong> Knowledge Graph Statistics</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -220,26 +201,31 @@ experts disagree substantively) identifies divergence points, explains sources, 
 <th><strong>Interpretation</strong></th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>Total Nodes</td>
 <td>27,740</td>
 <td>Includes articles, commi, references</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Total Relationships</td>
 <td>43,935</td>
 <td>Semantically typed</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Nodes per Article</td>
 <td>~2.9</td>
 <td>Reflects hierarchical structure</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Relationships per Node</td>
 <td>1.58</td>
 <td>Moderately connected graph</td>
-</tr></tbody>
+</tr>
+</tbody>
 </table></div>
-<p>The node-to-article ratio (~2.9) reflects the hierarchical structure of Italian law: each article generates separate nodes for commi (paragraphs), lettere (letters), and temporal versions (multivigenza). The relationship density (1.58) is typical for legal documents with cross-references. </p>
-<p class="table-caption"><strong>Table 2</strong> . Node Type Distribution </p>
+<p>The node-to-article ratio (~2.9) reflects the hierarchical structure of Italian law: each article generates separate nodes for commi (paragraphs), lettere (letters), and temporal versions (multivigenza). The relationship density (1.58) is typical for legal documents with cross-references.</p>
+<p class="table-caption"><strong>Table 2</strong> . Node Type Distribution</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -248,35 +234,42 @@ experts disagree substantively) identifies divergence points, explains sources, 
 <th><strong>Example</strong></th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>Norma (Norm)</td>
 <td>45.1%</td>
 <td>Laws, decrees, regulations</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Articolo (Article)</td>
 <td>29.6%</td>
 <td>Base legal units</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Comma (Paragraph)</td>
 <td>14.8%</td>
 <td>Numbered subdivisions</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Concetto (Concept)</td>
 <td>6.5%</td>
 <td>Abstract concepts (e.g., "buona fede")</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Principio (Principle)</td>
 <td>2.3%</td>
 <td>Fundamental principles</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Sentenza (Sentence)</td>
 <td>1.8%</td>
 <td>Court rulings</td>
-</tr></tbody>
+</tr>
+</tbody>
 </table></div>
 <h3>7.2 Retrieval Performance</h3>
-<p>Semantic search performance was evaluated on a gold standard of 30 queries: </p>
-<p class="table-caption"><strong>Table 3.</strong> Retrieval Benchmark Results </p>
+<p>Semantic search performance was evaluated on a gold standard of 30 queries:</p>
+<p class="table-caption"><strong>Table 3.</strong> Retrieval Benchmark Results</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -287,43 +280,50 @@ experts disagree substantively) identifies divergence points, explains sources, 
 <th><strong>Industry Benchmark</strong></th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>NDCG@5</td>
 <td>0.869</td>
 <td>0.60</td>
 <td>+44.8%</td>
 <td>0.70-0.85</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Hit Rate@5</td>
 <td>96.67%</td>
 <td>90%</td>
 <td>+7.4%</td>
 <td>85-95%</td>
-</tr><tr>
+</tr>
+<tr>
 <td>MRR</td>
 <td>0.850</td>
 <td>0.70</td>
 <td>+21.4%</td>
 <td>0.70-0.85</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Perfect Match</td>
 <td>93.3%</td>
 <td>80%</td>
 <td>+16.6%</td>
 <td>75-90%</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Latency (vector)</td>
 <td>93 ms</td>
 <td>&lt;200 ms</td>
 <td>✓</td>
 <td>50-150 ms</td>
-</tr><tr>
+</tr>
+<tr>
 <td><strong>Table 4.</strong> Performance by Query Type</td>
 <td></td>
 <td></td>
 <td></td>
 <td></td>
-</tr></tbody>
+</tr>
+</tbody>
 </table></div>
 <div class="table-wrap"><table>
 <thead>
@@ -333,28 +333,33 @@ experts disagree substantively) identifies divergence points, explains sources, 
 <th><strong>Example</strong></th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>Institutional</td>
 <td>96.7%</td>
 <td>"Art. 1453 risoluzione contratto" (contract resolution)</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Numeric</td>
 <td>93.3%</td>
 <td>"Articolo 2043 codice civile" (civil liability)</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Conceptual</td>
 <td>61.1%</td>
 <td>"Cos'è la buona fede contrattuale?" (good faith)</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Procedural</td>
 <td>58.3%</td>
 <td>"Come si calcola il risarcimento?" (compensation)</td>
-</tr></tbody>
+</tr>
+</tbody>
 </table></div>
-<p><em>Critical Observation: The system excels at finding specific articles (96.7% for institutional queries) but shows significant degradation on conceptual queries (61.1%). This gap reveals a fundamental limitation of semantic search for concepts distributed across multiple articles—a target for future work.</em> </p>
+<p><em>Critical Observation: The system excels at finding specific articles (96.7% for institutional queries) but shows significant degradation on conceptual queries (61.1%). This gap reveals a fundamental limitation of semantic search for concepts distributed across multiple articles—a target for future work.</em></p>
 <h3>7.3 Multi-Expert Pipeline Validation</h3>
-<p>The four-expert system was tested on 9 legal queries with full pipeline tracing. This validates that the architectural components described in Sections 3-6 operate as designed. </p>
-<p class="table-caption"><strong>Table 5</strong> . Expert Latency Breakdown </p>
+<p>The four-expert system was tested on 9 legal queries with full pipeline tracing. This validates that the architectural components described in Sections 3-6 operate as designed.</p>
+<p class="table-caption"><strong>Table 5</strong> . Expert Latency Breakdown</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -364,40 +369,47 @@ experts disagree substantively) identifies divergence points, explains sources, 
 <th><strong>% Total</strong></th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>Literal Interpreter</td>
 <td>8,682 ms</td>
 <td>[7,155, 9,922]</td>
 <td>15.0%</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Systemic-Teleological</td>
 <td>11,864 ms</td>
 <td>[9,922, 13,535]</td>
 <td>20.5%</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Principles Balancer</td>
 <td>10,228 ms</td>
 <td>[7,673, 12,115]</td>
 <td>17.7%</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Precedent Analyst</td>
 <td>11,133 ms</td>
 <td>[10,166, 12,192]</td>
 <td>19.3%</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Orchestrator</td>
 <td>~15,875 ms</td>
 <td>-</td>
 <td>27.5%</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Total Pipeline</td>
 <td>57,782 ms</td>
 <td>[53,782, 61,565]</td>
 <td>100%</td>
-</tr></tbody>
+</tr>
+</tbody>
 </table></div>
-<p>The Systemic-Teleological expert is the slowest (20.5% of time) because it must verify consistency with the broader legal system. The Orchestrator consumes 27.5% for intelligent routing and final synthesis. </p>
-<p class="table-caption"><strong>Table 6.</strong> Expert Confidence Scores </p>
+<p>The Systemic-Teleological expert is the slowest (20.5% of time) because it must verify consistency with the broader legal system. The Orchestrator consumes 27.5% for intelligent routing and final synthesis.</p>
+<p class="table-caption"><strong>Table 6.</strong> Expert Confidence Scores</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -407,37 +419,43 @@ experts disagree substantively) identifies divergence points, explains sources, 
 <th><strong>Interpretation</strong></th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>Literal</td>
 <td>0.822</td>
 <td>[0.611, 0.944]</td>
 <td>High - explicit text</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Systemic</td>
 <td>0.811</td>
 <td>[0.600, 0.933]</td>
 <td>High - clear references</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Principles</td>
 <td>0.700</td>
 <td>[0.400, 0.900]</td>
 <td>Medium - broader interpretation</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Precedent</td>
 <td>0.789</td>
 <td>[0.589, 0.900]</td>
 <td>High - citable jurisprudence</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Weighted Mean</td>
 <td>0.788</td>
 <td>[0.584, 0.909]</td>
 <td>-</td>
-</tr></tbody>
+</tr>
+</tbody>
 </table></div>
-<p>The Principles Balancer shows lower confidence (0.70) and wider confidence intervals because it operates on abstract concepts (e.g., "good faith") requiring broader interpretation, compared to other experts working with concrete sources. </p>
+<p>The Principles Balancer shows lower confidence (0.70) and wider confidence intervals because it operates on abstract concepts (e.g., "good faith") requiring broader interpretation, compared to other experts working with concrete sources.</p>
 <h3>7.4 Source Grounding Analysis</h3>
-<p>Comparison of Expert System vs. baseline LLM (20 queries, EXP-020): </p>
-<p class="table-caption"><strong>Table 7.</strong> Expert System vs. Baseline LLM </p>
+<p>Comparison of Expert System vs. baseline LLM (20 queries, EXP-020):</p>
+<p class="table-caption"><strong>Table 7.</strong> Expert System vs. Baseline LLM</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -447,42 +465,44 @@ experts disagree substantively) identifies divergence points, explains sources, 
 <th><strong>Delta</strong></th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>Source Grounding</td>
 <td>100.0%</td>
 <td>96.6%</td>
 <td>+3.4%</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Hallucination Rate</td>
 <td>0.0%</td>
 <td>3.4%</td>
 <td>-3.4%</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Citations per Response</td>
 <td>16.7</td>
 <td>2.1</td>
 <td>+695%</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Average Latency</td>
 <td>14,012 ms</td>
 <td>9,940 ms</td>
 <td>+41%</td>
-</tr><tr>
+</tr>
+<tr>
 <td>### <strong>7.5 Methodological Limitations</strong></td>
 <td></td>
 <td></td>
 <td></td>
-</tr></tbody>
+</tr>
+</tbody>
 </table></div>
 <ol>
-<li>
-<p>Sample size: only 30 gold standard queries (N=30) and 9 pipeline traces (N=9). Statistical power is borderline; N≥100 coming in Phase 2. </p>
-</li>
-<li>
-<p>Italian Law Only: Current implementation is specific to Italian legal system. Generalization requires architectural adaptation. </p>
-</li>
+<li>Sample size: only 30 gold standard queries (N=30) and 9 pipeline traces (N=9). Statistical power is borderline; N≥100 coming in Phase 2.</li>
+<li>Italian Law Only: Current implementation is specific to Italian legal system. Generalization requires architectural adaptation.</li>
 </ol>
-<p class="table-caption"><strong>Table 8</strong> . Hypothesis Success Rate </p>
+<p class="table-caption"><strong>Table 8</strong> . Hypothesis Success Rate</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -493,139 +513,97 @@ experts disagree substantively) identifies divergence points, explains sources, 
 <th><strong>Rate</strong></th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>Data Ingestion</td>
 <td>10</td>
 <td>10</td>
 <td>0</td>
 <td>100%</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Knowledge Graph</td>
 <td>4</td>
 <td>4</td>
 <td>0</td>
 <td>100%</td>
-</tr><tr>
+</tr>
+<tr>
 <td>RAG Retrieval</td>
 <td>15</td>
 <td>11</td>
 <td>4</td>
 <td>73%</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Expert System</td>
 <td>10</td>
 <td>4</td>
 <td>6</td>
 <td>40%</td>
-</tr><tr>
+</tr>
+<tr>
 <td>Total</td>
 <td>39</td>
 <td>29</td>
 <td>10</td>
 <td>74%</td>
-</tr></tbody>
+</tr>
+</tbody>
 </table></div>
-<p><em>The pattern is clear: foundational components (ingestion, KG) are mature at 100%, while higher-level components (expert reasoning) require iteration</em> </p>
+<p><em>The pattern is clear: foundational components (ingestion, KG) are mature at 100%, while higher-level components (expert reasoning) require iteration</em></p>
 </section>
 
 <section>
 <h2>8. Discussion</h2>
 <h3>8.1 Architectural necessity</h3>
-<p>We claim this architecture is necessary for trustworthy legal AI. Legal reasoning requires navigating principles/rules through multiple methodologies (Premise1). This epistemic structure cannot be adequately represented in implicit weights - it must be externalized in explicit components (Premise2). Different methodologies embody mutually exclusive commitments and must be separated for coherence (Premise3). Therefore, trustworthy legal AI must implement explicit knowledge structures (KG), separated interpretive specialists (Experts), and transparent synthesis through orchestrated pipelines. MERL-T's architecture follows necessarily from epistemic requirements of legal reasoning. </p>
+<p>We claim this architecture is necessary for trustworthy legal AI. Legal reasoning requires navigating principles/rules through multiple methodologies (Premise1). This epistemic structure cannot be adequately represented in implicit weights - it must be externalized in explicit components (Premise2). Different methodologies embody mutually exclusive commitments and must be separated for coherence (Premise3). Therefore, trustworthy legal AI must implement explicit knowledge structures (KG), separated interpretive specialists (Experts), and transparent synthesis through orchestrated pipelines. MERL-T's architecture follows necessarily from epistemic requirements of legal reasoning.</p>
 <h3>8.2 Comparative advantages</h3>
-<p>Compared to monolithic LLMs: explicit KG structure vs. implicit weights, four specialized methodologies vs. undifferentiated reasoning, dynamic planning vs. fixed forward pass, convergent/divergent synthesis vs. single output, full provenance vs. opacity, prompt evolution vs. retraining required, high epistemic fidelity vs. collapsed plurality. Compared to standard RAG (Lewis et al., 2020): KG enrichment guides retrieval semantically and structurally vs. pure similarity, orchestrates heterogeneous sources vs. single corpus, provides expert interpretations with provenance vs. document chunks. </p>
+<p>Compared to monolithic LLMs: explicit KG structure vs. implicit weights, four specialized methodologies vs. undifferentiated reasoning, dynamic planning vs. fixed forward pass, convergent/divergent synthesis vs. single output, full provenance vs. opacity, prompt evolution vs. retraining required, high epistemic fidelity vs. collapsed plurality. Compared to standard RAG (Lewis et al., 2020): KG enrichment guides retrieval semantically and structurally vs. pure similarity, orchestrates heterogeneous sources vs. single corpus, provides expert interpretations with provenance vs. document chunks.</p>
 <h3>8.3 Limitations and future work</h3>
-<p>The four-expert model captures major methodologies but not all approaches (economic analysis, critical legal studies exist). KG requires ongoing curation for new legislation/case law/doctrine (Chalkidis et al., 2020; Ashley, 2017). Multi-expert architecture requires multiple LLM calls increasing latency/cost vs. monolithic models (mitigated through parallel execution, caching, custom models for simpler steps). Current design reflects the Italian legal system - other jurisdictions require adapted architectures. Future work: cross-jurisdictional extension, production optimization, empirical validation with practitioners, integration with additional reasoning paradigms. </p>
+<p>The four-expert model captures major methodologies but not all approaches (economic analysis, critical legal studies exist). KG requires ongoing curation for new legislation/case law/doctrine (Chalkidis et al., 2020; Ashley, 2017). Multi-expert architecture requires multiple LLM calls increasing latency/cost vs. monolithic models (mitigated through parallel execution, caching, custom models for simpler steps). Current design reflects the Italian legal system - other jurisdictions require adapted architectures. Future work: cross-jurisdictional extension, production optimization, empirical validation with practitioners, integration with additional reasoning paradigms.</p>
 <h3>8.4 Broader implications</h3>
 <p>For Legal AI Research: architectural choices matter epistemically - system structure determines reasoning capabilities and domain fidelity. For AI Ethics (EU’s High-Level Expert Group on Artificial
-Intelligence, 2019): trustworthy AI requires epistemic fidelity where reasoning structure respects domain norms - MERL-T proves such fidelity can be operationalized. For Legal Practice: multi-expert architecture has pedagogical value, making methodologies explicit and comparing outputs to enhance critical thinking about legal reasoning (Allega, 2025; Allega &amp; Puzio, 2025a). </p>
+Intelligence, 2019): trustworthy AI requires epistemic fidelity where reasoning structure respects domain norms - MERL-T proves such fidelity can be operationalized. For Legal Practice: multi-expert architecture has pedagogical value, making methodologies explicit and comparing outputs to enhance critical thinking about legal reasoning (Allega, 2025; Allega &amp; Puzio, 2025a).</p>
 </section>
 
 <section>
 <h2>9. Conclusion</h2>
-<p>Trustworthy legal AI requires architectural commitment to epistemic fidelity: system structure must mirror legal reasoning's epistemic structure. Generic LLMs cannot capture law's dual nature (principles vs. rules) or methodological plurality. MERL-T operationalizes legal epistemology through five layers: KG making implicit relationships explicit, LLM-based Router for dynamic planning, Specialized Experts grounded in distinct philosophies, Synthesis preserving epistemic plurality, and learning enabling evolution through community feedback (Allega &amp; Puzio, 2025c). The result is a system that reasons legally - navigating between principles and rules, applying distinct methodologies, preserving uncertainty when appropriate, providing full provenance. This is not a black box but a glass box making legal reasoning transparent, auditable, and epistemically grounded. For legal AI, architecture is epistemology. The way we structure the system determines what it can know, how it can reason, and whether outputs are trustworthy. MERL-T demonstrates that architectural choices can operationalize complex domain epistemology, providing a model for trustworthy AI in specialized domains where reasoning structure matters as much as linguistic fluency. </p>
+<p>Trustworthy legal AI requires architectural commitment to epistemic fidelity: system structure must mirror legal reasoning's epistemic structure. Generic LLMs cannot capture law's dual nature (principles vs. rules) or methodological plurality. MERL-T operationalizes legal epistemology through five layers: KG making implicit relationships explicit, LLM-based Router for dynamic planning, Specialized Experts grounded in distinct philosophies, Synthesis preserving epistemic plurality, and learning enabling evolution through community feedback (Allega &amp; Puzio, 2025c). The result is a system that reasons legally - navigating between principles and rules, applying distinct methodologies, preserving uncertainty when appropriate, providing full provenance. This is not a black box but a glass box making legal reasoning transparent, auditable, and epistemically grounded. For legal AI, architecture is epistemology. The way we structure the system determines what it can know, how it can reason, and whether outputs are trustworthy. MERL-T demonstrates that architectural choices can operationalize complex domain epistemology, providing a model for trustworthy AI in specialized domains where reasoning structure matters as much as linguistic fluency.</p>
 </section>
 
 <section>
 <h2>References</h2>
 <ol class="ref-list">
-<li>
-<p>Alexy, R. (2002). <em>A theory of constitutional rights</em> . Oxford University Press. </p>
-</li>
-<li>
-<p>Allega, D. (2025). The Artificial Legal Intelligence Society as an open, multi-sided platform for law-as-computation. In M. Panait, I. G. Rădulescu, B. Tudorică, C. Popescu, &amp; M. C. Voica (Eds.), Book of abstracts: Creativity and Innovation in Digital Economy 2025 (pp. 136–138). Petroleum-Gas University of Ploiești Publishing House. ISSN: 2971-9798 </p>
-</li>
-<li>
-<p>Allega, D., &amp; Puzio, G. (2025a). The knowledge commoditization paradox: Theoretical and practical challenges of AI-driven value extraction in information-intensive organizations. In M. Panait, I. G. Rădulescu, B. Tudorică, C. Popescu, &amp; M. C. Voica (Eds.), Book of abstracts: Creativity and Innovation in Digital Economy 2025 (pp. 66–68). Petroleum-Gas University of Ploiești Publishing House. ISSN: 2971-9798 </p>
-</li>
-<li>
-<p>Allega, D., &amp; Puzio, G. (2025b). MERL-T: A multi-expert architecture for trustworthy artificial legal intelligence. In M. Panait, I. G. Rădulescu, B. Tudorică, C. Popescu, &amp; M. C. Voica (Eds.), Book of abstracts: Creativity and Innovation in Digital Economy 2025 (pp. 170–171). Petroleum-Gas University of Ploiești Publishing House. ISSN: 2971-9798 </p>
-</li>
-<li>
-<p>Allega, D., &amp; Puzio, G. (2025c). Reinforcement learning from community feedback (RLCF): A novel framework for artificial intelligence in social science domains. In M. Panait, I. G. Rădulescu, B. Tudorică, C. Popescu, &amp; M. C. Voica (Eds.), Book of abstracts: Creativity and Innovation in Digital Economy 2025 (pp. 92–94). Petroleum-Gas University of Ploiești Publishing House. ISSN: 2971-9798 </p>
-</li>
-<li>
-<p>Anthropic (2024). <em>Claude 3 model card</em> (Technical Report). https://assets.anthropic.com/m/61e7d27f8c8f5919/original/Claude-3-Model-Card.pdf </p>
-</li>
-<li>
-<p>Ashley, K. D. (2017). <em>Artificial intelligence and legal analytics</em> . Cambridge University Press. </p>
-</li>
-<li>
-<p>Bench-Capon, T., &amp; Sartor, G. (2003). A model of legal reasoning with cases. <em>Artificial Intelligence, 150</em> (1-2), 97-143. https://www.sciencedirect.com/science/article/pii/S0004370203001085 </p>
-</li>
-<li>
-<p>Bordes, A., Usunier, N., Garcia-Duran, A., Weston, J., &amp; Yakhnenko, O. (2013). Translating embeddings for modeling multi-relational data. In <em>Advances in Neural Information Processing Systems 26</em> (pp. 27872795). https://proceedings.neurips.cc/paper_files/paper/2013/file/1cecc7a77928ca8133fa24680a88d2f9Paper.pdf </p>
-</li>
-<li>
-<p>Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., Neelakantan, A., Shyam, P., Sastry, G., Askell, A., Agarwal, S., Herbert-Voss, A., Krueger, G., Henighan, T., Child, R., Ramesh, A., Ziegler, D. M., Wu, J., Winter, C., … Amodei, D. (2020). Language models are few-shot learners. In <em>Advances in Neural Information Processing Systems 33</em> (pp. 1877-1901). https://arxiv.org/abs/2005.14165 </p>
-</li>
-<li>
-<p>Chalkidis, I., Fergadiotis, M., Malakasiotis, P., Aletras, N., &amp; Androutsopoulos, I. (2020). LEGALBERT: The muppets straight out of law school. In <em>Findings of the Association for Computational Linguistics: EMNLP 2020</em> (pp. 2898-2904). https://arxiv.org/abs/2010.02559 </p>
-</li>
-<li>
-<p>Dworkin, R. (1977). The model of rules. In <em>Taking rights seriously</em> (pp. 14-45). Harvard University Press. </p>
-</li>
-<li>
-<p>Dworkin, R. (1986). <em>Law's empire</em> . Harvard University Press. </p>
-</li>
-<li>
-<p>Hamilton, W. L., Ying, R., &amp; Leskovec, J. (2017). Inductive representation learning on large graphs. In <em>Advances in Neural Information Processing Systems 30</em> (pp. 1024-1034). https://arxiv.org/abs/1706.02216 </p>
-</li>
-<li>
-<p>Hart, H. L. A. (1961). <em>The concept of law</em> . Oxford University Press. </p>
-</li>
-<li>
-<p>EU’s High-Level Expert Group on Artificial Intelligence. (2019). Ethics guidelines for trustworthy AI. European Commission. https://digital-strategy.ec.europa.eu/en/library/ethics-guidelines-trustworthy-ai </p>
-</li>
-<li>
-<p>Holmes, O. W. (1897). The path of the law. <em>Harvard Law Review, 10</em> (8), 457-478. </p>
-</li>
-<li>
-<p>Jacobs, R. A., Jordan, M. I., Nowlan, S. J., &amp; Hinton, G. E. (1991). Adaptive mixtures of local experts. <em>Neural Computation, 3</em> (1), 79-87. https://www.cs.toronto.edu/~fritz/absps/jjnh91.pdf </p>
-</li>
-<li>
-<p>Kelsen, H. (1960). <em>Pure theory of law</em> . University of California Press. </p>
-</li>
-<li>
-<p>Kipf, T. N., &amp; Welling, M. (2017). Semi-supervised classification with graph convolutional networks. In <em>5th International Conference on Learning Representations</em> . https://arxiv.org/abs/1609.02907 </p>
-</li>
-<li>
-<p>Lehmann, J., Isele, R., Jakob, M., Jentzsch, A., Kontokostas, D., Mendes, P. N., Hellmann, S., Morsey, M., van Kleef, P., Auer, S., &amp; Bizer, C. (2015). DBpedia – A large-scale, multilingual knowledge base extracted from Wikipedia. <em>Semantic Web Journal, 6</em> (2), 167-195. https://www.semantic-web-journal.net/system/files/swj499.pdf </p>
-</li>
-<li>
-<p>Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., &amp; Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. In <em>Advances in Neural Information Processing Systems 33</em> (pp. 9459-9474). https://arxiv.org/abs/2005.11401 </p>
-</li>
+<li>Alexy, R. (2002). <em>A theory of constitutional rights</em> . Oxford University Press.</li>
+<li>Allega, D. (2025). The Artificial Legal Intelligence Society as an open, multi-sided platform for law-as-computation. In M. Panait, I. G. Rădulescu, B. Tudorică, C. Popescu, &amp; M. C. Voica (Eds.), Book of abstracts: Creativity and Innovation in Digital Economy 2025 (pp. 136–138). Petroleum-Gas University of Ploiești Publishing House. ISSN: 2971-9798</li>
+<li>Allega, D., &amp; Puzio, G. (2025a). The knowledge commoditization paradox: Theoretical and practical challenges of AI-driven value extraction in information-intensive organizations. In M. Panait, I. G. Rădulescu, B. Tudorică, C. Popescu, &amp; M. C. Voica (Eds.), Book of abstracts: Creativity and Innovation in Digital Economy 2025 (pp. 66–68). Petroleum-Gas University of Ploiești Publishing House. ISSN: 2971-9798</li>
+<li>Allega, D., &amp; Puzio, G. (2025b). MERL-T: A multi-expert architecture for trustworthy artificial legal intelligence. In M. Panait, I. G. Rădulescu, B. Tudorică, C. Popescu, &amp; M. C. Voica (Eds.), Book of abstracts: Creativity and Innovation in Digital Economy 2025 (pp. 170–171). Petroleum-Gas University of Ploiești Publishing House. ISSN: 2971-9798</li>
+<li>Allega, D., &amp; Puzio, G. (2025c). Reinforcement learning from community feedback (RLCF): A novel framework for artificial intelligence in social science domains. In M. Panait, I. G. Rădulescu, B. Tudorică, C. Popescu, &amp; M. C. Voica (Eds.), Book of abstracts: Creativity and Innovation in Digital Economy 2025 (pp. 92–94). Petroleum-Gas University of Ploiești Publishing House. ISSN: 2971-9798</li>
+<li>Anthropic (2024). <em>Claude 3 model card</em> (Technical Report). https://assets.anthropic.com/m/61e7d27f8c8f5919/original/Claude-3-Model-Card.pdf</li>
+<li>Ashley, K. D. (2017). <em>Artificial intelligence and legal analytics</em> . Cambridge University Press.</li>
+<li>Bench-Capon, T., &amp; Sartor, G. (2003). A model of legal reasoning with cases. <em>Artificial Intelligence, 150</em> (1-2), 97-143. https://www.sciencedirect.com/science/article/pii/S0004370203001085</li>
+<li>Bordes, A., Usunier, N., Garcia-Duran, A., Weston, J., &amp; Yakhnenko, O. (2013). Translating embeddings for modeling multi-relational data. In <em>Advances in Neural Information Processing Systems 26</em> (pp. 27872795). https://proceedings.neurips.cc/paper_files/paper/2013/file/1cecc7a77928ca8133fa24680a88d2f9Paper.pdf</li>
+<li>Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., Neelakantan, A., Shyam, P., Sastry, G., Askell, A., Agarwal, S., Herbert-Voss, A., Krueger, G., Henighan, T., Child, R., Ramesh, A., Ziegler, D. M., Wu, J., Winter, C., … Amodei, D. (2020). Language models are few-shot learners. In <em>Advances in Neural Information Processing Systems 33</em> (pp. 1877-1901). https://arxiv.org/abs/2005.14165</li>
+<li>Chalkidis, I., Fergadiotis, M., Malakasiotis, P., Aletras, N., &amp; Androutsopoulos, I. (2020). LEGALBERT: The muppets straight out of law school. In <em>Findings of the Association for Computational Linguistics: EMNLP 2020</em> (pp. 2898-2904). https://arxiv.org/abs/2010.02559</li>
+<li>Dworkin, R. (1977). The model of rules. In <em>Taking rights seriously</em> (pp. 14-45). Harvard University Press.</li>
+<li>Dworkin, R. (1986). <em>Law's empire</em> . Harvard University Press.</li>
+<li>Hamilton, W. L., Ying, R., &amp; Leskovec, J. (2017). Inductive representation learning on large graphs. In <em>Advances in Neural Information Processing Systems 30</em> (pp. 1024-1034). https://arxiv.org/abs/1706.02216</li>
+<li>Hart, H. L. A. (1961). <em>The concept of law</em> . Oxford University Press.</li>
+<li>EU’s High-Level Expert Group on Artificial Intelligence. (2019). Ethics guidelines for trustworthy AI. European Commission. https://digital-strategy.ec.europa.eu/en/library/ethics-guidelines-trustworthy-ai</li>
+<li>Holmes, O. W. (1897). The path of the law. <em>Harvard Law Review, 10</em> (8), 457-478.</li>
+<li>Jacobs, R. A., Jordan, M. I., Nowlan, S. J., &amp; Hinton, G. E. (1991). Adaptive mixtures of local experts. <em>Neural Computation, 3</em> (1), 79-87. https://www.cs.toronto.edu/~fritz/absps/jjnh91.pdf</li>
+<li>Kelsen, H. (1960). <em>Pure theory of law</em> . University of California Press.</li>
+<li>Kipf, T. N., &amp; Welling, M. (2017). Semi-supervised classification with graph convolutional networks. In <em>5th International Conference on Learning Representations</em> . https://arxiv.org/abs/1609.02907</li>
+<li>Lehmann, J., Isele, R., Jakob, M., Jentzsch, A., Kontokostas, D., Mendes, P. N., Hellmann, S., Morsey, M., van Kleef, P., Auer, S., &amp; Bizer, C. (2015). DBpedia – A large-scale, multilingual knowledge base extracted from Wikipedia. <em>Semantic Web Journal, 6</em> (2), 167-195. https://www.semantic-web-journal.net/system/files/swj499.pdf</li>
+<li>Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., &amp; Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. In <em>Advances in Neural Information Processing Systems 33</em> (pp. 9459-9474). https://arxiv.org/abs/2005.11401</li>
 </ol>
 <ul>
-<li>
-<p>Puzio, G &amp; Rizzo, G. (2026). <em>RLCF</em> (0.1 alpha) [Software]. GitHub. </p>
-</li>
-<li>
-<p>https://github.com/capazme/ALIS_CORE/tree/main/merlt. The full empirical traces can be found at https://github.com/capazme/ALIS_CORE/tree/main/empirical-evidence/merlt </p>
-</li>
+<li>Puzio, G &amp; Rizzo, G. (2026). <em>RLCF</em> (0.1 alpha) [Software]. GitHub.</li>
+<li>https://github.com/capazme/ALIS_CORE/tree/main/merlt. The full empirical traces can be found at https://github.com/capazme/ALIS_CORE/tree/main/empirical-evidence/merlt</li>
 </ul>
-<ol start="23">
-<li>Shazeer, N., Mirhoseini, A., Maziarz, K., Davis, A., Le, Q., Hinton, G., &amp; Dean, J. (2017). Outrageously large neural networks: The sparsely-gated mixture-of-experts layer. In <em>5th International Conference on Learning Representations</em> . https://arxiv.org/abs/1701.06538 </li>
+<ol class="ref-list" start="23">
+<li>Shazeer, N., Mirhoseini, A., Maziarz, K., Davis, A., Le, Q., Hinton, G., &amp; Dean, J. (2017). Outrageously large neural networks: The sparsely-gated mixture-of-experts layer. In <em>5th International Conference on Learning Representations</em> . https://arxiv.org/abs/1701.06538</li>
 </ol>
 </section>
 </main>
