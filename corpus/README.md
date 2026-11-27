@@ -66,6 +66,15 @@ Inline formulas use `$...$`. The build converts both to native MathML with
 `latex2mathml`; do not paste Unicode formula glyphs into the Markdown. Every
 display label must be unique and must have an entry in `formulas.json`.
 
+Each generated `<math>` contains a `<semantics>` element whose
+`<annotation encoding="application/x-tex">` preserves the source LaTeX.
+Display formulas and the complex inline formulas also carry an `alttext`
+attribute and an `aria-describedby` reference to a visually hidden speech
+fallback. The hidden text is what a screen reader can read when it does not
+expose MathML; it does not replace the MathML tree or its braille support.
+Simple inline symbols rely on the MathML token structure; they do not need a
+redundant speech label.
+
 ## Formula index
 
 `formulas.json` is the formula-by-formula verification layer. Each key is the
@@ -78,11 +87,15 @@ display label or an inline slug; each value contains:
 | `pdf_page` | 1-based PDF page where the formula appears. |
 | `latex` | Exact inline LaTeX source; required for inline formulas. |
 | `pdf_text` | Human-readable rendering in the PDF, for review. |
+| `speech` | Short spoken fallback for display and complex inline formulas. |
 | `pdf_tokens` | Normalized tokens checked against that PDF page in `--full` mode. |
 
 Display formulas are discovered from their Markdown labels; inline formulas are
 found by their exact `$latex$` source. Add an entry whenever a formula is added,
-and keep the page and tokens aligned with the official PDF.
+keep the page and tokens aligned with the official PDF, and write `speech` for
+display or complex inline formulas. The build emits it as `alttext` and as a
+hidden `aria-describedby` description; the verifier rejects a display formula
+without speech or a missing annotation.
 
 ## Official sources
 
@@ -118,7 +131,8 @@ python3 scripts/verify_sources.py
 
 The default verifier checks the corpus, every generated file and the formula
 index (unique display labels, exact inline LaTeX, one generated block per
-display formula). With the official PDFs it also checks the pinned hashes, the
+display formula, a TeX annotation on every MathML block and the indexed speech
+fallbacks). With the official PDFs it also checks the pinned hashes, the
 published text and each formula's PDF page tokens:
 
 ```sh

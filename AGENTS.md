@@ -20,7 +20,7 @@ generated files. There is no framework and no client-side JavaScript.
 - `corpus/text/<id>.md` — Markdown bodies for the four proceedings papers,
   with formulas as LaTeX.
 - `corpus/formulas.json` — the formula index: display/inline kind, publication,
-  PDF page, LaTeX source and normalized PDF tokens.
+  PDF page, LaTeX source, speech fallback and normalized PDF tokens.
 - `templates/page.html`, `templates/index.html` — shared page shells.
 - `scripts/build_site.py` — corpus → HTML/BibTeX/CSL/sitemap generator.
 - `scripts/verify_sources.py` — generated-output and corpus verifier, with an
@@ -92,7 +92,10 @@ consistent with existing pages.
 - English is the content language. Preserve published spelling, accents, en
   dashes and `&amp;` escaping.
 - Formulas are authored as LaTeX and rendered to native MathML at build time.
-  Do not replace them with Unicode glyphs or add MathJax/KaTeX client-side.
+  Every MathML block carries a parallel TeX annotation; display and complex
+  inline formulas carry a short `alttext` speech fallback and a hidden
+  `aria-describedby` description. Do not replace them with Unicode glyphs or
+  add MathJax/KaTeX client-side.
 - There is currently no first-party JavaScript; external assets are limited to
   Google Fonts. The generator is server-side; every publication must remain
   readable and citable without JavaScript.
@@ -112,7 +115,11 @@ consistent with existing pages.
    way that erases its autonomy.
 4. For a formula, write LaTeX in the Markdown body: `<!-- formula:id -->`
    followed by a `$$...$$` display block, or `$...$` inline. Add a matching
-   `corpus/formulas.json` entry with the PDF page and normalized PDF tokens.
+   `corpus/formulas.json` entry with the PDF page, normalized PDF tokens and a
+   short `speech` fallback for display or complex inline formulas. The build
+   emits it as MathML `alttext` plus a hidden `aria-describedby` description,
+   and preserves the LaTeX in a
+   `<semantics>`/`<annotation encoding="application/x-tex">` block.
 5. For abstract records, put the published citation markup in
    `html.citation` and the related-publication citation in
    `html.related_citation`. For full papers, keep the metadata line and
@@ -137,7 +144,9 @@ browser check.
 - `python3 scripts/verify_sources.py` checks that all generated files match the
   corpus and that records are internally consistent (no PDFs needed).
 - The default verifier also checks the formula index: unique display labels,
-  one generated block per display formula, and exact inline LaTeX.
+  one generated block per display formula, exact inline LaTeX, a TeX annotation
+  on every MathML block and the indexed `alttext`/`aria-describedby` speech
+  fallbacks.
 - Full-text mode checks the official PDFs and the four proceedings bodies:
   `python3 scripts/verify_sources.py --proceedings … --boa … --full` (requires
   `pypdf`). It must pass; it exits non-zero on any published body sentence that

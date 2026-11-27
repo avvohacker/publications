@@ -35,7 +35,7 @@ The single source of truth is [`corpus/`](corpus/):
 
 - [`corpus/publications.jsonl`](corpus/publications.jsonl) — one JSON record per publication: bibliographic metadata, authors, abstract, source PDF/hash/page range, card text and confined HTML display fragments.
 - [`corpus/text/`](corpus/text/) — the four full-paper bodies in Markdown, with tables as GFM tables, formulas as LaTeX and the two figures as controlled HTML blocks.
-- [`corpus/formulas.json`](corpus/formulas.json) — the formula verification index: publication, display/inline kind, PDF page, LaTeX source and normalized PDF tokens.
+- [`corpus/formulas.json`](corpus/formulas.json) — the formula verification index: publication, display/inline kind, PDF page, LaTeX source, speech fallback and normalized PDF tokens.
 
 The HTML pages, catalogue, BibTeX, CSL-JSON and sitemap are generated from that corpus. Edit the corpus, not the generated files. See [corpus/README.md](corpus/README.md) for the field layout and conventions.
 
@@ -89,7 +89,7 @@ python3 scripts/build_site.py
 
 ## Verification
 
-With no PDFs, the verifier checks that every generated file is exactly what the corpus produces, that corpus records are internally consistent, and that every display formula has a unique label and a matching entry in `corpus/formulas.json`:
+With no PDFs, the verifier checks that every generated file is exactly what the corpus produces, that corpus records are internally consistent, that every display formula has a unique label and a matching entry in `corpus/formulas.json`, and that every MathML block carries its TeX annotation and any indexed speech fallback:
 
 ```sh
 python3 scripts/verify_sources.py
@@ -109,7 +109,7 @@ python3 scripts/verify_sources.py \
 ## Notes
 
 - The generated HTML/CSS works without JavaScript or a build step at serve time.
-- Mathematical formulas are authored as LaTeX in the Markdown corpus and converted to native MathML during the build; no client-side math renderer is loaded.
+- Mathematical formulas are authored as LaTeX in the Markdown corpus and converted to native MathML during the build, with a parallel TeX annotation and a hidden screen-reader speech description where needed; no client-side math renderer is loaded.
 - Fonts are served via Google Fonts and require an internet connection.
 - Abstract pages reproduce the text published in the Book of Abstracts; proceedings pages reproduce the published full papers. The corpus is pinned to the official PDFs.
 

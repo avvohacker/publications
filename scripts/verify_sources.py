@@ -11,8 +11,9 @@ Default mode (no PDFs needed):
 
 It checks that every committed generated file is byte-for-byte what the
 generator produces from the corpus, that the corpus is internally consistent,
-and that every formula label and inline LaTeX source matches
-`corpus/formulas.json`.
+that every formula label and inline LaTeX source matches `corpus/formulas.json`,
+and that every MathML block has a TeX annotation and that indexed speech
+fallbacks have both an `alttext` and a valid hidden description reference.
 
 Full mode also checks the corpus against the official publisher PDFs:
 
@@ -36,11 +37,20 @@ import re
 import sys
 import unicodedata
 from difflib import SequenceMatcher
-from html import unescape
+from html import escape as html_escape, unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FORMULAS = ROOT / "corpus" / "formulas.json"
+MATH_BLOCK_RE = re.compile(r"<math\b.*?</math>", re.DOTALL)
+ANNOTATION_RE = re.compile(
+    r'<annotation encoding="application/x-tex">(.*?)</annotation>', re.DOTALL
+)
+ALTTEXT_RE = re.compile(r'alttext="([^"]*)"')
+DESCRIBEDBY_RE = re.compile(r'aria-describedby="([^"]*)"')
+SPEECH_SPAN_RE = re.compile(
+    r'<span class="math-speech[^"]*" id="([^"]+)">(.*?)</span>', re.DOTALL
+)
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_site  # noqa: E402
 
@@ -60,6 +70,13 @@ def norm(value: str) -> str:
 def text(fragment: str) -> str:
     """Plain text from a small HTML fragment."""
     fragment = re.sub(r"<(script|style)\b.*?</\1>", " ", fragment, flags=re.S | re.I)
+    fragment = re.sub(r"<annotation\b.*?</annotation>", " ", fragment, flags=re.S | re.I)
+    fragment = re.sub(
+        r'<span class="math-speech[^"]*"[^>]*>.*?</span>',
+        " ",
+        fragment,
+        flags=re.S | re.I,
+    )
     fragment = re.sub(r"<br\s*/?>", " ", fragment, flags=re.I)
     fragment = re.sub(r"<[^>]+>", " ", fragment)
     return " ".join(unescape(fragment).split())
@@ -174,9 +191,13 @@ def check_formulas(records: list[dict], formulas: dict) -> list[str]:
         if entry.get("kind") == "display":
             if labels_seen.get(label) != 1:
                 errors.append(f"{label}: display formula must appear exactly once (found {labels_seen.get(label, 0)})")
+            if not entry.get("speech"):
+                errors.append(f"{label}: display formula has no speech fallback")
             html = (ROOT / f"{record['id']}.html").read_text(encoding="utf-8")
             if html.count(f'data-formula="{label}"') != 1:
                 errors.append(f"{label}: generated HTML does not contain one formula block")
+            if entry.get("speech") and html.count(f'alttext="{html_escape(entry["speech"], quote=True)}"') != 1:
+                errors.append(f"{label}: generated MathML does not contain the speech fallback")
         elif entry.get("kind") == "inline":
             latex = entry.get("latex", "")
             if not latex:
@@ -209,6 +230,53 @@ def check_formula_pdf(record: dict, pages: list[str], formulas: dict) -> list[st
         missing = [token for token in entry.get("pdf_tokens", []) if token not in page_norms[page]]
         if missing:
             errors.append(f"{label}: PDF page {page} missing token(s): {missing}")
+    return errors
+
+
+def check_math_accessibility(records: list[dict], formulas: dict) -> list[str]:
+    """Check MathML annotations and the indexed speech descriptions."""
+    errors: list[str] = []
+    for record in records:
+        if record["kind"] != "full":
+            continue
+        html = (ROOT / f"{record['id']}.html").read_text(encoding="utf-8")
+        maths = MATH_BLOCK_RE.findall(html)
+        if not maths:
+            errors.append(f"{record['id']}: no MathML formulas found")
+        speech_spans = dict(SPEECH_SPAN_RE.findall(html))
+        described: list[str] = []
+        for number, mathml in enumerate(maths, 1):
+            annotations = ANNOTATION_RE.findall(mathml)
+            if len(annotations) != 1 or not annotations[0].strip():
+                errors.append(
+                    f"{record['id']}: MathML formula {number} has no TeX annotation"
+                )
+            alttexts = ALTTEXT_RE.findall(mathml)
+            for value in alttexts:
+                if not value.strip():
+                    errors.append(
+                        f"{record['id']}: MathML formula {number} has empty alttext"
+                    )
+            references = DESCRIBEDBY_RE.findall(mathml)
+            described.extend(references)
+            if alttexts and len(references) != 1:
+                errors.append(
+                    f"{record['id']}: MathML formula {number} has speech text but no description reference"
+                )
+        if len(described) != len(set(described)):
+            errors.append(f"{record['id']}: duplicate formula speech description id")
+        for speech_id in described:
+            if speech_id not in speech_spans:
+                errors.append(f"{record['id']}: formula description {speech_id} does not exist")
+        for speech_id, speech in speech_spans.items():
+            if not speech.strip():
+                errors.append(f"{record['id']}: empty formula speech description {speech_id}")
+        for label, entry in formulas.items():
+            if entry.get("publication") != record["id"] or not entry.get("speech"):
+                continue
+            expected = f'alttext="{html_escape(entry["speech"], quote=True)}"'
+            if expected not in html:
+                errors.append(f"{label}: speech fallback missing from generated HTML")
     return errors
 
 
@@ -351,7 +419,12 @@ def main() -> int:
 
     records = build_site.read_corpus()
     formulas = load_formulas()
-    errors = check_corpus(records) + check_formulas(records, formulas) + check_generated(records)
+    errors = (
+        check_corpus(records)
+        + check_formulas(records, formulas)
+        + check_math_accessibility(records, formulas)
+        + check_generated(records)
+    )
 
     if args.full:
         pinned: dict[str, str] = {}

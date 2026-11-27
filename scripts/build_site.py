@@ -13,6 +13,7 @@ import html
 import json
 import re
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 try:
@@ -23,6 +24,7 @@ except ImportError:  # pragma: no cover - exercised only on a bare checkout
 
 ROOT = Path(__file__).resolve().parent.parent
 CORPUS = ROOT / "corpus" / "publications.jsonl"
+FORMULAS = ROOT / "corpus" / "formulas.json"
 TEMPLATES = ROOT / "templates"
 BASE_URL = "https://avvohacker.github.io/publications/"
 
@@ -49,9 +51,56 @@ FORMULA_BLOCK_RE = re.compile(
     r"<!--\s*formula:([a-z0-9-]+)\s*-->\s*\$\$(.+?)\$\$", re.DOTALL
 )
 INLINE_FORMULA_RE = re.compile(r"(?<!\\)\$(?!\$)([^$\n]+?)\$(?!\$)")
+MATH_RE = re.compile(r"<math\b([^>]*)>(.*)</math>", re.DOTALL)
 
 
-def render_formula(tex: str, *, display: bool, label: str | None = None) -> str:
+@lru_cache(maxsize=1)
+def formula_speech() -> tuple[dict[str, str], dict[str, str]]:
+    """Speech fallbacks keyed by display label and by exact inline LaTeX."""
+    if not FORMULAS.is_file():
+        return {}, {}
+    data = json.loads(FORMULAS.read_text(encoding="utf-8"))
+    by_label = {
+        label: entry["speech"]
+        for label, entry in data.items()
+        if entry.get("speech")
+    }
+    by_tex = {
+        entry["latex"].strip(): entry["speech"]
+        for entry in data.values()
+        if entry.get("latex") and entry.get("speech")
+    }
+    return by_label, by_tex
+
+
+def add_math_accessibility(
+    mathml: str, tex: str, speech: str | None, speech_id: str | None
+) -> str:
+    """Add parallel LaTeX markup and, where useful, a speech description."""
+    match = MATH_RE.fullmatch(mathml.strip())
+    if not match:
+        raise SystemExit(f"Unexpected MathML root for formula: {tex!r}")
+    attrs, body = match.groups()
+    if speech:
+        attrs += f' alttext="{esc(speech)}"'
+    if speech_id:
+        attrs += f' aria-describedby="{esc(speech_id)}"'
+    annotation = esc(tex.strip())
+    return (
+        f"<math{attrs}><semantics>{body}"
+        f'<annotation encoding="application/x-tex">{annotation}</annotation>'
+        "</semantics></math>"
+    )
+
+
+def render_formula(
+    tex: str,
+    *,
+    display: bool,
+    label: str | None = None,
+    speech: str | None = None,
+    speech_id: str | None = None,
+) -> str:
     try:
         mathml = latex_to_mathml(tex.strip())
     except Exception as exc:  # pragma: no cover - invalid formula authoring
@@ -59,11 +108,15 @@ def render_formula(tex: str, *, display: bool, label: str | None = None) -> str:
     mathml = mathml.replace(
         'display="inline"', f'display="{"block" if display else "inline"}"', 1
     )
+    mathml = add_math_accessibility(mathml, tex, speech, speech_id)
+    speech_html = ""
+    if speech and speech_id:
+        speech_html = f'<span class="math-speech sr-only" id="{speech_id}">{esc(speech)}</span>'
     if not display:
-        return f'<span class="math-inline">{mathml}</span>'
+        return f'<span class="math-inline">{mathml}{speech_html}</span>'
     return (
         f'<div class="formula" id="formula-{label}" data-formula="{label}">\n'
-        f"{mathml}\n"
+        f"{mathml}\n{speech_html}\n"
         "</div>"
     )
 
@@ -71,17 +124,30 @@ def render_formula(tex: str, *, display: bool, label: str | None = None) -> str:
 def expand_math(text: str) -> str:
     """Turn labelled display blocks and dollar-delimited inline formulas into MathML."""
     seen: set[str] = set()
+    speech_by_label, speech_by_tex = formula_speech()
+    speech_count = 0
+
+    def render(tex: str, *, display: bool, label: str | None) -> str:
+        nonlocal speech_count
+        speech = speech_by_label.get(label) if label else speech_by_tex.get(tex.strip())
+        speech_id = None
+        if speech:
+            speech_count += 1
+            speech_id = f"formula-speech-{speech_count}"
+        return render_formula(
+            tex, display=display, label=label, speech=speech, speech_id=speech_id
+        )
 
     def display(match: re.Match[str]) -> str:
         label, tex = match.group(1), match.group(2)
         if label in seen:
             raise SystemExit(f"Duplicate formula label: {label}")
         seen.add(label)
-        return render_formula(tex, display=True, label=label)
+        return render(tex, display=True, label=label)
 
     text = FORMULA_BLOCK_RE.sub(display, text)
     text = INLINE_FORMULA_RE.sub(
-        lambda match: render_formula(match.group(1), display=False), text
+        lambda match: render(match.group(1), display=False, label=None), text
     )
     return text
 
