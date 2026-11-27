@@ -2,70 +2,156 @@
 
 ## Objective
 
-Keep this corpus source-verified, reproducible and internally consistent. A
-change is complete only when the record, stored text/units, manifest, tests,
-documentation and generated build agree.
+Keep this publication catalogue source-verified, internally consistent and ready
+to grow. The published volumes are the source of truth: every title, author,
+affiliation, page range, identifier, abstract and citation on the site must match
+the version published by Petroleum-Gas University of Ploiești Publishing House.
 
-## Workflow
+## Repository at a glance
 
-- **Batch independent work.** Send related reads, searches and edits together;
-  read several relevant files in one pass instead of one file per turn.
-- **Delegate blocking work.** Give independent research or checks that wait on
-  the network, a browser, a long build or another process to a subagent, and
-  continue useful non-blocking work in the main thread. Collect the result at a
-  checkpoint.
-- **Do not idle on long-running processes.** Run persistent servers, watchers
-  and long jobs in the background with stdout/stderr redirected to a log and a
-  recorded PID; inspect readiness before using the result.
-- **Verify once, narrowly.** Prefer the smallest check that covers the change,
-  and rerun only the failed check after a repair. Do not repeat passing full
-  suites or broaden validation without a concrete reason.
-- **Make known edits together**, then run their checks in one batch.
+This is a static HTML/CSS site. There is no build step, framework, package
+manager or test suite. Keep it that way: do not introduce a build step, a
+framework, a package manager or first-party JavaScript.
 
-## Repository invariants
+- `index.html` — the publications catalogue: eight records in two sections
+  (2026 proceedings, 2025 Book of Abstracts), with masthead, hero, about and
+  footer.
+- `alis.html`, `merlt.html`, `rlcf.html`, `kcp.html` — full papers from the
+  CIDE 2025 Proceedings.
+- `boa-kcp.html`, `boa-rlcf.html`, `boa-alis.html`, `boa-merlt.html` —
+  autonomous publications from the CIDE 2025 Book of Abstracts.
+- `css/style.css` — the only stylesheet. All pages link it; there are no
+  `<style>` blocks.
+- `README.md` — catalogue tables, structure tree, notes and licence summary.
+- `LICENSE` — proprietary All Rights Reserved notice with third-party
+  carve-outs.
+- `AGENTS.md` — this file.
 
-- `catalog/instruments/*.json` is the source of truth. `units.jsonl` is
-  generated from `text/en.txt`; never hand-edit units.
-- Every record declares at least one domain (`ai`, `cyber`). Keep the AI and
-  cybersecurity counts separate; a cyber-only record must not enter the AI
-  totals, and a joint record is counted once in each layer.
-- Every acquired original has a URL, access date, byte count and SHA-256 in
-  `catalog/acquisitions.json`.
-- Every stored file is listed in the instrument manifest with a role, size and
-  hash; `make validate` must pass.
-- Unit text must be an exact slice of `text/en.txt`; labels must be unique.
-  Never fabricate a source, date, party, declaration, quotation or hash.
-- When segmentation changes, update the record, README, docs and tests together.
-- Preserve third-party rights: official texts are not relicensed under the
-  repository licence.
+## Publication model
 
-## Commands
+- Every item is an autonomous publication with its own bibliographic record:
+  type, venue, year, pages, identifier. Do not merge records or treat one as an
+  alias of another.
+- The 2025 Book of Abstracts items underwent a separate peer review. They are
+  not preprints or earlier versions of the 2026 proceedings papers. Describe
+  them as autonomous publications and cross-link them with "Related full paper"
+  and "Abstract publication".
+- Authors must be reproduced as published: the proceedings papers list Daniele
+  Allega, Guglielmo Puzio and Gabriele Rizzo; the abstracts list Allega alone
+  (ALIS) or Allega and Puzio (KCP, RLCF, MERL-T).
+- Years: proceedings 2026; Book of Abstracts 2025.
+- Identifiers: ISBN 978-973-719-956-0; ISSN 2971-9798 · ISSN-L 2971-9798.
+- The catalogue currently covers CIDE 2025 only. Add another venue only when
+  its published source and metadata are available.
+- Never fabricate a DOI, page, affiliation, quotation, citation or peer-review
+  claim. If the source does not state it, do not add it.
 
-```bash
-make test                                  # build + integrity/determinism tests
-make build                                 # regenerate build/
-python3 tools/build.py --check              # schema and corpus validation
-python3 tools/acquire.py --check           # verify stored original hashes
-python3 tools/segment.py <id> --mode ...   # regenerate units after text changes
-python3 tools/make_manifest.py             # regenerate manifests after file changes
-```
+## Page structure
+
+Every page has:
+
+- `<!DOCTYPE html>`, `<html lang="en">`, UTF-8, viewport, a unique `<title>`
+  and a meta description;
+- exactly one `<link rel="stylesheet" href="css/style.css">`, with no `<style>`
+  block;
+- the personal masthead (name, subtitle, ORCID link) and the footer;
+- one `<h1>`.
+
+Inner pages add a `.cide-nav` breadcrumb (`Publications` → current title, with
+the venue as an intermediate crumb on abstract pages) and a `main` element. Abstract pages carry a `.pub-kicker`, the
+publication header, the abstract text, a `dl.pub-details` block, a
+`.citation-box` with "How to cite", and a `.related-pub` link. Full-paper pages
+carry the proceedings metadata line and a note linking the peer-reviewed
+abstract publication.
+
+Use the existing semantic classes before inventing new ones. New CSS belongs in
+`css/style.css`; do not introduce a second stylesheet or a CSS framework. Avoid
+new inline styles except simple one-off spacing consistent with existing pages.
+
+## Visual style
+
+- Academic, print-like layout: navy `#1B2B4B`, orange `#E87722`, off-white
+  `#F7F6F3`, 860px content width.
+- EB Garamond for body text, Source Sans 3 for interface and metadata, Source
+  Code Pro for code.
+- English is the content language. Preserve published spelling, accents, en
+  dashes and `&amp;` escaping.
+- No first-party JavaScript. External assets are limited to Google Fonts and,
+  on full-paper pages only, MathJax 3 from jsDelivr.
+- Keep the masthead, breadcrumb, header, body, details/citation/related blocks
+  and footer in the established order.
+
+## Publication workflow
+
+1. Choose the closest existing page: a full-paper page or a `boa-` abstract
+   page. Duplicate its structure; do not build a new template.
+2. Replace every metadata field with values read from the published source.
+   Keep page ranges and identifiers exact.
+3. Write the text: the abstract as published, or the full paper as published.
+   Do not rewrite, paraphrase or silently correct it.
+4. Add the record to `index.html` in the correct year and venue section, with
+   the next sequential number, publication type, authors, venue, pages,
+   identifier and links.
+5. Add the reciprocal cross-link: abstract → full paper, full paper → abstract
+   publication. Never describe one as a mere version of the other in a way that
+   erases its autonomy.
+6. For abstract pages, add the "How to cite" entry using the published venue,
+   editor form, volume title, pages and identifier. For full-paper pages, keep
+   the metadata line consistent with the published bibliographic reference.
+7. Update the tables and the structure tree in `README.md`.
+8. If the new item belongs to a new venue, add a new section label and its own
+   identifier line; do not force it into CIDE.
+9. Run the checks below, then commit and push.
+
+## Verification
+
+There is no build or test command. Verify by inspection and, for visual
+changes, in a browser.
+
+- Serve the site locally with `python3 -m http.server 3000` (add
+  `--bind 0.0.0.0` when testing from a cloud preview).
+- Check that tags are balanced, every internal link resolves, each page has
+  exactly one shared stylesheet, and there are no inline `<style>` blocks.
+- Check that every class used in the HTML is defined in `css/style.css`.
+- Render at 1440×900 and 390×844. There must be no horizontal page overflow;
+  breadcrumbs must wrap as whole items, not stack words vertically; wide tables
+  must scroll inside `.table-wrap`.
+- Compare text, authors, affiliations, pages, identifiers and citations against
+  the source PDF or Book of Abstracts.
+- Do not claim a page was visually checked unless it was actually rendered.
 
 ## Git and publication
 
-- **Commit and push automatically when a change is complete.** A request to
-  edit this repository authorises both the commit and the push to `main`; do
-  not wait for a separate instruction to push. After the relevant checks pass,
-  push the completed work so the owner can inspect it from GitHub Pages. Never
-  leave finished work only on a cloud branch.
 - The sole author for every commit is `Avvohacker <avvohacker@gmail.com>`.
 - Do not add tool, assistant or co-author attribution to commits, source,
   documentation, generated files or GitHub metadata.
-- Do not commit caches, virtual environments, secrets or files outside the
-  repository.
-- If a push is rejected, resolve the divergence without discarding user
-  changes, then push. Do not force-push.
+- A request to edit this repository authorises the commit and the push to
+  `main` once the relevant checks pass. Do not leave finished work only on a
+  cloud branch.
+- Remote: `https://github.com/avvohacker/publications`. No deployment pipeline
+  is configured in the repository; do not invent one.
+- Do not force-push. If a push is rejected, fetch, rebase onto `origin/main`,
+  preserve user changes, resolve conflicts, rerun the affected checks, then
+  push.
+- Do not commit caches, screenshots, virtual environments, secrets or files
+  outside the repository.
+- Commit messages: English, imperative, concise; explain why in the body when
+  useful.
 
-## Output
+## Licensing and third-party rights
 
+- The site, design, HTML/CSS and editorial material are proprietary, All Rights
+  Reserved. Do not add an open licence or remove the notice.
+- The published papers and abstracts remain the property of their respective
+  authors and/or the publisher. Never relicense them under the repository
+  licence, and never imply that the repository grants rights in them.
+
+## Working style
+
+- Batch independent reads and edits; make known edits together and check them
+  in one batch.
+- Verify once, narrowly; rerun only the check that failed.
+- For long-running previews, start the server in the background with a log and
+  a recorded PID, and inspect readiness before using it.
 - State assumptions and unresolved gaps plainly. Never present an unverified
   claim as verified.
