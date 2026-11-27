@@ -146,366 +146,292 @@
   </div>
 
   <section>
-    <h2>1. Introduction</h2>
+<h2>1. Introduction</h2>
+<h3>1.1 The AI alignment crisis in social science domains</h3>
+<p>The rapid deployment of Large Language Models across high-stakes social science domains has created an unprecedented reliability crisis. Legal systems employ AI for case law analysis and contract review (Allega, 2025; Allega &amp; Puzio 2025b); economic institutions use machine learning for policy recommendations and market predictions; sociological research increasingly relies on computational text analysis; political science leverages AI for electoral forecasting and policy impact assessment. Yet these applications proceed without adequate validation frameworks capable of ensuring the methodological rigor, epistemological pluralism, and transparent accountability essential to social scientific inquiry (Allega &amp; Puzio, 2025a).
+The stakes are considerable. Social science reasoning shapes democratic governance, judicial decisions, economic policy, and institutional design. When AI systems provide analytical assistance in these domains, their outputs directly influence human welfare, social justice, and institutional legitimacy. Unlike entertainment or consumer applications where errors carry limited consequences, mistakes in social science AI applications can perpetuate systemic injustice, distort democratic deliberation, and undermine public trust in scientific expertise and democratic institutions. </p>
+<p>Traditional alignment methodologies prove inadequate for these challenges. Reinforcement Learning from Human Feedback (RLHF), while successful for general-purpose language models, systematically fails to capture the complexity requirements specific to social science domains. These fields demand recognition of multiple valid interpretations rooted in competing theoretical frameworks, dynamic expertise evaluation that adapts to demonstrated competence, preservation of productive disagreement as epistemic information, and transparent reasoning paths that enable scientific scrutiny and democratic accountability. </p>
+<h3>1.2 Research objectives and contribution</h3>
+<p>This paper introduces Reinforcement Learning from Community Feedback (RLCF), a novel alignment paradigm specifically designed to address the documented inadequacies of RLHF for social science applications. Our primary contribution consists of four interconnected innovations: </p>
+<ul>
+<li>
+<p><strong>First</strong> , we establish a comprehensive critique of RLHF's fundamental limitations through synthesis of recent theoretical and empirical research. We demonstrate that RLHF's failures in social science contexts are not implementation artifacts but rather structural properties: systematic annotator bias and task simplification, mathematical impossibility of preserving diverse preferences, and opacity that prevents scientific accountability. </p>
+</li>
+<li>
+<p><strong>Second</strong> , we formalize four constitutional principles grounding the RLCF framework: <em>Dynamic Authority</em> (expertise continuously earned through demonstrated competence), <em>Preserved Uncertainty</em> (disagreement maintained as epistemic information), <em>Transparent Process</em> (all validation steps auditable and reproducible), and <em>Universal Expertise</em> (domain boundaries emergent rather than prescribed). </p>
+</li>
+<li>
+<p><strong>Third</strong> , we provide mathematical formalization of these principles through novel algorithmic mechanisms: dynamic authority scoring combining credentials, track record, and recent performance; uncertainty-preserving aggregation using normalized Shannon entropy; Six-dimensional bias detection; and probabilistic Devil's Advocate assignment. </p>
+</li>
+<li>
+<p><strong>Fourth</strong> , we develop an evaluation framework for empirical validation once the system is implemented, specifying metrics for accuracy, calibration, bias, and pluralism preservation against RLHF baselines. </p>
+</li>
+</ul>
+<p>RLCF emerges not as isolated innovation but as convergent synthesis of multiple research trajectories: expert aggregation methodologies, constitutional AI governance, uncertainty quantification in machine learning, and participatory democratic design. By integrating insights from these diverse fields within a unified mathematical framework explicitly designed for social science epistemology, RLCF establishes foundations for sustainable AI ecosystems in domains requiring both computational power and methodological rigor (Allega, 2025; Allega &amp; Puzio, 2025a). </p>
+</section>
 
-    <h3>1.1 The AI Alignment Crisis in Social Science Domains</h3>
-    <p>The rapid deployment of Large Language Models across high-stakes social science domains has created an unprecedented reliability crisis. Legal systems employ AI for case law analysis and contract review; economic institutions use machine learning for policy recommendations and market predictions; sociological research increasingly relies on computational text analysis; political science leverages AI for electoral forecasting and policy impact assessment. Yet these applications proceed without adequate validation frameworks capable of ensuring the methodological rigor, epistemological pluralism, and transparent accountability essential to social scientific inquiry (Allega &amp; Puzio, 2025a).</p>
-    <p>The stakes are considerable. Social science reasoning shapes democratic governance, judicial decisions, economic policy, and institutional design. When AI systems provide analytical assistance in these domains, their outputs directly influence human welfare, social justice, and institutional legitimacy. Unlike entertainment or consumer applications where errors carry limited consequences, mistakes in social science AI applications can perpetuate systemic injustice, distort democratic deliberation, and undermine public trust in scientific expertise and democratic institutions.</p>
-    <p>Traditional alignment methodologies prove inadequate for these challenges. RLHF, while successful for general-purpose language models, systematically fails to capture the complexity requirements specific to social science domains. These fields demand: recognition of multiple valid interpretations rooted in competing theoretical frameworks; dynamic expertise evaluation that adapts to demonstrated competence; preservation of productive disagreement as epistemic information; and transparent reasoning paths that enable scientific scrutiny and democratic accountability.</p>
+<section>
+<h2>2. Literature review</h2>
+<h3>2.1 Reinforcement Learning from Human Feedback: state of the art</h3>
+<p>Reinforcement Learning from Human Feedback represents the dominant paradigm for aligning large language models with human preferences. The methodology emerged from foundational work by Christiano et al. (2017), who demonstrated that complex reinforcement learning tasks could be solved by learning from human preferences over trajectory segments rather than requiring manually specified
+reward functions. Their key innovation involved training a reward model from pairwise comparisons of agent behaviour, then using this learned reward model to train policies via standard RL algorithms. Stiennon et al. (2020) extended RLHF to language model alignment, specifically for text summarization tasks. They demonstrated that models trained to optimize human preference judgments significantly outperformed models trained on traditional metrics like ROUGE scores, even when the RLHF models were substantially smaller. This work established that learned reward models could capture subtle aspects of text quality that evade manual specification, paving the way for systems like InstructGPT and ChatGPT that rely fundamentally on RLHF alignment. </p>
+<p>Bai et al. (2022) introduced Constitutional AI, an important refinement incorporating AI-generated feedback alongside human preferences. Their approach uses a set of principles (a "constitution") to guide AI critique of its own outputs, reducing reliance on human annotation while maintaining alignment with specified values. This work demonstrated that RLHF could be partially automated through self-supervision, though it retained the fundamental architecture of aggregating preferences into single reward signals. </p>
+<p>Despite these successes in general-purpose alignment, mounting evidence suggests RLHF's limitations become critical when applied to domains requiring epistemological rigor, theoretical pluralism, and transparent accountability. The following subsection provides systematic analysis of these fundamental limitations. </p>
+<h3>2.2 Fundamental limitations of RLHF: a critical analysis</h3>
+<p>While RLHF has achieved remarkable success in aligning language models for general-purpose applications, recent theoretical and empirical research has identified three fundamental limitations that render this approach inadequate for social science domains requiring epistemic rigor, methodological pluralism, and transparent accountability. These limitations are not mere implementation challenges but rather structural properties of the RLHF paradigm that systematically undermine its applicability to complex analytical domains. </p>
+<h3>2.2.1 Annotator bias and task simplification</h3>
+<p>Traditional RLHF approaches suffer from systematic annotator bias stemming from the reliance on non-expert labelers who simplify complex tasks through pattern-matching behavior. Xiao et al. (2024) document inter-annotator disagreement rates of 37% and annotator-researcher disagreement of 23% even among trained labelers. Despite this variability, RLHF systematically amplifies majority preferences, assigning &gt;99% probability to dominant opinions even in near-parity cases. Yu et al. (2024) identify superficial non-robust bias in preference data that leads to reward hacking, while Geva et al. (2019) demonstrate that annotators follow instruction patterns rather than engaging with task complexity. For social science applications requiring methodological sophistication, this structural bias penalizes analytical depth in favor of superficial clarity. </p>
+<h3>2.2.2 Epistemological collapse of pluralism</h3>
+<p>RLHF faces fundamental mathematical impossibility results regarding pluralism preservation. Chakraborty et al. (2024) establish the first formal impossibility theorem (Theorem 3.3), proving that single reward models cannot maintain alignment with diverse preferences without systematic bias against minority positions. Their empirical validation shows 42% accuracy on minority preferences versus 71.6% on majority preferences. Sorensen et al. (2024) formalize three types of pluralism that RLHF eliminates: Overton pluralism (spectrum of reasonable responses), steerable pluralism (orientation toward specific perspectives), and distributional pluralism (calibration to population diversity). This epistemological collapse is fundamentally incompatible with social sciences where competing theoretical paradigms represent equally valid analytical frameworks. </p>
+<h3>2.2.3 Opacity and lack of interpretability</h3>
+<p>RLHF's black-box reward models violate transparency requirements essential to scientific and democratic accountability. Casper et al. (2023) identify three critical opacity problems in their survey of 250+ papers: doubly-misspecified reward functions, spurious feature learning, and impossibility of direct evaluation. Wang et al. (2024) document concrete cases where reward models allocated 60% weight to response length rather than quality—biases undetectable without specialized tools. For social science applications requiring traceable reasoning and democratic scrutiny, such opacity is fundamentally untenable. </p>
+<h3>2.3 Alternative approaches and positioning RLCF</h3>
+<p>Recent research has explored various alternatives to standard RLHF. G. Abiri (2025) propose crowd-sourcing constitutional principles as Public Constitutional AI, while Bakker et al. (2022) develop Collective Constitutional AI through democratic constitution writing. These approaches maintain valuable transparency but still rely on single reward model aggregation and do not preserve expert disagreement as information. Chakraborty et al. (2024) propose MaxMin-RLHF for diverse preferences, though computational complexity and subpopulation definition challenges limit practical applicability. </p>
+<p>RLCF addresses all three fundamental RLHF limitations through integrated innovations: dynamic authority scoring replaces static annotator panels with merit-based, continuously validated expertise; uncertainty-preserving aggregation maintains legitimate disagreement rather than forcing artificial consensus; constitutional governance provides transparent, auditable processes with mandatory bias detection; and systematic Devil's Advocate assignment prevents groupthink. RLCF emerges as convergent synthesis addressing documented limitations through novel architectural innovations grounded in social science epistemology. </p>
+</section>
 
-    <h3>1.2 Research Objectives and Contribution</h3>
-    <p>This paper introduces RLCF, a novel alignment paradigm specifically designed to address the documented inadequacies of RLHF for social science applications. Our primary contribution consists of four interconnected innovations:</p>
-    <ul>
-      <li><strong>First,</strong> a comprehensive critique of RLHF's fundamental limitations: systematic annotator bias and task simplification, mathematical impossibility of preserving diverse preferences, and opacity that prevents scientific accountability.</li>
-      <li><strong>Second,</strong> formalization of four constitutional principles: <em>Dynamic Authority</em> (expertise continuously earned through demonstrated competence), <em>Preserved Uncertainty</em> (disagreement maintained as epistemic information), <em>Transparent Process</em> (all validation steps auditable and reproducible), and <em>Universal Expertise</em> (domain boundaries emergent rather than prescribed).</li>
-      <li><strong>Third,</strong> mathematical formalization through novel algorithmic mechanisms: dynamic authority scoring, uncertainty-preserving aggregation, six-dimensional bias detection, and probabilistic Devil's Advocate assignment.</li>
-      <li><strong>Fourth,</strong> an evaluation framework specifying metrics for accuracy, calibration, bias, and pluralism preservation against RLHF baselines.</li>
-    </ul>
-  </section>
+<section>
+<h2>3. Mathematical framework</h2>
+<h3>3.1 Four constitutional pillars</h3>
+<p>The RLCF framework operationalizes four constitutional principles through mathematically grounded mechanisms designed to address each documented RLHF limitation while preserving the epistemological requirements of social science inquiry. </p>
+<h3>3.1.1 Pillar I: dynamic authority scoring</h3>
+<p>Authority is earned through demonstrated competence, not credentials alone. Unlike RLHF's static annotator panels, RLCF implements dynamic authority that continuously adapts based on peer-validated performance. </p>
+<!-- Start of picture text -->
+<p>𝐴𝑢(𝑡) = 𝛼⋅ 𝐵𝑢  + 𝛽⋅ 𝑇𝑢(𝑡−1) + 𝛾⋅ 𝑃𝑢(𝑡)<br><!-- End of picture text --></p>
+<p>where: </p>
+<p>𝐴𝑢(𝑡) = authority score for user <em>u</em> at time <em>t</em> </p>
+<p>𝐵𝑢 = baseline credentials (education, experience, publications); </p>
+<p>𝑇𝑢(𝑡−1) = track record score </p>
+<p>𝑇𝑢(t) = λ · 𝑇𝑢(t −1) + (1− λ) · 𝑄𝑢(𝑡) (record score at a given time with exponential smoothing, λ=0.95) </p>
+<p>𝑄𝑢(t) = 1 ∑<sup>4</sup> 𝑥=1 𝑞𝑘(𝑡) (quality metrics: peer validation, accuracy, consistency, helpfulness) 4 𝑃𝑢(𝑡) = recent performance (last 10 evaluations);
+Range: 𝐴𝑢(𝑡) ∈ [0,1] if  𝐵𝑢, 𝑇𝑢, 𝑃𝑢∈ [0,1] Default weights: α = 0.3, β = 0.5, γ = 0.2. </p>
+<p>This formulation creates a meritocratic ecosystem where influence continuously reflects demonstrated competence and peer validation rather than static credentials, directly addressing RLHF's annotator bias problem. </p>
+<h3>3.1.2 Pillar II: uncertainty-preserving aggregation</h3>
+<p>Disagreement among experts is information, not noise. Multiple valid interpretations coexist in output when expert disagreement exceeds threshold. </p>
+<p>Disagreement Quantification (Normalized Shannon Entropy): </p>
+<!-- Start of picture text -->
+<p>𝛿 =  𝐻(𝜌)<br>𝑙𝑜𝑔|𝑃|<br><!-- End of picture text --></p>
+<p>where: </p>
+<p><em>δ</em> = disagreement score; 𝐻(𝜌) = ∑{𝑝∈ 𝑃} 𝜌(𝑝)𝑙𝑜𝑔𝜌(𝑝) (Shannon Entropy); P = set of distinct expert positions; <em>ρ(p)</em> = authority-weighted probability of position <em>p</em> . </p>
+<p>Range: δ ∈ [0,1] </p>
+<p>Decision rule: </p>
+<p>if  δ &gt; τ (empiric threshold = 0.4): preserve alternative positions with structured uncertainty information; </p>
+<p>if δ ≤ τ: provide consensus response with confidence calibration. </p>
+<p>This mechanism directly addresses RLHF's epistemological collapse by maintaining legitimate theoretical pluralism. </p>
+<h3>3.1.3 Pillar III: constitutional governance.</h3>
+<p>All validation steps are auditable and reproducible. Bias detection is integral, not peripheral. Six-dimensional bias detection are being tested as starting point: </p>
+<!-- Start of picture text -->
+<p>6<br>2<br>𝐵𝑡𝑜𝑡𝑎𝑙 = √∑𝑏𝑖<br>𝑖=1<br><!-- End of picture text --></p>
+<p>where: </p>
+<p>b1 = demographic correlation ∈ [0,1] b2 = professional clustering ∈ [0,1] b3 = temporal drift ∈ [0,1] b4 = geographic concentration ∈ [0,1] b5 = confirmation bias ∈ [0,1] b6 = anchoring bias ∈ [0,1]
+Range: 𝐵𝑡𝑜𝑡𝑎𝑙∈ [0, √6] ≈ [0, 2.45] </p>
+<p>Constitutional constraints: maximum credential weight α ≤ 0.6 (prevents credential elitism); minimum disagreement threshold τ ≥ 0.1 (preserves dialectical process); mandatory bias reporting when Btotal &gt; 0.5. This framework directly addresses RLHF's opacity problem through algorithmic transparency. </p>
+<h3>3.1.4 Pillar IV: devil's advocate system</h3>
+<p>Systematic critical evaluation prevents groupthink and disciplinary silos through probabilistic assignment. Devil’s advocate task allocation: </p>
+<p>𝑁𝐷𝐴 = 𝑚𝑎𝑥(1, 𝑚𝑖𝑛(⌈𝑝𝐷𝐴 × |𝐸|⌉, 𝑁𝑚𝑎𝑥 )) </p>
+<p>where: </p>
+<p>𝑁𝐷𝐴= number of assigner devil’s advocates |E| = number of eligible evaluators 𝑝𝐷𝐴 = target Nmax= absolute max to avoid the devils to become the majority </p>
+<p>𝑁𝐷𝐴 Probability of selection: 𝑃𝑢 = . |𝐸| </p>
+<p>Task-specific critical prompts challenge dominant interpretations, institutionalizing the critical scrutiny absent in RLHF's consensus-seeking mechanism. </p>
+<h3>3.2 Expected outcomes and evaluation framework</h3>
+<p>Once implemented, RLCF's effectiveness will be measured through a comprehensive evaluation framework comparing performance against RLHF baselines across four dimensions. </p>
+<p><strong>Enhanced analytical accuracy:</strong> performance measured against established benchmarks in each social science discipline. Expected superior nuanced analysis reflecting empirical complexity and theoretical sophistication. Unlike RLHF optimizing for plausibility, RLCF prioritizes verifiable expertise. </p>
+<p><strong>Superior uncertainty calibration:</strong> correlation between stated confidence and actual accuracy measured through Brier scores. Expected reliable calibration reflecting true epistemological status versus RLHF's false certainty. Explicit modelling of expert disagreement provides honest uncertainty representation. </p>
+<p><strong>Substantial bias reduction:</strong> six-dimensional bias detection framework enabling measurement across ideological, methodological, cultural, and geographical dimensions. Expected significant decreases through transparency and diverse feedback versus RLHF's opacity-enabled bias amplification. </p>
+<p><strong>Preservation of methodological pluralism:</strong> diversity metrics on output distributions and representation of minority theoretical positions. Expected maintenance of legitimate competing paradigms versus RLHF's mathematical elimination of viewpoint diversity. </p>
+<p>Comparative studies will employ expert panel validation across disciplines, longitudinal tracking of authority score validity, and comprehensive bias audit studies to rigorously evaluate RLCF's advantages over traditional RLHF approaches. </p>
+<h3>3.3 Theoretical and practical implications</h3>
+<p><strong>Theoretical contributions.</strong> RLCF provides the first formal framework explicitly addressing impossibility results for diverse preference alignment. The mathematical formalization of epistemic pluralism preservation through uncertainty-aware aggregation establishes novel theoretical foundations.
+By integrating social science epistemology directly into technical architecture, RLCF demonstrates how AI alignment can respect domain-specific methodological requirements rather than imposing generic optimization frameworks. </p>
+<p><strong>Practical applications.</strong> RLCF enables evidence-based policy making with transparent AI assistance that preserves competing analytical frameworks. Legal reasoning support maintains jurisprudential diversity while providing rigorous validation. Economic analysis respects theoretical schools' fundamental differences. Sociological research maintains paradigm plurality. These applications democratize access to sophisticated analytical tools while maintaining methodological rigor and scientific accountability. </p>
+<p><strong>Ethical considerations.</strong> Transparent governance prevents hidden bias amplification endemic to RLHF. Democratic oversight through constitutional constraints ensures accountability. Protection of minority viewpoints and marginalized perspectives operates through mathematical guarantees rather than aspirational principles. Scientific accountability through auditable processes enables meaningful peer review and critical scrutiny. </p>
+</section>
 
-  <section>
-    <h2>2. Literature Review</h2>
+<section>
+<h2>4. Empirical Evidence</h2>
+<p>This section presents preliminary empirical evidence supporting RLCF's technical implementation. We emphasize that RLCF is in early-stage development; results should be interpreted as design verification rather than production validation. All experiments were conducted between December 2025 and January 2026. Full access to the repository is available via Github. </p>
+<h3>4.1 Implementation verification</h3>
+<p>We verified that all four core RLCF formulas are correctly implemented in the codebase. Representative code snippets demonstrate mathematical fidelity: </p>
+<h4><strong>Dynamic Authority Score Implementation:</strong></h4>
+<p>async def update_authority_score(db, user_id, recent_performance): # A_u(t) = α·B_u + β·T_u(t-1) + γ·P_u(t) ALPHA, BETA, GAMMA = 0.3, 0.5, 0.2 base = get_base_authority(user_id)   # B_u track = get_track_record(user_id)    # T_u return ALPHA<em>base + BETA</em>track + GAMMA*recent_performance </p>
+<h4><strong>Shannon Entropy Implementation:</strong></h4>
+<p>def calculate_entropy(position_distribution: Dict[str, float]) -&gt; float: # δ = H(ρ)/log|P| probs = [p for p in position_distribution.values() if p &gt; 0] H = -sum(p * math.log(p) for p in probs) return H / math.log(len(position_distribution)) </p>
+<h3>4.2 Algorithmic design verification</h3>
+<p>A core claim of RLCF is that authority-weighted aggregation outperforms uniform averaging when evaluator accuracy correlates with expertise. This assumption is well-established in scientific literature: </p>
+<ul>
+<li>
+<p><strong>Welinder et al. (2010)</strong> demonstrated 15-25% error reduction over majority voting through reliability-weighted annotation. </p>
+</li>
+<li>
+<p><strong>Prelec et al. (2017, Nature)</strong> showed 21-35% accuracy improvement through meta-knowledge weighting ("Surprisingly Popular" algorithm). </p>
+</li>
+<li>
+<p><strong>Budescu &amp; Chen (Management Science, 2014)</strong> found 28-39% improvement through expertise-weighted aggregation in professional forecasting. </p>
+</li>
+<li>
+<p><strong>Kahneman &amp; Klein (2009)</strong> established conditions for reliable expert judgment in high-validity environments, conditions characterizing legal practice. </p>
+</li>
+</ul>
+<p>We conducted controlled simulation to verify algorithmic correctness to confirm that: (1) the weighted aggregation formula is correctly implemented, (2) the system produces statistically distinguishable results, and (3) improvement magnitude is consistent with literature benchmarks. </p>
+<h4><strong>4.2.1 Verification results</strong></h4>
+<p class="table-caption"><strong>Table 1.</strong> Design Verification Results </p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Metric</strong></th>
+<th><strong>RLCF</strong></th>
+<th><strong>Uniform Avg</strong></th>
+<th><strong>Difference</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mean Absolute Error</td>
+<td>0.3084</td>
+<td>0.3340</td>
+<td>-7.67%</td>
+</tr><tr>
+<td>95% CI</td>
+<td>[0.304, 0.313]</td>
+<td>[0.330, 0.338]</td>
+<td>Non-overlapping</td>
+</tr><tr>
+<td>Cohen's d</td>
+<td>0.900</td>
+<td>-</td>
+<td>Large effect</td>
+</tr><tr>
+<td>Win rate (N=30)</td>
+<td>100%</td>
+<td>0%</td>
+<td>Consistent</td>
+</tr></tbody>
+</table></div>
+<p class="table-caption"><strong>Figure 1.</strong> Algorithmic Verification Results </p>
+<p>The 7.67% improvement falls within the 15-35% range reported in literature for similar weighting schemes. Non-overlapping confidence intervals and large effect size (d=0.9) confirm statistical robustness. These results verify that RLCF correctly operationalizes expertise-weighted aggregation. </p>
+<h3>4.3 Bias detection demonstration</h3>
+<p>The bias detection module analyzes community composition across six dimensions. Using a simulated evaluator pool (N=50), we demonstrate the system's ability to identify potential biases:
+<strong>Table 2</strong> <em>.</em> Six-Dimensional Bias Detection Results </p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Dimension</strong></th>
+<th><strong>Score</strong></th>
+<th><strong>Threshold</strong></th>
+<th><strong>Status</strong></th>
+<th><strong>Note</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Demographic</td>
+<td>0.489</td>
+<td>0.50</td>
+<td>Borderline</td>
+<td>54% lawyers</td>
+</tr><tr>
+<td>Professional</td>
+<td>0.220</td>
+<td>0.25</td>
+<td>OK</td>
+<td>HHI=0.376</td>
+</tr><tr>
+<td>Temporal</td>
+<td>0.080</td>
+<td>0.15</td>
+<td>OK</td>
+<td>Low drift</td>
+</tr><tr>
+<td>Geographic</td>
+<td>0.133</td>
+<td>0.20</td>
+<td>OK</td>
+<td>HHI=0.350</td>
+</tr><tr>
+<td>Confirmation</td>
+<td>0.000</td>
+<td>0.15</td>
+<td>OK</td>
+<td>None detected</td>
+</tr><tr>
+<td>Anchoring</td>
+<td>0.033</td>
+<td>0.10</td>
+<td>OK</td>
+<td>Minimal</td>
+</tr><tr>
+<td>B_total</td>
+<td>0.559</td>
+<td>0.60</td>
+<td>MEDIUM</td>
+<td>Monitor</td>
+</tr></tbody>
+</table></div>
+<p class="table-caption"><strong>Figure 2.</strong> Bias Detection Radar - Proactive identification of community composition issues </p>
+<h3>4.4 Current limitations</h3>
+<p><strong>1. Field validation pending:</strong> while algorithmic correctness is verified, real-world performance with legal professionals requires Phase 2 field studies. </p>
+<p><strong>2. Sample size:</strong> learning loop experiments use N=9 queries. Expansion to N≥100 is planned for robust longitudinal claims. </p>
+<p><strong>3. Domain transfer:</strong> literature benchmarks derive from crowd-sourcing and forecasting domains. Legal evaluation may exhibit different expertise-accuracy correlations. </p>
+</section>
 
-    <h3>2.1 Reinforcement Learning from Human Feedback: State of the Art</h3>
-    <p>RLHF represents the dominant paradigm for aligning large language models with human preferences. The methodology emerged from foundational work by Christiano et al. (2017), who demonstrated that complex reinforcement learning tasks could be solved by learning from human preferences over trajectory segments. Stiennon et al. (2020) extended RLHF to language model alignment, demonstrating that models trained on human preference judgments significantly outperformed models trained on traditional metrics, paving the way for InstructGPT and ChatGPT. Bai et al. (2022) introduced Constitutional AI, incorporating AI-generated feedback alongside human preferences, reducing reliance on human annotation while retaining the fundamental architecture of aggregating preferences into single reward signals.</p>
+<section>
+<h2>5. Conclusions</h2>
+<p>RLCF represents necessary evolution in AI alignment methodology. By respecting methodological pluralism inherent in social scientific inquiry while maintaining rigorous validation standards, it establishes foundations for sustainable AI ecosystems in social sciences. This research opens new
+frontiers for interdisciplinary collaboration, evidence-based policy making, and democratized access to sophisticated analytical tools—advancing human understanding of society while preserving the epistemic diversity essential to social science knowledge production. </p>
+<p>The proliferation of AI in high-stakes social domains demands alignment frameworks that honor rather than violate the epistemological commitments of these fields. RLCF demonstrates that such frameworks are not only conceptually possible but mathematically formalizable and practically implementable. As AI capabilities continue advancing, the question is no longer whether we can build powerful systems, but whether we can build systems that preserve the methodological rigor, theoretical pluralism, and democratic accountability essential to human flourishing in complex societies. </p>
+</section>
 
-    <h3>2.2 Fundamental Limitations of RLHF: A Critical Analysis</h3>
-
-    <h4>2.2.1 Annotator Bias and Task Simplification</h4>
-    <p>Traditional RLHF approaches suffer from systematic annotator bias. Xiao et al. (2024) document inter-annotator disagreement rates of 37% and annotator-researcher disagreement of 23% even among trained labelers. Despite this variability, RLHF systematically amplifies majority preferences, assigning &gt;99% probability to dominant opinions even in near-parity cases. For social science applications requiring methodological sophistication, this structural bias penalizes analytical depth in favor of superficial clarity.</p>
-
-    <h4>2.2.2 Epistemological Collapse of Pluralism</h4>
-    <p>RLHF faces fundamental mathematical impossibility results regarding pluralism preservation. Chakraborty et al. (2024) establish the first formal impossibility theorem (Theorem 3.3), proving that single reward models cannot maintain alignment with diverse preferences without systematic bias against minority positions — 42% accuracy on minority preferences versus 71.6% on majority preferences. Sorensen et al. (2024) formalize three types of pluralism that RLHF eliminates: Overton pluralism, steerable pluralism, and distributional pluralism. This epistemological collapse is fundamentally incompatible with social sciences where competing theoretical paradigms represent equally valid analytical frameworks.</p>
-
-    <h4>2.2.3 Opacity and Lack of Interpretability</h4>
-    <p>RLHF's black-box reward models violate transparency requirements essential to scientific and democratic accountability. Casper et al. (2023) identify three critical opacity problems in their survey of 250+ papers: doubly-misspecified reward functions, spurious feature learning, and impossibility of direct evaluation. Wang et al. (2024) document concrete cases where reward models allocated 60% weight to response length rather than quality.</p>
-
-    <h3>2.3 Alternative Approaches and Positioning RLCF</h3>
-    <p>Recent research has explored various alternatives. G. Abiri (2025) proposes crowd-sourcing constitutional principles as Public Constitutional AI; Bakker et al. (2022) develop Collective Constitutional AI through democratic constitution writing. These approaches maintain valuable transparency but still rely on single reward model aggregation. RLCF addresses all three fundamental RLHF limitations through integrated innovations: dynamic authority scoring, uncertainty-preserving aggregation, constitutional governance, and the Devil's Advocate mechanism.</p>
-  </section>
-
-  <section>
-    <h2>3. Mathematical Framework</h2>
-
-    <h3>3.1 Four Constitutional Pillars</h3>
-
-    <h4>3.1.1 Pillar I: Dynamic Authority Scoring</h4>
-    <p>Authority is earned through demonstrated competence, not credentials alone. The dynamic authority score is:</p>
-    <div class="math-block">\[ A_u(t) = \alpha \cdot B_u + \beta \cdot T_u(t-1) + \gamma \cdot P_u(t) \]</div>
-    <p>where \(B_u\) = baseline credentials (education, experience, publications); \(T_u(t-1)\) = track record score with exponential smoothing \(T_u(t) = \lambda \cdot T_u(t-1) + (1-\lambda) \cdot Q_u(t)\), \(\lambda=0.95\); \(Q_u(t) = \frac{1}{4}\sum_{k=1}^{4} q_k(t)\) (quality metrics: peer validation, accuracy, consistency, helpfulness); \(P_u(t)\) = recent performance (last 10 evaluations). Default weights: \(\alpha = 0.3,\ \beta = 0.5,\ \gamma = 0.2\). Range: \(A_u(t) \in [0,1]\).</p>
-
-    <h4>3.1.2 Pillar II: Uncertainty-Preserving Aggregation</h4>
-    <p>Disagreement among experts is information, not noise. Disagreement is quantified via Normalized Shannon Entropy:</p>
-    <div class="math-block">\[ \delta = \frac{H(\rho)}{\log|P|} \]</div>
-    <p>where \(H(\rho) = \sum_{p \in P} \rho(p)\log \rho(p)\) (Shannon Entropy), \(P\) = set of distinct expert positions, \(\rho(p)\) = authority-weighted probability of position \(p\). Range: \(\delta \in [0,1]\). Decision rule: if \(\delta > \tau\) (empiric threshold = 0.4), preserve alternative positions with structured uncertainty information; if \(\delta \leq \tau\), provide consensus response with confidence calibration.</p>
-
-    <h4>3.1.3 Pillar III: Constitutional Governance</h4>
-    <p>All validation steps are auditable and reproducible. Six-dimensional bias detection:</p>
-    <div class="math-block">\[ B_{\text{total}} = \sqrt{\sum_{i=1}^{6} b_i^2} \]</div>
-    <p>where \(b_1\) = demographic correlation, \(b_2\) = professional clustering, \(b_3\) = temporal drift, \(b_4\) = geographic concentration, \(b_5\) = confirmation bias, \(b_6\) = anchoring bias. All \(\in [0,1]\). Range: \(B_{\text{total}} \in [0, \sqrt{6}] \approx [0, 2.45]\). Constitutional constraints: \(\alpha \leq 0.6\) (prevents credential elitism); \(\tau \geq 0.1\) (preserves dialectical process); mandatory bias reporting when \(B_{\text{total}} > 0.5\).</p>
-
-    <h4>3.1.4 Pillar IV: Devil's Advocate System</h4>
-    <p>Systematic critical evaluation prevents groupthink. Devil's Advocate task allocation:</p>
-    <div class="math-block">\[ N_{DA} = \max\!\left(1,\ \min\!\left(\lceil p_{DA} \times |E| \rceil,\ N_{\max}\right)\right) \]</div>
-    <p>where \(|E|\) = number of eligible evaluators, \(p_{DA}\) = target proportion, \(N_{\max}\) = absolute maximum to avoid advocates becoming the majority. Probability of selection: \(P_u = N_{DA} / |E|\).</p>
-
-    <h3>3.2 Expected Outcomes and Evaluation Framework</h3>
-    <p>Once implemented, RLCF's effectiveness will be measured across four dimensions:</p>
-    <ul>
-      <li><strong>Enhanced analytical accuracy:</strong> performance against established benchmarks; expected superior nuanced analysis reflecting empirical complexity.</li>
-      <li><strong>Superior uncertainty calibration:</strong> correlation between stated confidence and actual accuracy measured through Brier scores.</li>
-      <li><strong>Substantial bias reduction:</strong> six-dimensional framework enabling measurement across ideological, methodological, cultural, and geographical dimensions.</li>
-      <li><strong>Preservation of methodological pluralism:</strong> diversity metrics on output distributions and representation of minority theoretical positions.</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>4. Empirical Evidence</h2>
-    <p>RLCF is in early-stage development; results should be interpreted as design verification rather than production validation. All experiments were conducted between December 2025 and January 2026. Full repository: <a href="https://github.com/capazme/ALIS_CORE">github.com/capazme/ALIS_CORE</a>.</p>
-
-    <h3>4.1 Implementation Verification</h3>
-    <p>All four core RLCF formulas are correctly implemented in the codebase:</p>
-    <p style="font-family:var(--font-ui);font-size:0.82rem;font-weight:600;color:var(--navy);margin-bottom:0.2rem">Dynamic Authority Score Implementation:</p>
-    <pre><code>async def update_authority_score(db, user_id, recent_performance):
-    # A_u(t) = α·B_u + β·T_u(t-1) + γ·P_u(t)
-    ALPHA, BETA, GAMMA = 0.3, 0.5, 0.2
-    base  = get_base_authority(user_id)   # B_u
-    track = get_track_record(user_id)     # T_u
-    return ALPHA*base + BETA*track + GAMMA*recent_performance</code></pre>
-
-    <p style="font-family:var(--font-ui);font-size:0.82rem;font-weight:600;color:var(--navy);margin-bottom:0.2rem">Shannon Entropy Implementation:</p>
-    <pre><code>def calculate_entropy(position_distribution: dict[str, float]) -> float:
-    # δ = H(ρ) / log|P|
-    probs = [p for p in position_distribution.values() if p > 0]
-    H = -sum(p * math.log(p) for p in probs)
-    return H / math.log(len(position_distribution))</code></pre>
-
-    <h3>4.2 Algorithmic Design Verification</h3>
-    <p>A core claim of RLCF is that authority-weighted aggregation outperforms uniform averaging when evaluator accuracy correlates with expertise — an assumption well-established in literature: Welinder et al. (2010) demonstrated 15–25% error reduction over majority voting; Prelec et al. (2017, <em>Nature</em>) showed 21–35% accuracy improvement through meta-knowledge weighting; Budescu &amp; Chen (<em>Management Science</em>, 2014) found 28–39% improvement in professional forecasting; Kahneman &amp; Klein (2009) established conditions for reliable expert judgment characterizing legal practice.</p>
-
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Metric</th><th>RLCF</th><th>Uniform Average</th><th>Difference</th></tr></thead>
-        <tbody>
-          <tr><td>Mean Absolute Error</td><td>0.3084</td><td>0.3340</td><td>−7.67%</td></tr>
-          <tr><td>95% CI</td><td>[0.304, 0.313]</td><td>[0.330, 0.338]</td><td>Non-overlapping</td></tr>
-          <tr><td>Cohen's d</td><td>0.900</td><td>—</td><td>Large effect</td></tr>
-          <tr><td>Win rate (N=30)</td><td>100%</td><td>0%</td><td>Consistent</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="table-caption">Table 1. Design Verification Results. The 7.67% improvement falls within the 15–35% range reported in literature for similar weighting schemes.</p>
-
-<figure style="margin:1.75rem 0">
-<svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg"
-     style="width:100%;max-width:720px;display:block;font-family:'Source Sans 3',Arial,sans-serif">
-
-  <!-- Background -->
-  <rect width="720" height="260" fill="#F7F6F3" rx="4"/>
-
-  <!-- Panel titles -->
-  <text x="120" y="22" text-anchor="middle" font-size="10" fill="#1B2B4B" font-weight="600">MAE Distribution</text>
-  <text x="360" y="22" text-anchor="middle" font-size="10" fill="#1B2B4B" font-weight="600">Improvement Distribution (RLCF vs Baseline)</text>
-  <text x="590" y="22" text-anchor="middle" font-size="10" fill="#1B2B4B" font-weight="600">Effect Size (with 95% CI)</text>
-
-  <!-- Dividers -->
-  <line x1="240" y1="10" x2="240" y2="250" stroke="#DDDDDD" stroke-width="1"/>
-  <line x1="480" y1="10" x2="480" y2="250" stroke="#DDDDDD" stroke-width="1"/>
-
-  <!-- ── Panel 1: Box plot ── -->
-  <!-- Y axis: 0.28 to 0.36, height 180px from y=40 to y=220 -->
-  <!-- Scale: (val - 0.28) / (0.36 - 0.28) * 180 → pixel from top -->
-  <!-- y = 220 - scale -->
-
-  <!-- Grid lines -->
-  <line x1="50" y1="40"  x2="210" y2="40"  stroke="#CCCCCC" stroke-width="0.5" stroke-dasharray="3,3"/>
-  <line x1="50" y1="85"  x2="210" y2="85"  stroke="#CCCCCC" stroke-width="0.5" stroke-dasharray="3,3"/>
-  <line x1="50" y1="130" x2="210" y2="130" stroke="#CCCCCC" stroke-width="0.5" stroke-dasharray="3,3"/>
-  <line x1="50" y1="175" x2="210" y2="175" stroke="#CCCCCC" stroke-width="0.5" stroke-dasharray="3,3"/>
-  <line x1="50" y1="220" x2="210" y2="220" stroke="#CCCCCC" stroke-width="0.5" stroke-dasharray="3,3"/>
-
-  <!-- Y axis labels -->
-  <text x="44" y="43"  text-anchor="end" font-size="8" fill="#888">0.36</text>
-  <text x="44" y="88"  text-anchor="end" font-size="8" fill="#888">0.34</text>
-  <text x="44" y="133" text-anchor="end" font-size="8" fill="#888">0.32</text>
-  <text x="44" y="178" text-anchor="end" font-size="8" fill="#888">0.30</text>
-  <text x="44" y="223" text-anchor="end" font-size="8" fill="#888">0.28</text>
-
-  <!-- RLCF box: mean=0.3084, CI=[0.304, 0.313]
-       y_mean = 220 - (0.3084-0.28)/0.08*180 = 220 - 63.9 = 156.1
-       y_lo   = 220 - (0.304-0.28)/0.08*180  = 220 - 54   = 166
-       y_hi   = 220 - (0.313-0.28)/0.08*180  = 220 - 74.25= 145.75 -->
-  <rect x="75" y="146" width="40" height="20" fill="#E87722" opacity="0.8" rx="2"/>
-  <line x1="95" y1="156" x2="95" y2="156" stroke="#C5611A" stroke-width="2"/>
-  <!-- whiskers -->
-  <line x1="95" y1="146" x2="95" y2="130" stroke="#C5611A" stroke-width="1.5"/>
-  <line x1="95" y1="166" x2="95" y2="175" stroke="#C5611A" stroke-width="1.5"/>
-  <line x1="84" y1="130" x2="106" y2="130" stroke="#C5611A" stroke-width="1.5"/>
-  <line x1="84" y1="175" x2="106" y2="175" stroke="#C5611A" stroke-width="1.5"/>
-  <!-- mean diamond -->
-  <polygon points="95,153 99,156 95,159 91,156" fill="#1B2B4B"/>
-  <text x="95" y="236" text-anchor="middle" font-size="9" fill="#333" font-weight="600">RLCF</text>
-
-  <!-- Baseline box: mean=0.3340, CI=[0.330, 0.338]
-       y_mean = 220 - (0.334-0.28)/0.08*180 = 220 - 121.5 = 98.5 → wait
-       Let me recalc: (0.334-0.28)/0.08 = 0.054/0.08 = 0.675 * 180 = 121.5
-       y_mean = 220 - 121.5 = 98.5
-       y_lo = 220 - (0.330-0.28)/0.08*180 = 220 - (0.05/0.08)*180 = 220-112.5 = 107.5
-       y_hi = 220 - (0.338-0.28)/0.08*180 = 220 - (0.058/0.08)*180 = 220-130.5 = 89.5 -->
-  <rect x="155" y="90" width="40" height="18" fill="#6C8EBF" opacity="0.8" rx="2"/>
-  <line x1="175" y1="99" x2="175" y2="99" stroke="#3A5A8A" stroke-width="2"/>
-  <!-- whiskers -->
-  <line x1="175" y1="90" x2="175" y2="75" stroke="#3A5A8A" stroke-width="1.5"/>
-  <line x1="175" y1="108" x2="175" y2="120" stroke="#3A5A8A" stroke-width="1.5"/>
-  <line x1="164" y1="75" x2="186" y2="75" stroke="#3A5A8A" stroke-width="1.5"/>
-  <line x1="164" y1="120" x2="186" y2="120" stroke="#3A5A8A" stroke-width="1.5"/>
-  <!-- mean diamond -->
-  <polygon points="175,96 179,99 175,102 171,99" fill="#1B2B4B"/>
-  <text x="175" y="236" text-anchor="middle" font-size="9" fill="#333" font-weight="600">Baseline</text>
-
-  <!-- ── Panel 2: Histogram of improvements ── -->
-  <!-- Bars representing improvement distribution, mean=7.67% -->
-  <!-- Simulate a roughly normal distribution centered at 7.67 -->
-  <!-- X axis: 0 to 12%, bars at 1% intervals -->
-  <!-- Heights (arbitrary, bell-shaped around 7.67): -->
-
-  <!-- X axis from x=260 to x=460, y baseline=220 -->
-  <!-- Bars at 2,3,4,5,6,7,8,9,10,11 (%) -->
-  <!-- Approximate frequencies: -->
-  <rect x="263" y="210" width="14" height="10" fill="#E87722" opacity="0.7"/>
-  <rect x="279" y="200" width="14" height="20" fill="#E87722" opacity="0.7"/>
-  <rect x="295" y="185" width="14" height="35" fill="#E87722" opacity="0.7"/>
-  <rect x="311" y="160" width="14" height="60" fill="#E87722" opacity="0.7"/>
-  <rect x="327" y="130" width="14" height="90" fill="#E87722" opacity="0.85"/>
-  <rect x="343" y="125" width="14" height="95" fill="#E87722" opacity="0.85"/>
-  <rect x="359" y="150" width="14" height="70" fill="#E87722" opacity="0.7"/>
-  <rect x="375" y="175" width="14" height="45" fill="#E87722" opacity="0.7"/>
-  <rect x="391" y="195" width="14" height="25" fill="#E87722" opacity="0.7"/>
-  <rect x="407" y="208" width="14" height="12" fill="#E87722" opacity="0.7"/>
-  <rect x="423" y="214" width="14" height="6"  fill="#E87722" opacity="0.7"/>
-
-  <!-- X axis -->
-  <line x1="260" y1="220" x2="460" y2="220" stroke="#888" stroke-width="1"/>
-  <!-- Mean line -->
-  <line x1="347" y1="40" x2="347" y2="220" stroke="#C5611A" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <text x="350" y="52" font-size="8" fill="#C5611A" font-weight="600">Mean: 7.67%</text>
-
-  <!-- X axis labels -->
-  <text x="263" y="232" font-size="8" fill="#888">2</text>
-  <text x="311" y="232" font-size="8" fill="#888">5</text>
-  <text x="343" y="232" font-size="8" fill="#888">7</text>
-  <text x="375" y="232" font-size="8" fill="#888">9</text>
-  <text x="420" y="232" font-size="8" fill="#888">12</text>
-  <text x="360" y="248" text-anchor="middle" font-size="8" fill="#888">Improvement (%)</text>
-  <!-- Y label -->
-  <text x="256" y="140" text-anchor="middle" font-size="8" fill="#888" transform="rotate(-90 256 140)">Frequency</text>
-
-  <!-- ── Panel 3: Effect size ── -->
-  <!-- Cohen d = 0.900, Large effect, 95% CI roughly [0.55, 1.25] -->
-  <!-- Horizontal dot-and-whisker plot -->
-  <!-- Bands: Negligible(0-0.2), Small(0.2-0.5), Medium(0.5-0.8), Large(0.8+) -->
-  <!-- X range: 0 to 1.5, mapped to x=505 to x=685 -->
-
-  <!-- Bands -->
-  <rect x="505" y="100" width="24"  height="40" fill="#DDDDDD" opacity="0.5"/>
-  <rect x="529" y="100" width="36"  height="40" fill="#BBCCDD" opacity="0.5"/>
-  <rect x="565" y="100" width="36"  height="40" fill="#8BAAC8" opacity="0.5"/>
-  <rect x="601" y="100" width="84"  height="40" fill="#5580A8" opacity="0.5"/>
-
-  <!-- Band labels -->
-  <text x="517" y="95" text-anchor="middle" font-size="7.5" fill="#666">Negligible</text>
-  <text x="547" y="95" text-anchor="middle" font-size="7.5" fill="#666">Small</text>
-  <text x="583" y="95" text-anchor="middle" font-size="7.5" fill="#666">Medium</text>
-  <text x="643" y="95" text-anchor="middle" font-size="7.5" fill="#666">Large</text>
-
-  <!-- X axis: 0→505, 0.5→565, 1.0→625, 1.5→685 (scale: 120px per unit) -->
-  <line x1="505" y1="140" x2="685" y2="140" stroke="#888" stroke-width="1"/>
-  <text x="505" y="155" text-anchor="middle" font-size="8" fill="#888">0.0</text>
-  <text x="565" y="155" text-anchor="middle" font-size="8" fill="#888">0.5</text>
-  <text x="625" y="155" text-anchor="middle" font-size="8" fill="#888">1.0</text>
-  <text x="685" y="155" text-anchor="middle" font-size="8" fill="#888">1.5</text>
-
-  <!-- CI whisker: d=0.900 → x=505+0.900*120=613, CI ~[0.55, 1.25] → [571, 655] -->
-  <line x1="571" y1="120" x2="655" y2="120" stroke="#1B2B4B" stroke-width="2"/>
-  <line x1="571" y1="113" x2="571" y2="127" stroke="#1B2B4B" stroke-width="2"/>
-  <line x1="655" y1="113" x2="655" y2="127" stroke="#1B2B4B" stroke-width="2"/>
-  <!-- Point estimate -->
-  <circle cx="613" cy="120" r="6" fill="#E87722"/>
-  <!-- Label -->
-  <text x="613" y="175" text-anchor="middle" font-size="9" fill="#1B2B4B" font-weight="700">d = 0.900</text>
-  <text x="613" y="188" text-anchor="middle" font-size="8" fill="#555">Large effect</text>
-
-  <!-- Legend -->
-  <rect x="505" y="200" width="10" height="10" fill="#E87722" opacity="0.8"/>
-  <text x="519" y="210" font-size="8" fill="#333">RLCF</text>
-  <rect x="555" y="200" width="10" height="10" fill="#6C8EBF" opacity="0.8"/>
-  <text x="569" y="210" font-size="8" fill="#333">Baseline</text>
-
-</svg>
-<figcaption style="font-family:'Source Sans 3',Arial,sans-serif;font-size:0.8rem;color:#555;font-style:italic;text-align:center;margin-top:0.5rem">
-  Figure 1. Algorithmic Verification Results (Literature-Calibrated Parameters). Left: MAE distribution with CI whiskers; center: improvement distribution (mean 7.67%); right: effect size d=0.900 with 95% CI.
-</figcaption>
-</figure>
-
-    <h3>4.3 Bias Detection Demonstration</h3>
-    <p>Using a simulated evaluator pool (N=50):</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Dimension</th><th>Score</th><th>Threshold</th><th>Status</th><th>Note</th></tr></thead>
-        <tbody>
-          <tr><td>Demographic</td><td>0.489</td><td>0.50</td><td>Borderline</td><td>54% lawyers</td></tr>
-          <tr><td>Professional</td><td>0.220</td><td>0.25</td><td>OK</td><td>HHI=0.376</td></tr>
-          <tr><td>Temporal</td><td>0.080</td><td>0.15</td><td>OK</td><td>Low drift</td></tr>
-          <tr><td>Geographic</td><td>0.133</td><td>0.20</td><td>OK</td><td>HHI=0.350</td></tr>
-          <tr><td>Confirmation</td><td>0.000</td><td>0.15</td><td>OK</td><td>None detected</td></tr>
-          <tr><td>Anchoring</td><td>0.033</td><td>0.10</td><td>OK</td><td>Minimal</td></tr>
-          <tr><td><strong>B_total</strong></td><td><strong>0.559</strong></td><td>0.60</td><td><strong>MEDIUM</strong></td><td>Monitor</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="table-caption">Table 2. Six-Dimensional Bias Detection Results.</p>
-
-<figure style="margin:1.75rem 0;text-align:center">
-<svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:420px;display:inline-block;font-family:'Source Sans 3',Arial,sans-serif">
-  <rect width="420" height="360" fill="#F7F6F3" rx="4"/>
-  <text x="210" y="22" text-anchor="middle" font-size="10" fill="#1B2B4B" font-weight="700">RLCF: Bias Detection Analysis</text>
-  <text x="210" y="35" text-anchor="middle" font-size="9" fill="#555">Total Score: 0.559 (MEDIUM) — N=50 synthetic feedbacks</text>
-  <polygon points="200.0,131.7 237.5,153.3 237.5,196.7 200.0,218.3 162.5,196.7 162.5,153.3" fill="#1B2B4B" fill-opacity="0.15" stroke="#AAAAAA" stroke-width="0.7"/>
-  <polygon points="200.0,88.3 275.1,131.7 275.1,218.3 200.0,261.7 124.9,218.3 124.9,131.7" fill="#1B2B4B" fill-opacity="0.12" stroke="#AAAAAA" stroke-width="0.7"/>
-  <polygon points="200.0,45.0 312.6,110.0 312.6,240.0 200.0,305.0 87.4,240.0 87.4,110.0" fill="#1B2B4B" fill-opacity="0.1" stroke="#AAAAAA" stroke-width="0.7"/>
-  <text x="204.0" y="134.7" font-size="7" fill="#999">0.2</text>
-  <text x="204.0" y="91.3" font-size="7" fill="#999">0.4</text>
-  <text x="204.0" y="48.0" font-size="7" fill="#999">0.6</text>
-  <line x1="200" y1="175" x2="200.0" y2="45.0" stroke="#CCCCCC" stroke-width="0.8"/>
-  <line x1="200" y1="175" x2="312.6" y2="110.0" stroke="#CCCCCC" stroke-width="0.8"/>
-  <line x1="200" y1="175" x2="312.6" y2="240.0" stroke="#CCCCCC" stroke-width="0.8"/>
-  <line x1="200" y1="175" x2="200.0" y2="305.0" stroke="#CCCCCC" stroke-width="0.8"/>
-  <line x1="200" y1="175" x2="87.4" y2="240.0" stroke="#CCCCCC" stroke-width="0.8"/>
-  <line x1="200" y1="175" x2="87.4" y2="110.0" stroke="#CCCCCC" stroke-width="0.8"/>
-  <polygon points="200.0,142.5 246.9,147.9 293.8,229.2 200.0,196.7 171.9,191.2 162.5,153.3" fill="none" stroke="#E87722" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.9"/>
-  <polygon points="200.0,157.7 241.3,151.2 291.8,228.0 200.0,182.2 200.0,175.0 175.0,160.6" fill="#1B2B4B" fill-opacity="0.25" stroke="#1B2B4B" stroke-width="2"/>
-  <circle cx="200.0" cy="157.7" r="4" fill="#1B2B4B"/>
-  <circle cx="241.3" cy="151.2" r="4" fill="#1B2B4B"/>
-  <circle cx="291.8" cy="228.0" r="4" fill="#1B2B4B"/>
-  <circle cx="200.0" cy="182.2" r="4" fill="#1B2B4B"/>
-  <circle cx="200.0" cy="175.0" r="4" fill="#1B2B4B"/>
-  <circle cx="175.0" cy="160.6" r="4" fill="#1B2B4B"/>
-  <text x="200.0" y="15.0" text-anchor="middle" font-size="9.5" fill="#333333" font-weight="600">temporal</text>
-  <text x="200.0" y="26.0" text-anchor="middle" font-size="8" fill="#333333">0.080</text>
-  <text x="331.6" y="103.0" text-anchor="start" font-size="9.5" fill="#333333" font-weight="600">professional</text>
-  <text x="331.6" y="114.0" text-anchor="start" font-size="8" fill="#333333">0.220</text>
-  <text x="331.6" y="255.0" text-anchor="start" font-size="9.5" fill="#C5611A" font-weight="600">demographic</text>
-  <text x="331.6" y="266.0" text-anchor="start" font-size="8" fill="#C5611A">0.489</text>
-  <text x="200.0" y="339.0" text-anchor="middle" font-size="9.5" fill="#333333" font-weight="600">anchoring</text>
-  <text x="200.0" y="350.0" text-anchor="middle" font-size="8" fill="#333333">0.033</text>
-  <text x="68.4" y="255.0" text-anchor="end" font-size="9.5" fill="#333333" font-weight="600">confirmation</text>
-  <text x="68.4" y="266.0" text-anchor="end" font-size="8" fill="#333333">0.000</text>
-  <text x="68.4" y="103.0" text-anchor="end" font-size="9.5" fill="#333333" font-weight="600">geographic</text>
-  <text x="68.4" y="114.0" text-anchor="end" font-size="8" fill="#333333">0.133</text>
-  <line x1="50" y1="325" x2="80" y2="325" stroke="#E87722" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <text x="85" y="329" font-size="9" fill="#555">Threshold</text>
-  <circle cx="65" cy="340" r="5" fill="#1B2B4B" fill-opacity="0.35" stroke="#1B2B4B" stroke-width="1.5"/>
-  <text x="85" y="344" font-size="9" fill="#555">Detected bias score</text>
-</svg>
-<figcaption style="font-family:'Source Sans 3',Arial,sans-serif;font-size:0.8rem;color:#555;font-style:italic;margin-top:0.5rem">Figure 2. Bias Detection Radar — Proactive identification of community composition issues. Dashed line = threshold; shaded polygon = measured bias.</figcaption>
-</figure>
-
-    <h3>4.4 Current Limitations</h3>
-    <ul>
-      <li><strong>Field validation pending:</strong> while algorithmic correctness is verified, real-world performance with legal professionals requires Phase 2 field studies.</li>
-      <li><strong>Sample size:</strong> learning loop experiments use N=9 queries. Expansion to N≥100 is planned.</li>
-      <li><strong>Domain transfer:</strong> literature benchmarks derive from crowdsourcing and forecasting domains. Legal evaluation may exhibit different expertise-accuracy correlations.</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>5. Conclusions</h2>
-    <p>RLCF represents necessary evolution in AI alignment methodology. By respecting methodological pluralism inherent in social scientific inquiry while maintaining rigorous validation standards, it establishes foundations for sustainable AI ecosystems in social sciences. This research opens new frontiers for interdisciplinary collaboration, evidence-based policy making, and democratized access to sophisticated analytical tools — advancing human understanding of society while preserving the epistemic diversity essential to social science knowledge production.</p>
-    <p>The proliferation of AI in high-stakes social domains demands alignment frameworks that honor rather than violate the epistemological commitments of these fields. RLCF demonstrates that such frameworks are not only conceptually possible but mathematically formalizable and practically implementable. As AI capabilities continue advancing, the question is no longer whether we can build powerful systems, but whether we can build systems that preserve the methodological rigor, theoretical pluralism, and democratic accountability essential to human flourishing in complex societies.</p>
-  </section>
-
-  <section class="references-section">
-    <h2>References</h2>
-    <ol class="ref-list">
-      <li>Allega, D. (2025). The Artificial Legal Intelligence Society as an open, multi-sided platform for law-as-computation. In M. Panait et al. (Eds.), <em>Book of abstracts: CIDE 2025</em> (pp. 136–138). Petroleum-Gas University of Ploiești Publishing House.</li>
-      <li>Allega, D., &amp; Puzio, G. (2025a). The knowledge commoditization paradox. In M. Panait et al. (Eds.), <em>Book of abstracts: CIDE 2025</em> (pp. 66–68).</li>
-      <li>Allega, D., &amp; Puzio, G. (2025b). MERL-T. In M. Panait et al. (Eds.), <em>Book of abstracts: CIDE 2025</em> (pp. 170–171).</li>
-      <li>Allega, D., &amp; Puzio, G. (2025c). Reinforcement learning from community feedback (RLCF). In M. Panait et al. (Eds.), <em>Book of abstracts: CIDE 2025</em> (pp. 92–94).</li>
-      <li>Bai, Y., et al. (2022). Constitutional AI: Harmlessness from AI feedback. <a href="https://arxiv.org/abs/2212.08073">arXiv:2212.08073</a></li>
-      <li>Bakker, M., et al. (2022). Fine-tuning language models to find agreement among humans with diverse preferences. <em>NeurIPS 35</em>. <a href="https://arxiv.org/abs/2211.15006">arXiv:2211.15006</a></li>
-      <li>Casper, S., et al. (2023). Open problems and fundamental limitations of reinforcement learning from human feedback. <a href="https://arxiv.org/abs/2307.15217">arXiv:2307.15217</a></li>
-      <li>Chakraborty, S., et al. (2024). MaxMin-RLHF: Alignment with diverse human preferences. <em>ICML 2024</em>. <a href="https://arxiv.org/abs/2402.08925">arXiv:2402.08925</a></li>
-      <li>Christiano, P., Leike, J., Brown, T., Martic, M., Legg, S., &amp; Amodei, D. (2017). Deep reinforcement learning from human preferences. <em>NIPS 30</em>, 4299–4307.</li>
-      <li>Geva, M., Goldberg, Y., &amp; Berant, J. (2019). Are we modeling the task or the annotator? <em>EMNLP-IJCNLP 2019</em>, 1161–1166. <a href="https://doi.org/10.18653/v1/D19-1107">doi:10.18653/v1/D19-1107</a></li>
-      <li>Lee, H., et al. (2024). RLAIF: Scaling reinforcement learning from human feedback with AI feedback. <em>ICML 2024</em>. <a href="https://arxiv.org/abs/2309.00267">arXiv:2309.00267</a></li>
-      <li>Puzio, G., &amp; Rizzo, G. (2026). <em>RLCF (0.1 alpha)</em> [Software]. GitHub. <a href="https://github.com/capazme/ALIS_CORE/tree/main/merlt/merlt/rlcf">github.com/capazme/ALIS_CORE</a></li>
-      <li>Sorensen, T., et al. (2024). A roadmap to pluralistic alignment. <em>ICML 2024</em>. <a href="https://arxiv.org/abs/2402.05070">arXiv:2402.05070</a></li>
-      <li>Stiennon, N., et al. (2020). Learning to summarize from human feedback. <em>NeurIPS 33</em>, 3008–3021. <a href="https://arxiv.org/abs/2009.01325">arXiv:2009.01325</a></li>
-      <li>Wang, H., et al. (2024). Interpretable preferences via multi-objective reward modeling and mixture-of-experts. <em>EMNLP 2024</em>. <a href="https://arxiv.org/abs/2406.12845">arXiv:2406.12845</a></li>
-      <li>Yu, T., et al. (2024). RLHF-V: Towards trustworthy MLLMs via behavior alignment from fine-grained correctional human feedback. <em>CVPR 2024</em>. <a href="https://arxiv.org/abs/2312.00849">arXiv:2312.00849</a></li>
-    </ol>
-  </section>
-
+<section>
+<h2>References</h2>
+<ol class="ref-list">
+<li>
+<p>Allega, D. (2025). The Artificial Legal Intelligence Society as an open, multi-sided platform for law-as-computation. In M. Panait, I. G. Rădulescu, B. Tudorică, C. Popescu, &amp; M. C. Voica (Eds.), Book of abstracts: Creativity and Innovation in Digital Economy 2025 (pp. 136–138). Petroleum-Gas University of Ploiești Publishing House. ISSN: 2971-9798 </p>
+</li>
+<li>
+<p>Allega, D., &amp; Puzio, G. (2025a). The knowledge commoditization paradox: Theoretical and practical challenges of AI-driven value extraction in information-intensive organizations. In M. Panait, I. G. Rădulescu, B. Tudorică, C. Popescu, &amp; M. C. Voica (Eds.), Book of abstracts: Creativity and Innovation in Digital Economy 2025 (pp. 66–68). Petroleum-Gas University of Ploiești Publishing House. ISSN: 2971-9798 </p>
+</li>
+<li>
+<p>Allega, D., &amp; Puzio, G. (2025b). MERL-T: A multi-expert architecture for trustworthy artificial legal intelligence. In M. Panait, I. G. Rădulescu, B. Tudorică, C. Popescu, &amp; M. C. Voica (Eds.), Book of abstracts: Creativity and Innovation in Digital Economy 2025 (pp. 170–171). Petroleum-Gas University of Ploiești Publishing House. ISSN: 2971-9798 </p>
+</li>
+<li>
+<p>Allega, D., &amp; Puzio, G. (2025c). Reinforcement learning from community feedback (RLCF): A novel framework for artificial intelligence in social science domains. In M. Panait, I. G. Rădulescu, B. Tudorică, C. Popescu, &amp; M. C. Voica (Eds.), Book of abstracts: Creativity and Innovation in Digital Economy 2025 (pp. 92–94). Petroleum-Gas University of Ploiești Publishing House. ISSN: 2971-9798 </p>
+</li>
+<li>
+<p>Bai, Y., Kadavath, S., Kundu, S., Askell, A., Kernion, J., Jones, A., Chen, A., Goldie, A., Mirhoseini, A., McKinnon, C., et al. (2022). Constitutional AI: Harmlessness from AI feedback. arXiv preprint arXiv:2212.08073. https://arxiv.org/abs/2212.08073 </p>
+</li>
+<li>
+<p>Bakker, M., Chadwick, M., Sheahan, H., Tessler, M., Campbell-Gillingham, L., Balaguer, J., McAleese, N., Glaese, A., Aslanides, J., Botvinick, M., &amp; Summerfield, C. (2022). Fine-tuning language models to find agreement among humans with diverse preferences. In Advances in Neural Information Processing Systems, 35 (NeurIPS 2022). https://arxiv.org/abs/2211.15006 </p>
+</li>
+<li>
+<p>Casper, S., Davies, X., Shi, C., Gilbert, T. K., Scheurer, J., Rando, J., Freedman, R., Korbak, T., Lindner, D., Freire, P., Wang, T., Marks, S., Segerie, C.-R., Carroll, M., Peng, A., Christoffersen, P., Damani, M., Slocum, S., Anwar, U., ... Hadfield-Menell, D. (2023). Open problems and fundamental limitations of reinforcement learning from human feedback. arXiv preprint arXiv:2307.15217. https://arxiv.org/abs/2307.15217 </p>
+</li>
+<li>
+<p>Chakraborty, S., Qiu, J., Yuan, H., Koppel, A., Huang, F., Manocha, D., Bedi, A. S., &amp; Wang, M. (2024b). MaxMin-RLHF: Alignment with diverse human preferences. In Proceedings of the 41st International Conference on Machine Learning (ICML 2024). https://arxiv.org/abs/2402.08925 </p>
+</li>
+<li>
+<p>Christiano, P., Leike, J., Brown, T., Martic, M., Legg, S., &amp; Amodei, D. (2017). Deep reinforcement learning from human preferences. In Advances in Neural Information Processing Systems, 30 (NIPS 2017) (pp. 4299–4307). </p>
+</li>
+<li>
+<p>Geva, M., Goldberg, Y., &amp; Berant, J. (2019). Are we modeling the task or the annotator? An investigation of annotator bias in natural language understanding datasets. In proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP) (pp. 1161–1166). https://doi.org/10.18653/v1/D19-1107 </p>
+</li>
+<li>
+<p>Lee, H., Phatale, S., Mansoor, H., Lu, K., Mesnard, T., Bishop, C., Carbune, V., &amp; Rastogi, A. (2024). RLAIF: Scaling reinforcement learning from human feedback with AI feedback. In Proceedings of the 41st International Conference on Machine Learning (ICML 2024).https://arxiv.org/abs/2309.00267 </p>
+</li>
+<li>
+<p>Puzio, G &amp; Rizzo, G. (2026). <em>RLCF</em> (0.1 alpha) [Software]. GitHub. https://github.com/capazme/ALIS_CORE/tree/main/merlt/merlt/rlcf. The full empirical traces can be found at https://github.com/capazme/ALIS_CORE/tree/main/empirical-evidence/rlcf s </p>
+</li>
+<li>
+<p>Sorensen, T., Moore, J., Fisher, J., Gordon, M., Mireshghallah, N., Rytting, C. M., Ye, A., Jiang, L., Lu, X., Dziri, N., Althoff, T., &amp; Choi, Y. (2024). A roadmap to pluralistic alignment. In Proceedings of the 41st International Conference on Machine Learning (ICML 2024). https://arxiv.org/abs/2402.05070 </p>
+</li>
+<li>
+<p>Stiennon, N., Ouyang, L., Wu, J., Ziegler, D. M., Lowe, R., Voss, C., Radford, A., Amodei, D., &amp; Christiano, P. (2020). Learning to summarize from human feedback. In Advances in Neural Information Processing Systems, 33 (NeurIPS 2020) (pp. 3008–3021). https://arxiv.org/abs/2009.01325 </p>
+</li>
+<li>
+<p>Wang, H., Xiong, W., Xie, T., Zhao, H., &amp; Zhang, T. (2024). Interpretable preferences via multi-objective reward modeling and mixture-of-experts. In Proceedings of the Conference on Empirical Methods in Natural Language Processing (EMNLP 2024). https://arxiv.org/abs/2406.12845 </p>
+</li>
+<li>
+<p>Yu, T., Yao, Y., Zhang, H., He, T., Han, Y., Cui, G., Hu, J., Liu, Z., Zheng, H.-T., Sun, M., &amp; Chua, T.S. (2024). RLHF-V: Towards trustworthy MLLMs via behavior alignment from fine-grained correctional human feedback. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2024).https://arxiv.org/abs/2312.00849 </p>
+</li>
+</ol>
+</section>
 </main>
 
 <footer class="cide-footer">

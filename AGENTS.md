@@ -123,9 +123,8 @@ visual changes still need inspection and, when rendered, a browser check.
   `sources/abstracts.json` (no third-party dependencies, no PDFs needed).
 - Full-text mode checks the official PDFs and the four proceedings bodies:
   `python3 scripts/verify_sources.py --proceedings … --boa … --full` (requires
-  `pypdf`). It exits non-zero while the proceedings bodies remain abridged or
-  paraphrased; that failure is the current known gap, not a reason to weaken
-  the check.
+  `pypdf`). It must pass; it exits non-zero on any published body sentence that
+  is absent or paraphrased. Do not weaken the check to make it pass.
 - Serve the site locally with `python3 -m http.server 3000` (add
   `--bind 0.0.0.0` when testing from a cloud preview).
 - Check that tags are balanced, every internal link resolves, each page has

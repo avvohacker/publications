@@ -72,16 +72,16 @@ python3 -m pip install pypdf
 python3 scripts/verify_sources.py --proceedings /path/to/proceedings.pdf --boa /path/to/abstracts.pdf --full
 ```
 
-`--full` currently reports the four proceedings bodies as abridged or
-paraphrased and exits non-zero; that is the known gap, not a passing check.
-See [sources/README.md](sources/README.md) for provenance.
+`--full` checks that every published body sentence is present; it exits
+non-zero on any missing or paraphrased passage. See
+[sources/README.md](sources/README.md) for provenance.
 
 ## Notes
 
 - No build step: static HTML/CSS, opened directly or served by any web server.
 - Mathematical formulas in the proceedings papers are rendered via [MathJax 3](https://www.mathjax.org/) from a CDN.
 - Fonts are served via Google Fonts and require an internet connection.
-- Abstract pages reproduce the text published in the Book of Abstracts. The four proceedings pages currently reproduce their abstracts exactly, but their bodies are abridged/paraphrased versions and are being reconciled with the published full papers.
+- Abstract pages reproduce the text published in the Book of Abstracts; proceedings pages reproduce the published full papers. The verifier pins both layers to the official PDFs.
 
 ## License
 

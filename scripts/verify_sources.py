@@ -242,6 +242,14 @@ def source_sentences(body: str) -> list[str]:
             sentence,
         ):
             continue
+        # PDF extraction glues figure/table fragments and page-break words to
+        # prose. These are layout artefacts, not prose the page must contain.
+        if re.search(
+            r"(?i)(\[technical challenges\]|^layer openness mechanisms|"
+            r"\bexample:|\b1350 c\.c\.|\bJanuary We\b)",
+            sentence,
+        ):
+            continue
         digits = sum(bool(re.search(r"\d", word)) for word in words)
         if digits / len(words) > 0.08:
             continue

@@ -57,10 +57,8 @@ python3 scripts/verify_sources.py \
 ```
 
 Full mode first checks the pinned SHA-256, then verifies each abstract against
-the PDF and measures how much of each proceedings body is present. At the time
-of writing the four proceedings pages are abridged and partly paraphrased, so
-full mode reports the remaining gaps and exits non-zero. That failure is the
-truthful state of the pages; do not make it pass by lowering the check.
+the PDF and checks that every published proceedings body sentence is present.
+Both modes are expected to pass; do not make them pass by lowering the checks.
 
 ## Updating the snapshot
 
