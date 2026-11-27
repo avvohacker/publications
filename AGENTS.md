@@ -25,6 +25,11 @@ source of truth for publication metadata.
 - `css/style.css` — the only stylesheet. All pages link it; there are no
   `<style>` blocks.
 - `README.md` — catalogue tables, structure tree, notes and licence summary.
+- `sources/abstracts.json` — pinned metadata and abstract snapshot for the
+  eight pages, with official PDF URLs, page ranges and SHA-256 values.
+- `sources/README.md` — provenance, page ranges and verification instructions.
+- `scripts/verify_sources.py` — standalone source verifier (stdlib only in
+  metadata/abstract mode; `pypdf` only for `--full`).
 - `LICENSE` — proprietary All Rights Reserved notice with third-party
   carve-outs.
 - `AGENTS.md` — this file.
@@ -111,10 +116,16 @@ consistent with existing pages.
 
 ## Verification
 
-There is currently no build or test command. Verify by inspection and, for
-visual changes, in a browser. If a build is introduced, add its check command
-and document it here.
+There is no build step. The source check is `scripts/verify_sources.py`;
+visual changes still need inspection and, when rendered, a browser check.
 
+- `python3 scripts/verify_sources.py` checks metadata and abstracts against
+  `sources/abstracts.json` (no third-party dependencies, no PDFs needed).
+- Full-text mode checks the official PDFs and the four proceedings bodies:
+  `python3 scripts/verify_sources.py --proceedings … --boa … --full` (requires
+  `pypdf`). It exits non-zero while the proceedings bodies remain abridged or
+  paraphrased; that failure is the current known gap, not a reason to weaken
+  the check.
 - Serve the site locally with `python3 -m http.server 3000` (add
   `--bind 0.0.0.0` when testing from a cloud preview).
 - Check that tags are balanced, every internal link resolves, each page has
@@ -124,7 +135,8 @@ and document it here.
   breadcrumbs must wrap as whole items, not stack words vertically; wide tables
   must scroll inside `.table-wrap`.
 - Compare text, authors, affiliations, pages, identifiers and citations against
-  the source PDF or Book of Abstracts.
+  the source PDF or Book of Abstracts. The verifier covers metadata and
+  abstracts; it does not replace human review of the full paper prose.
 - Do not claim a page was visually checked unless it was actually rendered.
 
 ## Git and publication

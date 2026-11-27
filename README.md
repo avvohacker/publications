@@ -44,18 +44,44 @@ publications/
 ├── boa-merlt.html      # Book of Abstracts 8
 ├── css/
 │   └── style.css       # Shared stylesheet for all pages
+├── sources/
+│   ├── abstracts.json  # Pinned metadata and abstracts + source hashes
+│   └── README.md       # Provenance and page ranges
+├── scripts/
+│   └── verify_sources.py
 ├── LICENSE
 └── README.md
 ```
 
 Each publication page carries its own metadata (venue, pages, identifiers, peer-review status), the abstract or full text, a “How to cite” entry and a link to the related publication, where one exists.
 
+## Verification
+
+Metadata and abstracts are checked against `sources/abstracts.json`, which pins
+the official PDF URLs, page ranges and SHA-256 values:
+
+```sh
+python3 scripts/verify_sources.py
+```
+
+Full-text mode checks the official PDFs and measures how much of each
+proceedings body is present:
+
+```sh
+python3 -m pip install pypdf
+python3 scripts/verify_sources.py --proceedings /path/to/proceedings.pdf --boa /path/to/abstracts.pdf --full
+```
+
+`--full` currently reports the four proceedings bodies as abridged or
+paraphrased and exits non-zero; that is the known gap, not a passing check.
+See [sources/README.md](sources/README.md) for provenance.
+
 ## Notes
 
 - No build step: static HTML/CSS, opened directly or served by any web server.
 - Mathematical formulas in the proceedings papers are rendered via [MathJax 3](https://www.mathjax.org/) from a CDN.
 - Fonts are served via Google Fonts and require an internet connection.
-- Abstract pages reproduce the text published in the Book of Abstracts; proceedings pages reproduce the published full papers.
+- Abstract pages reproduce the text published in the Book of Abstracts. The four proceedings pages currently reproduce their abstracts exactly, but their bodies are abridged/paraphrased versions and are being reconciled with the published full papers.
 
 ## License
 
