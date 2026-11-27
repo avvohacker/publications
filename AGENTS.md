@@ -15,9 +15,9 @@ state, not a permanent constraint. If the catalogue later needs generated
 pages, a build or a small script, document the decision here and keep a single
 source of truth for publication metadata.
 
-- `index.html` — the publications catalogue: eight records in two sections
-  (2026 proceedings, 2025 Book of Abstracts), with masthead, hero, about and
-  footer.
+- `index.html` — the publications catalogue, grouped by year and venue
+  (currently the 2026 proceedings and the 2025 Book of Abstracts), with
+  masthead, hero, about and footer.
 - `alis.html`, `merlt.html`, `rlcf.html`, `kcp.html` — full papers from the
   CIDE 2025 Proceedings.
 - `boa-kcp.html`, `boa-rlcf.html`, `boa-alis.html`, `boa-merlt.html` —
