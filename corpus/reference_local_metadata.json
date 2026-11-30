@@ -10,7 +10,8 @@
     "author_sources": {
       "bai-2022": "arXiv:2212.08073, full author list retrieved 2026-11-30",
       "brown-2020": "arXiv:2005.14165, full author list retrieved 2026-11-30",
-      "casper-2023": "arXiv:2307.15217, full author list retrieved 2026-11-30"
+      "casper-2023": "arXiv:2307.15217, full author list retrieved 2026-11-30",
+      "lee-2024": "PMLR 235:26874-26901 (ICML 2024), full author list retrieved 2026-11-30"
     }
   },
   "alexy-2002": {
@@ -1210,41 +1211,54 @@
     "authors": [
       {
         "family": "Lee",
-        "given": "H."
+        "given": "Harrison"
       },
       {
         "family": "Phatale",
-        "given": "S."
+        "given": "Samrat"
       },
       {
         "family": "Mansoor",
-        "given": "H."
-      },
-      {
-        "family": "Lu",
-        "given": "K."
+        "given": "Hassan"
       },
       {
         "family": "Mesnard",
-        "given": "T."
+        "given": "Thomas"
+      },
+      {
+        "family": "Ferret",
+        "given": "Johan"
+      },
+      {
+        "family": "Lu",
+        "given": "Kellie Ren"
       },
       {
         "family": "Bishop",
-        "given": "C."
+        "given": "Colton"
+      },
+      {
+        "family": "Hall",
+        "given": "Ethan"
       },
       {
         "family": "Carbune",
-        "given": "V."
+        "given": "Victor"
       },
       {
         "family": "Rastogi",
-        "given": "A."
+        "given": "Abhinav"
+      },
+      {
+        "family": "Prakash",
+        "given": "Sushant"
       }
     ],
     "container_title": "Proceedings of the 41st International Conference on Machine Learning (ICML 2024)",
     "year": 2024,
     "issued": "2024",
-    "language": "en"
+    "language": "en",
+    "author_source": "PMLR 235:26874-26901 (ICML 2024) and arXiv:2309.00267v3, author list retrieved 2026-11-30"
   },
   "lehmann-2015": {
     "type": "journal-article",

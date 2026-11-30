@@ -432,6 +432,11 @@ def check_local_reference_metadata(references: dict, local_metadata: dict) -> li
         author_sources = {}
     for key in sorted(truncated - set(author_sources)):
         errors.append(f"{key}: truncated author list is missing from author_sources")
+    for key in sorted(author_sources):
+        if key not in entries:
+            errors.append(f"{key}: author_sources names an unknown local record")
+        elif not entries[key].get("author_source"):
+            errors.append(f"{key}: author_sources entry has no author_source")
 
     for key in sorted(set(entries) & local_keys):
         entry = entries[key]

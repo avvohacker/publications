@@ -1918,35 +1918,47 @@
     "author": [
       {
         "family": "Lee",
-        "given": "H."
+        "given": "Harrison"
       },
       {
         "family": "Phatale",
-        "given": "S."
+        "given": "Samrat"
       },
       {
         "family": "Mansoor",
-        "given": "H."
-      },
-      {
-        "family": "Lu",
-        "given": "K."
+        "given": "Hassan"
       },
       {
         "family": "Mesnard",
-        "given": "T."
+        "given": "Thomas"
+      },
+      {
+        "family": "Ferret",
+        "given": "Johan"
+      },
+      {
+        "family": "Lu",
+        "given": "Kellie Ren"
       },
       {
         "family": "Bishop",
-        "given": "C."
+        "given": "Colton"
+      },
+      {
+        "family": "Hall",
+        "given": "Ethan"
       },
       {
         "family": "Carbune",
-        "given": "V."
+        "given": "Victor"
       },
       {
         "family": "Rastogi",
-        "given": "A."
+        "given": "Abhinav"
+      },
+      {
+        "family": "Prakash",
+        "given": "Sushant"
       }
     ],
     "container-title": "Proceedings of the 41st International Conference on Machine Learning (ICML 2024)",
