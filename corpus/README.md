@@ -11,6 +11,7 @@ bibliography, BibTeX, CSL-JSON and sitemap are generated from it.
 - `formulas.json` — the formula index used by the verifier, one entry per display or inline formula.
 - `references.json` — the consolidated bibliography, one entry per work cited by the four proceedings papers.
 - `reference_metadata.json` — the Crossref snapshot for bibliography entries that carry a DOI.
+- `reference_local_metadata.json` — structured local records for bibliography entries without a DOI.
 
 The four Book of Abstracts texts are stored in the `abstract` field of their
 records; their pages have no separate body file. Full papers also carry their
@@ -108,15 +109,22 @@ stable author-year slug; each value contains:
 
 | Field | Meaning |
 |---|---|
-| `citation` | Citation text without URLs, as printed in the papers (one canonical variant when they differ). |
+| `citation` | Citation text without URLs, as printed in the papers (one canonical variant when they differ), with deliberate editorial corrections where documented. |
+| `published_citation` | Optional; the exact wording in the published reference list when `citation` has been deliberately corrected. |
 | `links` | External links as `{label, url}` objects; DOI, arXiv, source or repository. |
 | `cited_in` | Publication id → reference number in that paper's list. `null` marks an unnumbered supplementary note. |
 
 The verifier requires every numbered reference to be assigned exactly once,
-checks the citation core against the published list, rejects duplicate
-citations and links, and in `--full` mode compares every reference list with the
-official PDF. Do not silently correct a reference in the Markdown to make a
-check pass: keep the published text and report the discrepancy.
+checks the citation core against the published list (using `published_citation`
+when present), rejects duplicate citations and links, and in `--full` mode
+compares every reference list with the official PDF. Do not silently correct a
+reference in the Markdown to make a check pass: keep the published text and
+report the discrepancy.
+
+The one current correction is Kelsen: the printed list gives the English title
+with the 1960 date of the German original, so the editorial citation uses the
+1967 English translation and records the printed wording in `published_citation`.
+No paper page is changed.
 
 Links are kept out of `citation` so the bibliography page can render them as
 links and the verifier can compare prose without URL noise.
@@ -131,9 +139,8 @@ contains the normalized DOI record: type, title, authors, editors, container,
 publisher, date, volume, issue, pages or article number, ISSN/ISBN, language and
 DOI URL, plus the exact Crossref source URL.
 
-Only the DOI subset is present (currently 23 works). `references.bib` and
-`references.csl.json` are generated from this snapshot. Refresh it deliberately
-with:
+Only the DOI subset is present in this file (currently 23 works); the exports
+combine it with the local records below. Refresh it deliberately with:
 
 ```sh
 python3 scripts/fetch_reference_metadata.py
@@ -148,6 +155,20 @@ in `_meta.page_discrepancies` and checked by the verifier. The default verifier
 also checks that every DOI entry has a record, that the DOI and first author
 still match the citation, that the year and title are compatible, and that the
 snapshot declares its Crossref source and retrieval date.
+
+## Local metadata
+
+`reference_local_metadata.json` holds the 55 works without a DOI. It is not a
+second bibliography: the citation still lives in `references.json`. It adds the
+structured fields needed by BibTeX and CSL-JSON (type, title, authors, editors,
+translators, container, publisher, year, volume, issue, pages, edition, version,
+ISSN/ISBN and language), derived from the printed citation and existing links.
+The `_meta` object records the local source, preparation date, scope and count.
+
+The local records are checked against their citations: title, first author,
+year and page range must occur in the bibliography text; a local record may not
+invent a DOI. `references.bib` and `references.csl.json` combine the 23 Crossref
+records and the 55 local records, so both exports cover all 78 works.
 
 ## Official sources
 
@@ -185,10 +206,12 @@ The default verifier checks the corpus, every generated file, the formula index
 (unique display labels, exact inline LaTeX, one generated block per display
 formula, a TeX annotation on every MathML block and the indexed speech
 fallbacks), the bibliography index (one assignment per numbered reference,
-matching citation cores, no duplicate works or links) and the Crossref snapshot
+matching citation cores, no duplicate works or links), the Crossref snapshot
 (every DOI entry covered, DOI/author/year/title still agreeing with the
-citation, source and date declared). The generated exports `references.bib` and
-`references.csl.json` are checked byte-for-byte with every other build output.
+citation, source and date declared) and the local records (all 55 non-DOI
+entries covered, title/author/year/pages agreeing with the citation, no DOI).
+The generated exports `references.bib` and `references.csl.json` are checked
+byte-for-byte with every other build output and must contain all 78 works.
 With the official PDFs
 it also checks the pinned hashes, the published text, each formula's PDF page
 tokens and every reference list:

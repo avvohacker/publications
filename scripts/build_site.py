@@ -20,7 +20,12 @@ import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
-from reference_formats import read_reference_metadata, reference_bibtex, reference_csl
+from reference_formats import (
+    read_reference_metadata,
+    read_reference_local_metadata,
+    reference_bibtex,
+    reference_csl,
+)
 
 try:
     import markdown
@@ -374,8 +379,8 @@ def bibliography_head() -> str:
         '  <meta name="description" content="The works cited in the CIDE 2025 publications of Daniele Allega, consolidated and deduplicated.">',
         "  <title>Bibliography — Daniele Allega</title>",
         f'  <link rel="canonical" href="{BASE_URL}bibliography.html">',
-        '  <link rel="alternate" type="application/x-bibtex" href="references.bib" title="Bibliography BibTeX">',
-        '  <link rel="alternate" type="application/vnd.citationstyles.csl+json" href="references.csl.json" title="Bibliography CSL-JSON">',
+        '  <link rel="alternate" type="application/x-bibtex" href="references.bib" title="Bibliography BibTeX (78 works)">',
+        '  <link rel="alternate" type="application/vnd.citationstyles.csl+json" href="references.csl.json" title="Bibliography CSL-JSON (78 works)">',
         '  <link rel="alternate" type="application/json" href="corpus/references.json" title="Bibliography corpus (JSON)">',
         '  <link rel="stylesheet" href="css/style.css">',
     ]
@@ -818,14 +823,15 @@ def build() -> dict[str, str]:
     records = read_corpus()
     references = read_references()
     metadata = read_reference_metadata()
+    local_metadata = read_reference_local_metadata()
     by_id = {r["id"]: r for r in records}
     output = {f"{r['id']}.html": page(r, by_id) for r in records}
     output["index.html"] = index(records, references)
     output["bibliography.html"] = bibliography(records, references)
     output["publications.bib"] = bibtex(records)
     output["publications.csl.json"] = csl(records)
-    output["references.bib"] = reference_bibtex(references, metadata)
-    output["references.csl.json"] = reference_csl(references, metadata)
+    output["references.bib"] = reference_bibtex(references, metadata, local_metadata)
+    output["references.csl.json"] = reference_csl(references, metadata, local_metadata)
     output["sitemap.xml"] = sitemap(records)
     return output
 

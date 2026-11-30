@@ -27,15 +27,17 @@ JavaScript.
   each paper.
 - `corpus/reference_metadata.json` — the committed Crossref snapshot for the
   bibliography entries that carry a DOI, with source and retrieval date.
+- `corpus/reference_local_metadata.json` — structured local records for the
+  bibliography entries without a DOI, derived from their citations.
 - `templates/page.html`, `templates/index.html`, `templates/bibliography.html`
   — shared page shells.
 - `scripts/build_site.py` — corpus → HTML/BibTeX/CSL/sitemap generator.
 - `scripts/fetch_reference_metadata.py` — deliberate Crossref snapshot refresh;
   never run during the build.
 - `scripts/reference_formats.py` — reference BibTeX and CSL-JSON generation from
-  the snapshot.
+  the Crossref and local metadata snapshots.
 - `scripts/verify_sources.py` — generated-output and corpus verifier, with an
-  optional PDF mode (default also checks the Crossref snapshot).
+  optional PDF mode (default also checks both metadata snapshots).
 - `index.html`, `bibliography.html`, `alis.html`, `merlt.html`, `rlcf.html`,
   `kcp.html`, `boa-kcp.html`, `boa-rlcf.html`, `boa-alis.html`, `boa-merlt.html`
   — generated pages; do not edit by hand.
@@ -75,7 +77,12 @@ JavaScript.
   number in `cited_in` must match that list exactly.
 - Never silently correct a published reference-list error. Keep the printed
   list as published, and report the discrepancy to the author before deciding
-  whether to add a note or an erratum.
+  whether to add a note or an erratum. If a correction is explicitly approved,
+  keep the printed wording in `published_citation` and use the corrected text
+  in `citation`; the verifier matches the paper against `published_citation`.
+- `references.bib` and `references.csl.json` cover all 78 works. DOI records
+  come from the Crossref snapshot; the other records come from the local
+  metadata file. Neither export may contain a work without a structured record.
 
 ## Page structure
 
@@ -153,7 +160,9 @@ consistent with existing pages.
    with the regenerated `references.bib` and `references.csl.json`; never fetch
    Crossref during the build. Exports use the page range printed in the
    citation; Crossref page disagreements are recorded in
-   `_meta.page_discrepancies` and checked by the verifier.
+   `_meta.page_discrepancies` and checked by the verifier. For a work without a
+   DOI, add or update its structured entry in
+   `corpus/reference_local_metadata.json` in the same change.
 6. For abstract records, put the published citation markup in
    `html.citation` and the related-publication citation in
    `html.related_citation`. For full papers, keep the metadata line and
@@ -189,8 +198,11 @@ browser check.
 - The default verifier also checks `corpus/reference_metadata.json`: every DOI
   entry has a Crossref record, the DOI and first author still match the
   citation, the year and title are compatible, and the snapshot declares its
-  source and ISO retrieval date. `references.bib` and `references.csl.json`
-  are generated files and must match the build byte-for-byte.
+  source and ISO retrieval date. It checks
+  `corpus/reference_local_metadata.json` covers every non-DOI entry, with title,
+  first author, year and pages agreeing with the citation and no invented DOI.
+  `references.bib` and `references.csl.json` are generated files, must match
+  the build byte-for-byte, and must contain all 78 works.
 - Full-text mode checks the official PDFs and the four proceedings bodies:
   `python3 scripts/verify_sources.py --proceedings … --boa … --full` (requires
   `pypdf`). It must pass; it exits non-zero on any published body sentence that

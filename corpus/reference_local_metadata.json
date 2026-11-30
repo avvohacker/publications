@@ -1,0 +1,875 @@
+{
+  "_meta": {
+    "schema": 1,
+    "source": "corpus/references.json",
+    "kind": "local editorial metadata",
+    "prepared": "2026-11-30",
+    "scope": "Bibliography entries without a DOI link",
+    "count": 55,
+    "note": "Structured from the printed citation strings; no Crossref record, abstract or full text is stored."
+  },
+  "alexy-2002": {
+    "type": "book",
+    "title": "A theory of constitutional rights",
+    "authors": [
+      {"family": "Alexy", "given": "R."}
+    ],
+    "year": 2002,
+    "issued": "2002",
+    "publisher": "Oxford University Press",
+    "language": "en"
+  },
+  "allega-2025": {
+    "type": "book-chapter",
+    "title": "The artificial legal intelligence society as an open, multi-sided platform for law-as-computation",
+    "authors": [
+      {"family": "Allega", "given": "D."}
+    ],
+    "editors": [
+      {"family": "Panait", "given": "M."},
+      {"family": "Rădulescu", "given": "I."},
+      {"family": "Tudorică", "given": "B."},
+      {"family": "Popescu", "given": "C."},
+      {"family": "Voica", "given": "M. Cătălin"}
+    ],
+    "container_title": "Creativity and Innovation in Digital Economy: Book of Abstracts",
+    "year": 2025,
+    "issued": "2025",
+    "pages": "136-138",
+    "publisher": "Petroleum-Gas University of Ploiești Publishing House",
+    "issn": ["2971-9798"],
+    "language": "en"
+  },
+  "allega-puzio-2025a": {
+    "type": "book-chapter",
+    "title": "The knowledge commoditization paradox: Theoretical and practical challenges of AI-driven value extraction in information-intensive organizations",
+    "authors": [
+      {"family": "Allega", "given": "D."},
+      {"family": "Puzio", "given": "G."}
+    ],
+    "editors": [
+      {"family": "Panait", "given": "M."},
+      {"family": "Rădulescu", "given": "I."},
+      {"family": "Tudorică", "given": "B."},
+      {"family": "Popescu", "given": "C."},
+      {"family": "Voica", "given": "M. Cătălin"}
+    ],
+    "container_title": "Creativity and Innovation in Digital Economy: Book of Abstracts",
+    "year": 2025,
+    "issued": "2025",
+    "pages": "66-68",
+    "publisher": "Petroleum-Gas University of Ploiești Publishing House",
+    "issn": ["2971-9798"],
+    "language": "en"
+  },
+  "allega-puzio-2025b": {
+    "type": "book-chapter",
+    "title": "MERL-T: A multi-expert architecture for trustworthy artificial legal intelligence",
+    "authors": [
+      {"family": "Allega", "given": "D."},
+      {"family": "Puzio", "given": "G."}
+    ],
+    "editors": [
+      {"family": "Panait", "given": "M."},
+      {"family": "Rădulescu", "given": "I."},
+      {"family": "Tudorică", "given": "B."},
+      {"family": "Popescu", "given": "C."},
+      {"family": "Voica", "given": "M. Cătălin"}
+    ],
+    "container_title": "Creativity and Innovation in Digital Economy: Book of Abstracts",
+    "year": 2025,
+    "issued": "2025",
+    "pages": "170-171",
+    "publisher": "Petroleum-Gas University of Ploiești Publishing House",
+    "issn": ["2971-9798"],
+    "language": "en"
+  },
+  "allega-puzio-2025c": {
+    "type": "book-chapter",
+    "title": "Reinforcement learning from community feedback (RLCF): A novel framework for artificial intelligence in social science domains",
+    "authors": [
+      {"family": "Allega", "given": "D."},
+      {"family": "Puzio", "given": "G."}
+    ],
+    "editors": [
+      {"family": "Panait", "given": "M."},
+      {"family": "Rădulescu", "given": "I."},
+      {"family": "Tudorică", "given": "B."},
+      {"family": "Popescu", "given": "C."},
+      {"family": "Voica", "given": "M. Cătălin"}
+    ],
+    "container_title": "Creativity and Innovation in Digital Economy: Book of Abstracts",
+    "year": 2025,
+    "issued": "2025",
+    "pages": "92-94",
+    "publisher": "Petroleum-Gas University of Ploiești Publishing House",
+    "issn": ["2971-9798"],
+    "language": "en"
+  },
+  "anthropic-2024": {
+    "type": "report",
+    "title": "Claude 3 model card",
+    "authors": [
+      {"name": "Anthropic"}
+    ],
+    "year": 2024,
+    "issued": "2024",
+    "publisher": "Anthropic",
+    "genre": "Technical report",
+    "language": "en"
+  },
+  "ashley-2017": {
+    "type": "book",
+    "title": "Artificial intelligence and legal analytics",
+    "authors": [
+      {"family": "Ashley", "given": "K. D."}
+    ],
+    "year": 2017,
+    "issued": "2017",
+    "publisher": "Cambridge University Press",
+    "language": "en"
+  },
+  "bai-2022": {
+    "type": "posted-content",
+    "title": "Constitutional AI: Harmlessness from AI feedback",
+    "authors": [
+      {"family": "Bai", "given": "Y."},
+      {"family": "Kadavath", "given": "S."},
+      {"family": "Kundu", "given": "S."},
+      {"family": "Askell", "given": "A."},
+      {"family": "Kernion", "given": "J."},
+      {"family": "Jones", "given": "A."},
+      {"family": "Chen", "given": "A."},
+      {"family": "Goldie", "given": "A."},
+      {"family": "Mirhoseini", "given": "A."},
+      {"family": "McKinnon", "given": "C."}
+    ],
+    "container_title": "arXiv",
+    "year": 2022,
+    "issued": "2022",
+    "genre": "preprint",
+    "language": "en"
+  },
+  "bakker-2022": {
+    "type": "proceedings-article",
+    "title": "Fine-tuning language models to find agreement among humans with diverse preferences",
+    "authors": [
+      {"family": "Bakker", "given": "M."},
+      {"family": "Chadwick", "given": "M."},
+      {"family": "Sheahan", "given": "H."},
+      {"family": "Tessler", "given": "M."},
+      {"family": "Campbell-Gillingham", "given": "L."},
+      {"family": "Balaguer", "given": "J."},
+      {"family": "McAleese", "given": "N."},
+      {"family": "Glaese", "given": "A."},
+      {"family": "Aslanides", "given": "J."},
+      {"family": "Botvinick", "given": "M."},
+      {"family": "Summerfield", "given": "C."}
+    ],
+    "container_title": "Advances in Neural Information Processing Systems 35",
+    "year": 2022,
+    "issued": "2022",
+    "language": "en"
+  },
+  "bench-capon-2003": {
+    "type": "journal-article",
+    "title": "A model of legal reasoning with cases",
+    "authors": [
+      {"family": "Bench-Capon", "given": "T."},
+      {"family": "Sartor", "given": "G."}
+    ],
+    "container_title": "Artificial Intelligence",
+    "year": 2003,
+    "issued": "2003",
+    "volume": "150",
+    "issue": "1-2",
+    "pages": "97-143",
+    "language": "en"
+  },
+  "benkler-2006": {
+    "type": "book",
+    "title": "The wealth of networks: How social production transforms markets and freedom",
+    "authors": [
+      {"family": "Benkler", "given": "Y."}
+    ],
+    "year": 2006,
+    "issued": "2006",
+    "publisher": "Yale University Press",
+    "language": "en"
+  },
+  "bordes-2013": {
+    "type": "proceedings-article",
+    "title": "Translating embeddings for modeling multi-relational data",
+    "authors": [
+      {"family": "Bordes", "given": "A."},
+      {"family": "Usunier", "given": "N."},
+      {"family": "Garcia-Duran", "given": "A."},
+      {"family": "Weston", "given": "J."},
+      {"family": "Yakhnenko", "given": "O."}
+    ],
+    "container_title": "Advances in Neural Information Processing Systems 26",
+    "year": 2013,
+    "issued": "2013",
+    "pages": "2787-2795",
+    "language": "en"
+  },
+  "brown-2020": {
+    "type": "proceedings-article",
+    "title": "Language models are few-shot learners",
+    "authors": [
+      {"family": "Brown", "given": "T."},
+      {"family": "Mann", "given": "B."},
+      {"family": "Ryder", "given": "N."},
+      {"family": "Subbiah", "given": "M."},
+      {"family": "Kaplan", "given": "J."},
+      {"family": "Dhariwal", "given": "P."},
+      {"family": "Neelakantan", "given": "A."},
+      {"family": "Shyam", "given": "P."},
+      {"family": "Sastry", "given": "G."},
+      {"family": "Askell", "given": "A."},
+      {"family": "Agarwal", "given": "S."},
+      {"family": "Herbert-Voss", "given": "A."},
+      {"family": "Krueger", "given": "G."},
+      {"family": "Henighan", "given": "T."},
+      {"family": "Child", "given": "R."},
+      {"family": "Ramesh", "given": "A."},
+      {"family": "Ziegler", "given": "D. M."},
+      {"family": "Wu", "given": "J."},
+      {"family": "Winter", "given": "C."},
+      {"family": "Amodei", "given": "D."}
+    ],
+    "container_title": "Advances in Neural Information Processing Systems 33",
+    "year": 2020,
+    "issued": "2020",
+    "pages": "1877-1901",
+    "language": "en"
+  },
+  "casper-2023": {
+    "type": "posted-content",
+    "title": "Open problems and fundamental limitations of reinforcement learning from human feedback",
+    "authors": [
+      {"family": "Casper", "given": "S."},
+      {"family": "Davies", "given": "X."},
+      {"family": "Shi", "given": "C."},
+      {"family": "Gilbert", "given": "T. K."},
+      {"family": "Scheurer", "given": "J."},
+      {"family": "Rando", "given": "J."},
+      {"family": "Freedman", "given": "R."},
+      {"family": "Korbak", "given": "T."},
+      {"family": "Lindner", "given": "D."},
+      {"family": "Freire", "given": "P."},
+      {"family": "Wang", "given": "T."},
+      {"family": "Marks", "given": "S."},
+      {"family": "Segerie", "given": "C.-R."},
+      {"family": "Carroll", "given": "M."},
+      {"family": "Peng", "given": "A."},
+      {"family": "Christoffersen", "given": "P."},
+      {"family": "Damani", "given": "M."},
+      {"family": "Slocum", "given": "S."},
+      {"family": "Anwar", "given": "U."},
+      {"family": "Hadfield-Menell", "given": "D."}
+    ],
+    "container_title": "arXiv",
+    "year": 2023,
+    "issued": "2023",
+    "genre": "preprint",
+    "language": "en"
+  },
+  "castells-2015": {
+    "type": "book",
+    "title": "Networks of outrage and hope: Social movements in the Internet age",
+    "authors": [
+      {"family": "Castells", "given": "M."}
+    ],
+    "year": 2015,
+    "issued": "2015",
+    "edition": "2",
+    "publisher": "Polity Press",
+    "language": "en"
+  },
+  "chakraborty-2024": {
+    "type": "proceedings-article",
+    "title": "MaxMin-RLHF: Alignment with diverse human preferences",
+    "authors": [
+      {"family": "Chakraborty", "given": "S."},
+      {"family": "Qiu", "given": "J."},
+      {"family": "Yuan", "given": "H."},
+      {"family": "Koppel", "given": "A."},
+      {"family": "Huang", "given": "F."},
+      {"family": "Manocha", "given": "D."},
+      {"family": "Bedi", "given": "A. S."},
+      {"family": "Wang", "given": "M."}
+    ],
+    "container_title": "Proceedings of the 41st International Conference on Machine Learning (ICML 2024)",
+    "year": 2024,
+    "issued": "2024",
+    "language": "en"
+  },
+  "chalkidis-2020": {
+    "type": "proceedings-article",
+    "title": "LEGAL-BERT: The muppets straight out of law school",
+    "authors": [
+      {"family": "Chalkidis", "given": "I."},
+      {"family": "Fergadiotis", "given": "M."},
+      {"family": "Malakasiotis", "given": "P."},
+      {"family": "Aletras", "given": "N."},
+      {"family": "Androutsopoulos", "given": "I."}
+    ],
+    "container_title": "Findings of the Association for Computational Linguistics: EMNLP 2020",
+    "year": 2020,
+    "issued": "2020",
+    "pages": "2898-2904",
+    "language": "en"
+  },
+  "christiano-2017": {
+    "type": "proceedings-article",
+    "title": "Deep reinforcement learning from human preferences",
+    "authors": [
+      {"family": "Christiano", "given": "P."},
+      {"family": "Leike", "given": "J."},
+      {"family": "Brown", "given": "T."},
+      {"family": "Martic", "given": "M."},
+      {"family": "Legg", "given": "S."},
+      {"family": "Amodei", "given": "D."}
+    ],
+    "container_title": "Advances in Neural Information Processing Systems 30 (NIPS 2017)",
+    "year": 2017,
+    "issued": "2017",
+    "pages": "4299-4307",
+    "language": "en"
+  },
+  "durand-2020": {
+    "type": "book",
+    "title": "Techno-féodalisme: Critique de l'économie numérique",
+    "authors": [
+      {"family": "Durand", "given": "C."}
+    ],
+    "year": 2020,
+    "issued": "2020",
+    "publisher": "Zones",
+    "language": "fr"
+  },
+  "dworkin-1977": {
+    "type": "book-chapter",
+    "title": "The model of rules",
+    "authors": [
+      {"family": "Dworkin", "given": "R."}
+    ],
+    "container_title": "Taking rights seriously",
+    "year": 1977,
+    "issued": "1977",
+    "pages": "14-45",
+    "publisher": "Harvard University Press",
+    "language": "en"
+  },
+  "dworkin-1986": {
+    "type": "book",
+    "title": "Law's empire",
+    "authors": [
+      {"family": "Dworkin", "given": "R."}
+    ],
+    "year": 1986,
+    "issued": "1986",
+    "publisher": "Harvard University Press",
+    "language": "en"
+  },
+  "eu-hleg-2019": {
+    "type": "report",
+    "title": "Ethics guidelines for trustworthy AI",
+    "authors": [
+      {"name": "EU’s High-Level Expert Group on Artificial Intelligence"}
+    ],
+    "year": 2019,
+    "issued": "2019",
+    "publisher": "European Commission",
+    "language": "en"
+  },
+  "flood-2019": {
+    "type": "book-chapter",
+    "title": "Legal professionals of the future: Their ethos, role and skills",
+    "authors": [
+      {"family": "Flood", "given": "J. A."}
+    ],
+    "editors": [
+      {"family": "DeStefano", "given": "M."},
+      {"family": "Dobrauz-Saldapenna", "given": "G."}
+    ],
+    "container_title": "New suits: Appetite for disruption in the legal world",
+    "year": 2019,
+    "issued": "2019",
+    "publisher": "Stämpfli Verlag",
+    "language": "en"
+  },
+  "floridi-2011": {
+    "type": "book",
+    "title": "The philosophy of information",
+    "authors": [
+      {"family": "Floridi", "given": "L."}
+    ],
+    "year": 2011,
+    "issued": "2011",
+    "publisher": "Oxford University Press",
+    "language": "en"
+  },
+  "hamilton-2017": {
+    "type": "proceedings-article",
+    "title": "Inductive representation learning on large graphs",
+    "authors": [
+      {"family": "Hamilton", "given": "W. L."},
+      {"family": "Ying", "given": "R."},
+      {"family": "Leskovec", "given": "J."}
+    ],
+    "container_title": "Advances in Neural Information Processing Systems 30",
+    "year": 2017,
+    "issued": "2017",
+    "pages": "1024-1034",
+    "language": "en"
+  },
+  "hart-1961": {
+    "type": "book",
+    "title": "The concept of law",
+    "authors": [
+      {"family": "Hart", "given": "H. L. A."}
+    ],
+    "year": 1961,
+    "issued": "1961",
+    "publisher": "Oxford University Press",
+    "language": "en"
+  },
+  "holmes-1897": {
+    "type": "journal-article",
+    "title": "The path of the law",
+    "authors": [
+      {"family": "Holmes", "given": "O. W."}
+    ],
+    "container_title": "Harvard Law Review",
+    "year": 1897,
+    "issued": "1897",
+    "volume": "10",
+    "issue": "8",
+    "pages": "457-478",
+    "language": "en"
+  },
+  "jacobs-1991": {
+    "type": "journal-article",
+    "title": "Adaptive mixtures of local experts",
+    "authors": [
+      {"family": "Jacobs", "given": "R. A."},
+      {"family": "Jordan", "given": "M. I."},
+      {"family": "Nowlan", "given": "S. J."},
+      {"family": "Hinton", "given": "G. E."}
+    ],
+    "container_title": "Neural Computation",
+    "year": 1991,
+    "issued": "1991",
+    "volume": "3",
+    "issue": "1",
+    "pages": "79-87",
+    "language": "en"
+  },
+  "katz-1985": {
+    "type": "journal-article",
+    "title": "Network externalities, competition, and compatibility",
+    "authors": [
+      {"family": "Katz", "given": "M. L."},
+      {"family": "Shapiro", "given": "C."}
+    ],
+    "container_title": "American Economic Review",
+    "year": 1985,
+    "issued": "1985",
+    "volume": "75",
+    "issue": "3",
+    "pages": "424-440",
+    "language": "en"
+  },
+  "kelsen-1960": {
+    "type": "book",
+    "title": "Pure theory of law",
+    "authors": [
+      {"family": "Kelsen", "given": "H."}
+    ],
+    "translators": [
+      {"family": "Knight", "given": "M."}
+    ],
+    "year": 1967,
+    "issued": "1967",
+    "publisher": "University of California Press",
+    "language": "en"
+  },
+  "kipf-2017": {
+    "type": "proceedings-article",
+    "title": "Semi-supervised classification with graph convolutional networks",
+    "authors": [
+      {"family": "Kipf", "given": "T. N."},
+      {"family": "Welling", "given": "M."}
+    ],
+    "container_title": "5th International Conference on Learning Representations",
+    "year": 2017,
+    "issued": "2017",
+    "language": "en"
+  },
+  "lee-2024": {
+    "type": "proceedings-article",
+    "title": "RLAIF: Scaling reinforcement learning from human feedback with AI feedback",
+    "authors": [
+      {"family": "Lee", "given": "H."},
+      {"family": "Phatale", "given": "S."},
+      {"family": "Mansoor", "given": "H."},
+      {"family": "Lu", "given": "K."},
+      {"family": "Mesnard", "given": "T."},
+      {"family": "Bishop", "given": "C."},
+      {"family": "Carbune", "given": "V."},
+      {"family": "Rastogi", "given": "A."}
+    ],
+    "container_title": "Proceedings of the 41st International Conference on Machine Learning (ICML 2024)",
+    "year": 2024,
+    "issued": "2024",
+    "language": "en"
+  },
+  "lehmann-2015": {
+    "type": "journal-article",
+    "title": "DBpedia – A large-scale, multilingual knowledge base extracted from Wikipedia",
+    "authors": [
+      {"family": "Lehmann", "given": "J."},
+      {"family": "Isele", "given": "R."},
+      {"family": "Jakob", "given": "M."},
+      {"family": "Jentzsch", "given": "A."},
+      {"family": "Kontokostas", "given": "D."},
+      {"family": "Mendes", "given": "P. N."},
+      {"family": "Hellmann", "given": "S."},
+      {"family": "Morsey", "given": "M."},
+      {"family": "van Kleef", "given": "P."},
+      {"family": "Auer", "given": "S."},
+      {"family": "Bizer", "given": "C."}
+    ],
+    "container_title": "Semantic Web Journal",
+    "year": 2015,
+    "issued": "2015",
+    "volume": "6",
+    "issue": "2",
+    "pages": "167-195",
+    "language": "en"
+  },
+  "lewis-2020": {
+    "type": "proceedings-article",
+    "title": "Retrieval-augmented generation for knowledge-intensive NLP tasks",
+    "authors": [
+      {"family": "Lewis", "given": "P."},
+      {"family": "Perez", "given": "E."},
+      {"family": "Piktus", "given": "A."},
+      {"family": "Petroni", "given": "F."},
+      {"family": "Karpukhin", "given": "V."},
+      {"family": "Goyal", "given": "N."},
+      {"family": "Küttler", "given": "H."},
+      {"family": "Lewis", "given": "M."},
+      {"family": "Yih", "given": "W."},
+      {"family": "Rocktäschel", "given": "T."},
+      {"family": "Riedel", "given": "S."},
+      {"family": "Kiela", "given": "D."}
+    ],
+    "container_title": "Advances in Neural Information Processing Systems 33",
+    "year": 2020,
+    "issued": "2020",
+    "pages": "9459-9474",
+    "language": "en"
+  },
+  "luhmann-1993": {
+    "type": "book",
+    "title": "Das Recht der Gesellschaft",
+    "authors": [
+      {"family": "Luhmann", "given": "N."}
+    ],
+    "year": 1993,
+    "issued": "1993",
+    "publisher": "Suhrkamp",
+    "language": "de"
+  },
+  "mikolov-2013": {
+    "type": "proceedings-article",
+    "title": "Distributed representations of words and phrases and their compositionality",
+    "authors": [
+      {"family": "Mikolov", "given": "T."},
+      {"family": "Sutskever", "given": "I."},
+      {"family": "Chen", "given": "K."},
+      {"family": "Corrado", "given": "G. S."},
+      {"family": "Dean", "given": "J."}
+    ],
+    "container_title": "Advances in Neural Information Processing Systems 26",
+    "year": 2013,
+    "issued": "2013",
+    "pages": "3111-3119",
+    "language": "en"
+  },
+  "nonaka-1995": {
+    "type": "book",
+    "title": "The knowledge-creating company: How Japanese companies create the dynamics of innovation",
+    "authors": [
+      {"family": "Nonaka", "given": "I."},
+      {"family": "Takeuchi", "given": "H."}
+    ],
+    "year": 1995,
+    "issued": "1995",
+    "publisher": "Oxford University Press",
+    "language": "en"
+  },
+  "parker-2016": {
+    "type": "book",
+    "title": "Platform revolution: How networked markets are transforming the economy — and how to make them work for you",
+    "authors": [
+      {"family": "Parker", "given": "G. G."},
+      {"family": "Van Alstyne", "given": "M. W."},
+      {"family": "Choudary", "given": "S. P."}
+    ],
+    "year": 2016,
+    "issued": "2016",
+    "publisher": "W. W. Norton & Company",
+    "language": "en"
+  },
+  "polanyi-1966": {
+    "type": "book",
+    "title": "The tacit dimension",
+    "authors": [
+      {"family": "Polanyi", "given": "M."}
+    ],
+    "year": 1966,
+    "issued": "1966",
+    "publisher": "Doubleday",
+    "language": "en"
+  },
+  "puzio-rizzo-2026": {
+    "type": "software",
+    "title": "RLCF",
+    "authors": [
+      {"family": "Puzio", "given": "G."},
+      {"family": "Rizzo", "given": "G."}
+    ],
+    "year": 2026,
+    "issued": "2026",
+    "version": "0.1 alpha",
+    "publisher": "GitHub",
+    "language": "en"
+  },
+  "remus-2017": {
+    "type": "journal-article",
+    "title": "Can robots be lawyers? Computers, lawyers, and the practice of law",
+    "authors": [
+      {"family": "Remus", "given": "D."},
+      {"family": "Levy", "given": "F."}
+    ],
+    "container_title": "Georgetown Journal of Legal Ethics",
+    "year": 2017,
+    "issued": "2017",
+    "volume": "30",
+    "issue": "3",
+    "pages": "501-558",
+    "language": "en"
+  },
+  "shapiro-1999": {
+    "type": "book",
+    "title": "Information rules: A strategic guide to the network economy",
+    "authors": [
+      {"family": "Shapiro", "given": "C."},
+      {"family": "Varian", "given": "H. R."}
+    ],
+    "year": 1999,
+    "issued": "1999",
+    "publisher": "Harvard Business School Press",
+    "language": "en"
+  },
+  "shazeer-2017": {
+    "type": "proceedings-article",
+    "title": "Outrageously large neural networks: The sparsely-gated mixture-of-experts layer",
+    "authors": [
+      {"family": "Shazeer", "given": "N."},
+      {"family": "Mirhoseini", "given": "A."},
+      {"family": "Maziarz", "given": "K."},
+      {"family": "Davis", "given": "A."},
+      {"family": "Le", "given": "Q."},
+      {"family": "Hinton", "given": "G."},
+      {"family": "Dean", "given": "J."}
+    ],
+    "container_title": "5th International Conference on Learning Representations",
+    "year": 2017,
+    "issued": "2017",
+    "language": "en"
+  },
+  "sorensen-2024": {
+    "type": "proceedings-article",
+    "title": "A roadmap to pluralistic alignment",
+    "authors": [
+      {"family": "Sorensen", "given": "T."},
+      {"family": "Moore", "given": "J."},
+      {"family": "Fisher", "given": "J."},
+      {"family": "Gordon", "given": "M."},
+      {"family": "Mireshghallah", "given": "N."},
+      {"family": "Rytting", "given": "C. M."},
+      {"family": "Ye", "given": "A."},
+      {"family": "Jiang", "given": "L."},
+      {"family": "Lu", "given": "X."},
+      {"family": "Dziri", "given": "N."},
+      {"family": "Althoff", "given": "T."},
+      {"family": "Choi", "given": "Y."}
+    ],
+    "container_title": "Proceedings of the 41st International Conference on Machine Learning (ICML 2024)",
+    "year": 2024,
+    "issued": "2024",
+    "language": "en"
+  },
+  "srnicek-2017": {
+    "type": "book",
+    "title": "Platform capitalism",
+    "authors": [
+      {"family": "Srnicek", "given": "N."}
+    ],
+    "year": 2017,
+    "issued": "2017",
+    "publisher": "Polity Press",
+    "language": "en"
+  },
+  "stiennon-2020": {
+    "type": "proceedings-article",
+    "title": "Learning to summarize from human feedback",
+    "authors": [
+      {"family": "Stiennon", "given": "N."},
+      {"family": "Ouyang", "given": "L."},
+      {"family": "Wu", "given": "J."},
+      {"family": "Ziegler", "given": "D. M."},
+      {"family": "Lowe", "given": "R."},
+      {"family": "Voss", "given": "C."},
+      {"family": "Radford", "given": "A."},
+      {"family": "Amodei", "given": "D."},
+      {"family": "Christiano", "given": "P."}
+    ],
+    "container_title": "Advances in Neural Information Processing Systems 33 (NeurIPS 2020)",
+    "year": 2020,
+    "issued": "2020",
+    "pages": "3008-3021",
+    "language": "en"
+  },
+  "sundararajan-2016": {
+    "type": "book",
+    "title": "The sharing economy: The end of employment and the rise of crowd-based capitalism",
+    "authors": [
+      {"family": "Sundararajan", "given": "A."}
+    ],
+    "year": 2016,
+    "issued": "2016",
+    "publisher": "MIT Press",
+    "language": "en"
+  },
+  "surden-2014": {
+    "type": "journal-article",
+    "title": "Machine learning and law",
+    "authors": [
+      {"family": "Surden", "given": "H."}
+    ],
+    "container_title": "Washington Law Review",
+    "year": 2014,
+    "issued": "2014",
+    "volume": "89",
+    "issue": "1",
+    "pages": "87-115",
+    "language": "en"
+  },
+  "susskind-2015": {
+    "type": "book",
+    "title": "The future of the professions: How technology will transform the work of human experts",
+    "authors": [
+      {"family": "Susskind", "given": "R."},
+      {"family": "Susskind", "given": "D."}
+    ],
+    "year": 2015,
+    "issued": "2015",
+    "publisher": "Oxford University Press",
+    "language": "en"
+  },
+  "susskind-2017": {
+    "type": "book",
+    "title": "Tomorrow's lawyers: An introduction to your future",
+    "authors": [
+      {"family": "Susskind", "given": "R."}
+    ],
+    "year": 2017,
+    "issued": "2017",
+    "edition": "2",
+    "publisher": "Oxford University Press",
+    "language": "en"
+  },
+  "varoufakis-2023": {
+    "type": "book",
+    "title": "Technofeudalism: What killed capitalism",
+    "authors": [
+      {"family": "Varoufakis", "given": "Y."}
+    ],
+    "year": 2023,
+    "issued": "2023",
+    "publisher": "Bodley Head",
+    "language": "en"
+  },
+  "vaswani-2017": {
+    "type": "proceedings-article",
+    "title": "Attention is all you need",
+    "authors": [
+      {"family": "Vaswani", "given": "A."},
+      {"family": "Shazeer", "given": "N."},
+      {"family": "Parmar", "given": "N."},
+      {"family": "Uszkoreit", "given": "J."},
+      {"family": "Jones", "given": "L."},
+      {"family": "Gomez", "given": "A. N."},
+      {"family": "Kaiser", "given": "Ł."},
+      {"family": "Polosukhin", "given": "I."}
+    ],
+    "container_title": "Advances in Neural Information Processing Systems 30",
+    "year": 2017,
+    "issued": "2017",
+    "pages": "5998-6008",
+    "language": "en"
+  },
+  "wang-2024": {
+    "type": "proceedings-article",
+    "title": "Interpretable preferences via multi-objective reward modeling and mixture-of-experts",
+    "authors": [
+      {"family": "Wang", "given": "H."},
+      {"family": "Xiong", "given": "W."},
+      {"family": "Xie", "given": "T."},
+      {"family": "Zhao", "given": "H."},
+      {"family": "Zhang", "given": "T."}
+    ],
+    "container_title": "Proceedings of the Conference on Empirical Methods in Natural Language Processing (EMNLP 2024)",
+    "year": 2024,
+    "issued": "2024",
+    "language": "en"
+  },
+  "yu-2024": {
+    "type": "proceedings-article",
+    "title": "RLHF-V: Towards trustworthy MLLMs via behavior alignment from fine-grained correctional human feedback",
+    "authors": [
+      {"family": "Yu", "given": "T."},
+      {"family": "Yao", "given": "Y."},
+      {"family": "Zhang", "given": "H."},
+      {"family": "He", "given": "T."},
+      {"family": "Han", "given": "Y."},
+      {"family": "Cui", "given": "G."},
+      {"family": "Hu", "given": "J."},
+      {"family": "Liu", "given": "Z."},
+      {"family": "Zheng", "given": "H.-T."},
+      {"family": "Sun", "given": "M."},
+      {"family": "Chua", "given": "T. S."}
+    ],
+    "container_title": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2024)",
+    "year": 2024,
+    "issued": "2024",
+    "language": "en"
+  },
+  "zuboff-2019": {
+    "type": "book",
+    "title": "The age of surveillance capitalism: The fight for a human future at the new frontier of power",
+    "authors": [
+      {"family": "Zuboff", "given": "S."}
+    ],
+    "year": 2019,
+    "issued": "2019",
+    "publisher": "PublicAffairs",
+    "language": "en"
+  }
+}

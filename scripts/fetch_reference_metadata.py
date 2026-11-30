@@ -64,8 +64,12 @@ def doi_from_entry(entry: dict) -> str | None:
 
 
 def citation_page_range(citation: str) -> str:
-    matches = re.findall(r"(\d{1,5})\s*[\u2013-]\s*(\d{1,5})", citation)
-    for start, end in reversed(matches):
+    matches = re.finditer(r"(\d{1,5})\s*[\u2013-]\s*(\d{1,5})", citation)
+    for match in reversed(list(matches)):
+        prefix = citation[max(0, match.start() - 24):match.start()].casefold()
+        if "issn" in prefix or "isbn" in prefix:
+            continue
+        start, end = match.groups()
         if int(start) >= 10 and int(end) > int(start):
             return f"{start}-{end}"
     return ""

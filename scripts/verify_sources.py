@@ -235,6 +235,11 @@ def check_references(records: list[dict], references: dict) -> list[str]:
             continue
         if "http" in citation:
             errors.append(f"{key}: citation must keep URLs out of the citation text")
+        source_citation = entry.get("published_citation", citation)
+        if not isinstance(source_citation, str) or not source_citation.strip():
+            errors.append(f"{key}: published_citation must be a non-empty string")
+        elif "http" in source_citation:
+            errors.append(f"{key}: published_citation must keep URLs out of the text")
         normalized = reference_norm(citation)
         if normalized in citations:
             errors.append(f"{key}: duplicate of {citations[normalized]}")
@@ -283,9 +288,10 @@ def check_references(records: list[dict], references: dict) -> list[str]:
             cited_in = entry.get("cited_in", {})
             if record["id"] not in cited_in:
                 continue
+            source_citation = entry.get("published_citation", entry["citation"])
             number = cited_in[record["id"]]
             if number is None:
-                if reference_core(entry["citation"]) not in reference_norm(section):
+                if reference_core(source_citation) not in reference_norm(section):
                     errors.append(
                         f"{key}: not present in the unnumbered notes of {record['id']}"
                     )
@@ -299,8 +305,8 @@ def check_references(records: list[dict], references: dict) -> list[str]:
             if number not in items:
                 errors.append(f"{key}: {record['id']} has no reference {number}")
             elif not (
-                reference_core(items[number]).startswith(reference_core(entry["citation"]))
-                or reference_core(entry["citation"]).startswith(reference_core(items[number]))
+                reference_core(items[number]).startswith(reference_core(source_citation))
+                or reference_core(source_citation).startswith(reference_core(items[number]))
             ):
                 errors.append(
                     f"{key}: does not match {record['id']} reference {number}: "
@@ -393,10 +399,54 @@ def check_reference_metadata(references: dict, metadata: dict) -> list[str]:
     return errors
 
 
-def check_reference_exports(metadata: dict) -> list[str]:
-    """Check the two generated exports are complete and structurally sound."""
+def check_local_reference_metadata(references: dict, local_metadata: dict) -> list[str]:
+    """Check the local records for entries without a DOI."""
     errors: list[str] = []
-    expected = set(reference_formats.records(metadata))
+    meta = local_metadata.get("_meta", {})
+    entries = reference_formats.records(local_metadata)
+    local_keys = {key for key, entry in references.items() if not reference_doi(entry)}
+    if meta.get("count") != len(entries):
+        errors.append("local reference metadata: count does not match the number of records")
+    if meta.get("source") != "corpus/references.json":
+        errors.append("local reference metadata: source must be corpus/references.json")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(meta.get("prepared", ""))):
+        errors.append("local reference metadata: prepared must be an ISO date")
+    missing = sorted(local_keys - set(entries))
+    extra = sorted(set(entries) - local_keys)
+    if missing:
+        errors.append(f"local reference metadata: missing records {missing}")
+    if extra:
+        errors.append(f"local reference metadata: records for DOI entries {extra}")
+
+    for key in sorted(set(entries) & local_keys):
+        entry = entries[key]
+        citation = references[key]["citation"]
+        if entry.get("doi"):
+            errors.append(f"{key}: local record must not invent a DOI")
+        if entry.get("type") not in reference_formats.BIBTEX_TYPES:
+            errors.append(f"{key}: unknown local record type {entry.get('type')!r}")
+        if not entry.get("title") or reference_norm(entry["title"]) not in reference_norm(citation):
+            errors.append(f"{key}: local title does not match the citation")
+        authors = entry.get("authors")
+        if not isinstance(authors, list) or not authors:
+            errors.append(f"{key}: local record has no authors")
+        else:
+            first = authors[0]
+            family = first.get("family") or first.get("name", "")
+            if not family or reference_norm(family) not in reference_norm(citation):
+                errors.append(f"{key}: first local author is absent from the citation")
+        if str(entry.get("year", "")) not in citation:
+            errors.append(f"{key}: local year is absent from the citation")
+        page = entry.get("pages")
+        if page and reference_norm(str(page)) not in reference_norm(citation):
+            errors.append(f"{key}: local pages do not match the citation")
+    return errors
+
+
+def check_reference_exports(references: dict, metadata: dict, local_metadata: dict) -> list[str]:
+    """Check the two generated exports cover every bibliography entry."""
+    errors: list[str] = []
+    expected = set(reference_formats.all_records(references, metadata, local_metadata))
     csl_path = ROOT / "references.csl.json"
     try:
         csl = json.loads(csl_path.read_text(encoding="utf-8"))
@@ -407,7 +457,7 @@ def check_reference_exports(metadata: dict) -> list[str]:
     else:
         csl_ids = {item.get("id") for item in csl}
         if csl_ids != expected:
-            errors.append("references.csl.json: ids do not match the Crossref snapshot")
+            errors.append("references.csl.json: ids do not match the bibliography")
         for item in csl:
             if not item.get("title") or not item.get("author"):
                 errors.append(f"references.csl.json: incomplete record {item.get('id')}")
@@ -420,7 +470,7 @@ def check_reference_exports(metadata: dict) -> list[str]:
     else:
         keys = re.findall(r"^@\w+\{([^,]+),", bib, flags=re.M)
         if set(keys) != expected:
-            errors.append("references.bib: keys do not match the Crossref snapshot")
+            errors.append("references.bib: keys do not match the bibliography")
         for key in expected:
             block = re.search(r"^@\w+\{" + re.escape(key) + r",.*?^\}", bib, flags=re.M | re.S)
             if not block:
@@ -755,11 +805,13 @@ def main() -> int:
     formulas = load_formulas()
     references = load_references()
     metadata = reference_formats.read_reference_metadata()
+    local_metadata = reference_formats.read_reference_local_metadata()
     errors = (
         check_corpus(records)
         + check_references(records, references)
         + check_reference_metadata(references, metadata)
-        + check_reference_exports(metadata)
+        + check_local_reference_metadata(references, local_metadata)
+        + check_reference_exports(references, metadata, local_metadata)
         + check_formulas(records, formulas)
         + check_math_accessibility(records, formulas)
         + check_generated(records)

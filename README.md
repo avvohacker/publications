@@ -35,7 +35,7 @@ The four proceedings papers cite 78 distinct works. [The bibliography](bibliogra
 
 [`corpus/references.json`](corpus/references.json) is the canonical index. It records the citation text, external links and the reference numbers in each paper. The verifier checks it against every list and, with the official PDFs, against the publisher's numbering and wording.
 
-The 23 entries with a DOI have a committed Crossref snapshot in [`corpus/reference_metadata.json`](corpus/reference_metadata.json), with the source endpoint and retrieval date recorded at the top. The DOI subset is also exported as [`references.bib`](references.bib) and [`references.csl.json`](references.csl.json). These exports are generated from the snapshot; the remaining citations are not in them yet.
+The 23 entries with a DOI have a committed Crossref snapshot in [`corpus/reference_metadata.json`](corpus/reference_metadata.json), with the source endpoint and retrieval date recorded at the top. The 55 entries without a DOI have structured local records in [`corpus/reference_local_metadata.json`](corpus/reference_local_metadata.json), derived from their citations. All 78 works are exported as [`references.bib`](references.bib) and [`references.csl.json`](references.csl.json); the build combines the two metadata files and never calls the network.
 
 ## Canonical corpus
 
@@ -45,6 +45,8 @@ The single source of truth is [`corpus/`](corpus/):
 - [`corpus/text/`](corpus/text/) — the four full-paper bodies in Markdown, with tables as GFM tables, formulas as LaTeX and the two figures as controlled HTML blocks.
 - [`corpus/formulas.json`](corpus/formulas.json) — the formula verification index: publication, display/inline kind, PDF page, LaTeX source, speech fallback and normalized PDF tokens.
 - [`corpus/references.json`](corpus/references.json) — the consolidated bibliography: one entry per cited work, with links and the reference number in each paper.
+- [`corpus/reference_metadata.json`](corpus/reference_metadata.json) — the committed Crossref snapshot for entries with a DOI.
+- [`corpus/reference_local_metadata.json`](corpus/reference_local_metadata.json) — structured local records for the entries without a DOI.
 
 The HTML pages, catalogue, bibliography, BibTeX, CSL-JSON and sitemap are generated from that corpus. Edit the corpus, not the generated files. See [corpus/README.md](corpus/README.md) for the field layout and conventions.
 
@@ -64,14 +66,15 @@ publications/
 ├── boa-merlt.html      # Generated Book of Abstracts 8
 ├── publications.bib    # Generated BibTeX for the 8 publications
 ├── publications.csl.json # Generated CSL-JSON for the 8 publications
-├── references.bib      # Generated BibTeX for the DOI subset
-├── references.csl.json # Generated CSL-JSON for the DOI subset
+├── references.bib      # Generated BibTeX for all 78 works
+├── references.csl.json # Generated CSL-JSON for all 78 works
 ├── sitemap.xml         # Generated sitemap
 ├── corpus/
 │   ├── publications.jsonl
 │   ├── formulas.json   # Formula index for verification
 │   ├── references.json # Consolidated bibliography
 │   ├── reference_metadata.json # Crossref snapshot for DOI entries
+│   ├── reference_local_metadata.json # Local records for non-DOI entries
 │   ├── text/           # Full-paper Markdown with LaTeX formulas
 │   └── README.md
 ├── templates/
@@ -110,11 +113,11 @@ The Crossref snapshot is refreshed separately, never during the build:
 python3 scripts/fetch_reference_metadata.py
 ```
 
-It writes `corpus/reference_metadata.json` with the source endpoint and retrieval date, then the build regenerates `references.bib` and `references.csl.json` from it.
+It writes `corpus/reference_metadata.json` with the source endpoint and retrieval date. The build combines it with `corpus/reference_local_metadata.json` and regenerates `references.bib` and `references.csl.json` from both.
 
 ## Verification
 
-With no PDFs, the verifier checks that every generated file is exactly what the corpus produces, that corpus records are internally consistent, that every display formula has a unique label and a matching entry in `corpus/formulas.json`, that every MathML block carries its TeX annotation and any indexed speech fallback, that every reference is indexed in `corpus/references.json` with the right number in each paper, and that each DOI record in `corpus/reference_metadata.json` still matches its citation and DOI:
+With no PDFs, the verifier checks that every generated file is exactly what the corpus produces, that corpus records are internally consistent, that every display formula has a unique label and a matching entry in `corpus/formulas.json`, that every MathML block carries its TeX annotation and any indexed speech fallback, that every reference is indexed in `corpus/references.json` with the right number in each paper, that each DOI record in `corpus/reference_metadata.json` still matches its citation and DOI, and that the 55 local records match their citations:
 
 ```sh
 python3 scripts/verify_sources.py
@@ -136,7 +139,7 @@ python3 scripts/verify_sources.py \
 - The generated HTML/CSS works without JavaScript or a build step at serve time.
 - Mathematical formulas are authored as LaTeX in the Markdown corpus and converted to native MathML during the build, with a parallel TeX annotation and a hidden screen-reader speech description where needed; no client-side math renderer is loaded.
 - The consolidated bibliography is generated from `corpus/references.json`; each paper page keeps its own published reference list and gains stable `#ref-N` anchors for the bibliography links.
-- The DOI subset has Crossref provenance in `corpus/reference_metadata.json`; `references.bib` and `references.csl.json` are generated from that snapshot, not fetched at build time. The remaining citations are not yet included in those exports.
+- The DOI records have Crossref provenance in `corpus/reference_metadata.json`; the other works have local records in `corpus/reference_local_metadata.json`. `references.bib` and `references.csl.json` cover all 78 works and are generated from those two files, not fetched at build time.
 - Fonts are served via Google Fonts and require an internet connection.
 - Abstract pages reproduce the text published in the Book of Abstracts; proceedings pages reproduce the published full papers. The corpus is pinned to the official PDFs.
 
