@@ -195,6 +195,8 @@ browser check.
   reference is assigned exactly once, its citation core matches the published
   list, citations and links are not duplicated, and every link is well formed
   and appears in at least one paper that cites the work.
+- The default verifier rejects any generated `href` ending in sentence
+  punctuation or an unmatched closing/opening delimiter.
 - The default verifier also checks `corpus/reference_metadata.json`: every DOI
   entry has a Crossref record, the DOI and first author still match the
   citation, the year and title are compatible, and the snapshot declares its

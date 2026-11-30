@@ -117,7 +117,7 @@ It writes `corpus/reference_metadata.json` with the source endpoint and retrieva
 
 ## Verification
 
-With no PDFs, the verifier checks that every generated file is exactly what the corpus produces, that corpus records are internally consistent, that every display formula has a unique label and a matching entry in `corpus/formulas.json`, that every MathML block carries its TeX annotation and any indexed speech fallback, that every reference is indexed in `corpus/references.json` with the right number in each paper, that each DOI record in `corpus/reference_metadata.json` still matches its citation and DOI, and that the 55 local records match their citations:
+With no PDFs, the verifier checks that every generated file is exactly what the corpus produces, that corpus records are internally consistent, that every display formula has a unique label and a matching entry in `corpus/formulas.json`, that every MathML block carries its TeX annotation and any indexed speech fallback, that every reference is indexed in `corpus/references.json` with the right number in each paper, that every generated `href` ends without sentence punctuation or an unmatched delimiter, that each DOI record in `corpus/reference_metadata.json` still matches its citation and DOI, and that the 55 local records match their citations:
 
 ```sh
 python3 scripts/verify_sources.py

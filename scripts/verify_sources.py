@@ -16,8 +16,9 @@ that every formula label and inline LaTeX source matches `corpus/formulas.json`,
 that every MathML block has a TeX annotation and that indexed speech fallbacks
 have both an `alttext` and a valid hidden description reference, that every
 published numbered reference is indexed once in `corpus/references.json` with
-the right citation, and that every DOI record in `corpus/reference_metadata.json`
-still matches its citation.
+the right citation, that every generated href ends without sentence punctuation
+or an unmatched delimiter, and that every DOI record in
+`corpus/reference_metadata.json` still matches its citation.
 
 Full mode also checks the corpus against the official publisher PDFs:
 
@@ -44,6 +45,7 @@ import sys
 import unicodedata
 from difflib import SequenceMatcher
 from html import escape as html_escape, unescape
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -142,6 +144,51 @@ def check_corpus(records: list[dict]) -> list[str]:
     return errors
 
 
+HREF_PUNCTUATION = ".,;:!?"
+HREF_DELIMITERS = (("(", ")"), ("[", "]"), ("{", "}"))
+
+
+class HrefCollector(HTMLParser):
+    """Collect href attributes from generated HTML."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.hrefs: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.hrefs.extend(value for name, value in attrs if name == "href" and value is not None)
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.handle_starttag(tag, attrs)
+
+
+def check_generated_hrefs(output: dict[str, str]) -> list[str]:
+    """Reject hrefs ending in sentence punctuation or an unmatched delimiter."""
+    errors: list[str] = []
+    for name, content in output.items():
+        if not name.endswith(".html"):
+            continue
+        parser = HrefCollector()
+        try:
+            parser.feed(content)
+            parser.close()
+        except Exception as exc:  # HTMLParser is tolerant; keep failures explicit
+            errors.append(f"{name}: cannot parse generated HTML: {exc}")
+            continue
+        for href in parser.hrefs:
+            if not href:
+                continue
+            base = href.rstrip(HREF_PUNCTUATION)
+            if base != href:
+                errors.append(f"{name}: href ends with punctuation: {href}")
+            for opening, closing in HREF_DELIMITERS:
+                if base.endswith(closing) and base.count(closing) > base.count(opening):
+                    errors.append(f"{name}: href ends with unmatched {closing}: {href}")
+                elif base.endswith(opening) and base.count(opening) > base.count(closing):
+                    errors.append(f"{name}: href ends with unmatched {opening}: {href}")
+    return errors
+
+
 def check_generated(records: list[dict]) -> list[str]:
     errors: list[str] = []
     output = build_site.build()
@@ -151,6 +198,7 @@ def check_generated(records: list[dict]) -> list[str]:
             errors.append(f"{name}: generated file missing")
         elif path.read_text(encoding="utf-8") != content:
             errors.append(f"{name}: file does not match corpus")
+    errors.extend(check_generated_hrefs(output))
     if len(records) != 8:
         errors.append(f"corpus must contain 8 publications, found {len(records)}")
     return errors
