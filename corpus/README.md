@@ -167,7 +167,12 @@ The `_meta` object records the local source, preparation date, scope and count.
 
 The local records are checked against their citations: title, first author,
 year and page range must occur in the bibliography text; a local record may not
-invent a DOI. `references.bib` and `references.csl.json` combine the 23 Crossref
+invent a DOI. When a printed citation truncates the author list with "et al."
+or an ellipsis, the local record stores the full list and names its source in
+`author_source`; the verifier rejects a truncated citation without that
+provenance. The three affected records (`bai-2022`, `brown-2020`,
+`casper-2023`) use the full arXiv author lists, also summarized in
+`_meta.author_sources`. `references.bib` and `references.csl.json` combine the 23 Crossref
 records and the 55 local records, so both exports cover all 78 works.
 
 ## Official sources

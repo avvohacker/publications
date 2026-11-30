@@ -201,8 +201,10 @@ browser check.
   source and ISO retrieval date. It checks
   `corpus/reference_local_metadata.json` covers every non-DOI entry, with title,
   first author, year and pages agreeing with the citation and no invented DOI.
-  `references.bib` and `references.csl.json` are generated files, must match
-  the build byte-for-byte, and must contain all 78 works.
+  A citation that truncates its authors with "et al." or an ellipsis must have
+  a full author list with an `author_source` in the local record. The generated
+  exports `references.bib` and `references.csl.json` must match the build
+  byte-for-byte and contain all 78 works.
 - Full-text mode checks the official PDFs and the four proceedings bodies:
   `python3 scripts/verify_sources.py --proceedings … --boa … --full` (requires
   `pypdf`). It must pass; it exits non-zero on any published body sentence that

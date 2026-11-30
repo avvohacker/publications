@@ -35,7 +35,7 @@ The four proceedings papers cite 78 distinct works. [The bibliography](bibliogra
 
 [`corpus/references.json`](corpus/references.json) is the canonical index. It records the citation text, external links and the reference numbers in each paper. The verifier checks it against every list and, with the official PDFs, against the publisher's numbering and wording.
 
-The 23 entries with a DOI have a committed Crossref snapshot in [`corpus/reference_metadata.json`](corpus/reference_metadata.json), with the source endpoint and retrieval date recorded at the top. The 55 entries without a DOI have structured local records in [`corpus/reference_local_metadata.json`](corpus/reference_local_metadata.json), derived from their citations. All 78 works are exported as [`references.bib`](references.bib) and [`references.csl.json`](references.csl.json); the build combines the two metadata files and never calls the network.
+The 23 entries with a DOI have a committed Crossref snapshot in [`corpus/reference_metadata.json`](corpus/reference_metadata.json), with the source endpoint and retrieval date recorded at the top. The 55 entries without a DOI have structured local records in [`corpus/reference_local_metadata.json`](corpus/reference_local_metadata.json), derived from their citations. All 78 works are exported as [`references.bib`](references.bib) and [`references.csl.json`](references.csl.json); the build combines the two metadata files and never calls the network. The three citations that abbreviate their authors with “et al.” or an ellipsis use full arXiv author lists, recorded in the local metadata.
 
 ## Canonical corpus
 

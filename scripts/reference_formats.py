@@ -173,8 +173,15 @@ def reference_bibtex(references: dict, metadata: dict, local_metadata: dict) -> 
         "% Local records were structured from corpus/references.json.",
         "% Generated from corpus/reference_metadata.json and "
         "corpus/reference_local_metadata.json. Do not edit by hand.",
-        "",
     ]
+    author_sources = local_metadata.get("_meta", {}).get("author_sources", {})
+    if author_sources:
+        lines.append(
+            "% Author lists completed from primary sources: "
+            + ", ".join(sorted(author_sources))
+            + "."
+        )
+    lines.append("")
     for key in sorted(entries):
         entry = entries[key]
         kind = BIBTEX_TYPES.get(entry.get("type", ""), "misc")

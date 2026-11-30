@@ -308,43 +308,207 @@
     "author": [
       {
         "family": "Bai",
-        "given": "Y."
+        "given": "Yuntao"
       },
       {
         "family": "Kadavath",
-        "given": "S."
+        "given": "Saurav"
       },
       {
         "family": "Kundu",
-        "given": "S."
+        "given": "Sandipan"
       },
       {
         "family": "Askell",
-        "given": "A."
+        "given": "Amanda"
       },
       {
         "family": "Kernion",
-        "given": "J."
+        "given": "Jackson"
       },
       {
         "family": "Jones",
-        "given": "A."
+        "given": "Andy"
       },
       {
         "family": "Chen",
-        "given": "A."
+        "given": "Anna"
       },
       {
         "family": "Goldie",
-        "given": "A."
+        "given": "Anna"
       },
       {
         "family": "Mirhoseini",
-        "given": "A."
+        "given": "Azalia"
       },
       {
         "family": "McKinnon",
-        "given": "C."
+        "given": "Cameron"
+      },
+      {
+        "family": "Chen",
+        "given": "Carol"
+      },
+      {
+        "family": "Olsson",
+        "given": "Catherine"
+      },
+      {
+        "family": "Olah",
+        "given": "Christopher"
+      },
+      {
+        "family": "Hernandez",
+        "given": "Danny"
+      },
+      {
+        "family": "Drain",
+        "given": "Dawn"
+      },
+      {
+        "family": "Ganguli",
+        "given": "Deep"
+      },
+      {
+        "family": "Li",
+        "given": "Dustin"
+      },
+      {
+        "family": "Tran-Johnson",
+        "given": "Eli"
+      },
+      {
+        "family": "Perez",
+        "given": "Ethan"
+      },
+      {
+        "family": "Kerr",
+        "given": "Jamie"
+      },
+      {
+        "family": "Mueller",
+        "given": "Jared"
+      },
+      {
+        "family": "Ladish",
+        "given": "Jeffrey"
+      },
+      {
+        "family": "Landau",
+        "given": "Joshua"
+      },
+      {
+        "family": "Ndousse",
+        "given": "Kamal"
+      },
+      {
+        "family": "Lukosuite",
+        "given": "Kamile"
+      },
+      {
+        "family": "Lovitt",
+        "given": "Liane"
+      },
+      {
+        "family": "Sellitto",
+        "given": "Michael"
+      },
+      {
+        "family": "Elhage",
+        "given": "Nelson"
+      },
+      {
+        "family": "Schiefer",
+        "given": "Nicholas"
+      },
+      {
+        "family": "Mercado",
+        "given": "Noemi"
+      },
+      {
+        "family": "DasSarma",
+        "given": "Nova"
+      },
+      {
+        "family": "Lasenby",
+        "given": "Robert"
+      },
+      {
+        "family": "Larson",
+        "given": "Robin"
+      },
+      {
+        "family": "Ringer",
+        "given": "Sam"
+      },
+      {
+        "family": "Johnston",
+        "given": "Scott"
+      },
+      {
+        "family": "Kravec",
+        "given": "Shauna"
+      },
+      {
+        "family": "El Showk",
+        "given": "Sheer"
+      },
+      {
+        "family": "Fort",
+        "given": "Stanislav"
+      },
+      {
+        "family": "Lanham",
+        "given": "Tamera"
+      },
+      {
+        "family": "Telleen-Lawton",
+        "given": "Timothy"
+      },
+      {
+        "family": "Conerly",
+        "given": "Tom"
+      },
+      {
+        "family": "Henighan",
+        "given": "Tom"
+      },
+      {
+        "family": "Hume",
+        "given": "Tristan"
+      },
+      {
+        "family": "Bowman",
+        "given": "Samuel R."
+      },
+      {
+        "family": "Hatfield-Dodds",
+        "given": "Zac"
+      },
+      {
+        "family": "Mann",
+        "given": "Ben"
+      },
+      {
+        "family": "Amodei",
+        "given": "Dario"
+      },
+      {
+        "family": "Joseph",
+        "given": "Nicholas"
+      },
+      {
+        "family": "McCandlish",
+        "given": "Sam"
+      },
+      {
+        "family": "Brown",
+        "given": "Tom"
+      },
+      {
+        "family": "Kaplan",
+        "given": "Jared"
       }
     ],
     "container-title": "arXiv",
@@ -569,83 +733,127 @@
     "author": [
       {
         "family": "Brown",
-        "given": "T."
+        "given": "Tom B."
       },
       {
         "family": "Mann",
-        "given": "B."
+        "given": "Benjamin"
       },
       {
         "family": "Ryder",
-        "given": "N."
+        "given": "Nick"
       },
       {
         "family": "Subbiah",
-        "given": "M."
+        "given": "Melanie"
       },
       {
         "family": "Kaplan",
-        "given": "J."
+        "given": "Jared"
       },
       {
         "family": "Dhariwal",
-        "given": "P."
+        "given": "Prafulla"
       },
       {
         "family": "Neelakantan",
-        "given": "A."
+        "given": "Arvind"
       },
       {
         "family": "Shyam",
-        "given": "P."
+        "given": "Pranav"
       },
       {
         "family": "Sastry",
-        "given": "G."
+        "given": "Girish"
       },
       {
         "family": "Askell",
-        "given": "A."
+        "given": "Amanda"
       },
       {
         "family": "Agarwal",
-        "given": "S."
+        "given": "Sandhini"
       },
       {
         "family": "Herbert-Voss",
-        "given": "A."
+        "given": "Ariel"
       },
       {
         "family": "Krueger",
-        "given": "G."
+        "given": "Gretchen"
       },
       {
         "family": "Henighan",
-        "given": "T."
+        "given": "Tom"
       },
       {
         "family": "Child",
-        "given": "R."
+        "given": "Rewon"
       },
       {
         "family": "Ramesh",
-        "given": "A."
+        "given": "Aditya"
       },
       {
         "family": "Ziegler",
-        "given": "D. M."
+        "given": "Daniel M."
       },
       {
         "family": "Wu",
-        "given": "J."
+        "given": "Jeffrey"
       },
       {
         "family": "Winter",
-        "given": "C."
+        "given": "Clemens"
+      },
+      {
+        "family": "Hesse",
+        "given": "Christopher"
+      },
+      {
+        "family": "Chen",
+        "given": "Mark"
+      },
+      {
+        "family": "Sigler",
+        "given": "Eric"
+      },
+      {
+        "family": "Litwin",
+        "given": "Mateusz"
+      },
+      {
+        "family": "Gray",
+        "given": "Scott"
+      },
+      {
+        "family": "Chess",
+        "given": "Benjamin"
+      },
+      {
+        "family": "Clark",
+        "given": "Jack"
+      },
+      {
+        "family": "Berner",
+        "given": "Christopher"
+      },
+      {
+        "family": "McCandlish",
+        "given": "Sam"
+      },
+      {
+        "family": "Radford",
+        "given": "Alec"
+      },
+      {
+        "family": "Sutskever",
+        "given": "Ilya"
       },
       {
         "family": "Amodei",
-        "given": "D."
+        "given": "Dario"
       }
     ],
     "container-title": "Advances in Neural Information Processing Systems 33",
@@ -704,83 +912,131 @@
     "author": [
       {
         "family": "Casper",
-        "given": "S."
+        "given": "Stephen"
       },
       {
         "family": "Davies",
-        "given": "X."
+        "given": "Xander"
       },
       {
         "family": "Shi",
-        "given": "C."
+        "given": "Claudia"
       },
       {
         "family": "Gilbert",
-        "given": "T. K."
+        "given": "Thomas Krendl"
       },
       {
         "family": "Scheurer",
-        "given": "J."
+        "given": "Jérémy"
       },
       {
         "family": "Rando",
-        "given": "J."
+        "given": "Javier"
       },
       {
         "family": "Freedman",
-        "given": "R."
+        "given": "Rachel"
       },
       {
         "family": "Korbak",
-        "given": "T."
+        "given": "Tomasz"
       },
       {
         "family": "Lindner",
-        "given": "D."
+        "given": "David"
       },
       {
         "family": "Freire",
-        "given": "P."
+        "given": "Pedro"
       },
       {
         "family": "Wang",
-        "given": "T."
+        "given": "Tony"
       },
       {
         "family": "Marks",
-        "given": "S."
+        "given": "Samuel"
       },
       {
         "family": "Segerie",
-        "given": "C.-R."
+        "given": "Charbel-Raphaël"
       },
       {
         "family": "Carroll",
-        "given": "M."
+        "given": "Micah"
       },
       {
         "family": "Peng",
-        "given": "A."
+        "given": "Andi"
       },
       {
         "family": "Christoffersen",
-        "given": "P."
+        "given": "Phillip"
       },
       {
         "family": "Damani",
-        "given": "M."
+        "given": "Mehul"
       },
       {
         "family": "Slocum",
-        "given": "S."
+        "given": "Stewart"
       },
       {
         "family": "Anwar",
-        "given": "U."
+        "given": "Usman"
+      },
+      {
+        "family": "Siththaranjan",
+        "given": "Anand"
+      },
+      {
+        "family": "Nadeau",
+        "given": "Max"
+      },
+      {
+        "family": "Michaud",
+        "given": "Eric J."
+      },
+      {
+        "family": "Pfau",
+        "given": "Jacob"
+      },
+      {
+        "family": "Krasheninnikov",
+        "given": "Dmitrii"
+      },
+      {
+        "family": "Chen",
+        "given": "Xin"
+      },
+      {
+        "family": "Langosco",
+        "given": "Lauro"
+      },
+      {
+        "family": "Hase",
+        "given": "Peter"
+      },
+      {
+        "family": "Bıyık",
+        "given": "Erdem"
+      },
+      {
+        "family": "Dragan",
+        "given": "Anca"
+      },
+      {
+        "family": "Krueger",
+        "given": "David"
+      },
+      {
+        "family": "Sadigh",
+        "given": "Dorsa"
       },
       {
         "family": "Hadfield-Menell",
-        "given": "D."
+        "given": "Dylan"
       }
     ],
     "container-title": "arXiv",

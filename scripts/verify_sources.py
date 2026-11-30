@@ -321,6 +321,9 @@ def check_references(records: list[dict], references: dict) -> list[str]:
     return errors
 
 
+TRUNCATED_AUTHOR_RE = re.compile(r"\bet\s+al\b|\u2026|\.\.\.")
+
+
 def reference_doi(entry: dict) -> str | None:
     for link in entry.get("links", []):
         match = re.fullmatch(r"https?://(?:dx\.)?doi\.org/(.+)", link.get("url", ""))
@@ -418,9 +421,23 @@ def check_local_reference_metadata(references: dict, local_metadata: dict) -> li
     if extra:
         errors.append(f"local reference metadata: records for DOI entries {extra}")
 
+    truncated = {
+        key
+        for key, entry in references.items()
+        if key in local_keys and TRUNCATED_AUTHOR_RE.search(entry["citation"])
+    }
+    author_sources = meta.get("author_sources", {})
+    if not isinstance(author_sources, dict):
+        errors.append("local reference metadata: author_sources must be an object")
+        author_sources = {}
+    for key in sorted(truncated - set(author_sources)):
+        errors.append(f"{key}: truncated author list is missing from author_sources")
+
     for key in sorted(set(entries) & local_keys):
         entry = entries[key]
         citation = references[key]["citation"]
+        if key in truncated and not entry.get("author_source"):
+            errors.append(f"{key}: truncated author list needs an author_source")
         if entry.get("doi"):
             errors.append(f"{key}: local record must not invent a DOI")
         if entry.get("type") not in reference_formats.BIBTEX_TYPES:
