@@ -154,9 +154,15 @@ def export_page(entry: dict, citation: str) -> str:
         citation_page_range(citation)
         or entry.get("page")
         or entry.get("pages")
-        or entry.get("article_number")
         or ""
     )
+
+
+def export_article_number(entry: dict, citation: str) -> str:
+    """Use Crossref's article number only when the work has no page range."""
+    if export_page(entry, citation):
+        return ""
+    return str(entry.get("article_number", "") or "")
 
 
 def pages(entry: dict, citation: str) -> str:
@@ -203,6 +209,7 @@ def reference_bibtex(references: dict, metadata: dict, local_metadata: dict) -> 
             ("volume", bibtex_text(entry.get("volume", ""))),
             ("number", bibtex_text(entry.get("issue", ""))),
             ("pages", pages(entry, references[key]["citation"])),
+            ("eid", export_article_number(entry, references[key]["citation"])),
             ("edition", bibtex_text(entry.get("edition", ""))),
             ("version", bibtex_text(entry.get("version", ""))),
             ("publisher", bibtex_text(entry.get("publisher", ""))),
@@ -267,6 +274,9 @@ def reference_csl(references: dict, metadata: dict, local_metadata: dict) -> str
         page = export_page(entry, references[key]["citation"])
         if page:
             item["page"] = page
+        article_number = export_article_number(entry, references[key]["citation"])
+        if article_number:
+            item["number"] = article_number
         if entry.get("edition"):
             item["edition"] = entry["edition"]
         if entry.get("version"):

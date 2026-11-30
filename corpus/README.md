@@ -151,7 +151,9 @@ after every request succeeds, and stores no abstracts or full text. Crossref
 page values are retained as source metadata, but the exports prefer the page
 range printed in the citation: two Crossref records are known to disagree with
 the printed articles (`dwork-2014`, `hevner-2004`). Those differences are listed
-in `_meta.page_discrepancies` and checked by the verifier. The default verifier
+in `_meta.page_discrepancies` and checked by the verifier. Works that have no
+printed page range use Crossref's article number instead: BibTeX exports it as
+`eid` and CSL-JSON as `number`, never as `pages` or `page`. The default verifier
 also checks that every DOI entry has a record, that the DOI and first author
 still match the citation, that the year and title are compatible, and that the
 snapshot declares its Crossref source and retrieval date.

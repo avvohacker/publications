@@ -473,22 +473,28 @@ def check_local_reference_metadata(references: dict, local_metadata: dict) -> li
 def check_reference_exports(references: dict, metadata: dict, local_metadata: dict) -> list[str]:
     """Check the two generated exports cover every bibliography entry."""
     errors: list[str] = []
-    expected = set(reference_formats.all_records(references, metadata, local_metadata))
+    entries = reference_formats.all_records(references, metadata, local_metadata)
+    expected = set(entries)
+    csl_by_id: dict[str, dict] = {}
     csl_path = ROOT / "references.csl.json"
     try:
         csl = json.loads(csl_path.read_text(encoding="utf-8"))
     except FileNotFoundError:
         errors.append("references.csl.json: missing generated export")
+        csl = []
     except json.JSONDecodeError as exc:
         errors.append(f"references.csl.json: invalid JSON: {exc}")
+        csl = []
     else:
-        csl_ids = {item.get("id") for item in csl}
+        csl_by_id = {item.get("id"): item for item in csl}
+        csl_ids = set(csl_by_id)
         if csl_ids != expected:
             errors.append("references.csl.json: ids do not match the bibliography")
         for item in csl:
             if not item.get("title") or not item.get("author"):
                 errors.append(f"references.csl.json: incomplete record {item.get('id')}")
 
+    bib = ""
     bib_path = ROOT / "references.bib"
     try:
         bib = bib_path.read_text(encoding="utf-8")
@@ -506,6 +512,27 @@ def check_reference_exports(references: dict, metadata: dict, local_metadata: di
             for field in ("author", "title", "year"):
                 if f"  {field}" not in block.group(0):
                     errors.append(f"references.bib: {key} has no {field}")
+
+    for key, entry in entries.items():
+        article_number = reference_formats.export_article_number(
+            entry, references[key]["citation"]
+        )
+        if not article_number:
+            continue
+        item = csl_by_id.get(key)
+        if item is not None:
+            if item.get("page"):
+                errors.append(f"{key}: article number exported as a CSL page")
+            if str(item.get("number", "")) != article_number:
+                errors.append(f"{key}: article number missing from the CSL record")
+        block = re.search(
+            r"^@\w+\{" + re.escape(key) + r",.*?^\}", bib, flags=re.M | re.S
+        ) if bib else None
+        if block is not None:
+            if "  eid" not in block.group(0):
+                errors.append(f"{key}: article number missing from the BibTeX record")
+            if "  pages" in block.group(0):
+                errors.append(f"{key}: article number exported as BibTeX pages")
     return errors
 
 

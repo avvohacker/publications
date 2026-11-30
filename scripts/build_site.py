@@ -219,6 +219,40 @@ def reference_class(text: str) -> str:
     return before + after
 
 
+URL_RE = re.compile(r"https?://[^\s<]+")
+URL_TRAILING = ".,;:!?"
+
+
+def trim_url(url: str) -> str:
+    """Keep sentence punctuation outside the generated link."""
+    url = url.rstrip(URL_TRAILING)
+    for opening, closing in (("(", ")"), ("[", "]"), ("{", "}")):
+        while url.endswith(closing) and url.count(opening) < url.count(closing):
+            url = url[:-1]
+    return url
+
+
+def link_urls(text: str) -> str:
+    """Link bare URLs while preserving any punctuation that follows them."""
+    def replace(match: re.Match[str]) -> str:
+        raw = match.group(0)
+        url = trim_url(raw)
+        if not url:
+            return raw
+        return f'<a href="{url}">{url}</a>{raw[len(url):]}'
+
+    return URL_RE.sub(replace, text)
+
+
+def link_list_items(fragment: str) -> str:
+    return re.sub(
+        r"<li>(.*?)</li>",
+        lambda match: "<li>" + link_urls(match.group(1)) + "</li>",
+        fragment,
+        flags=re.DOTALL,
+    )
+
+
 def anchor_references(text: str) -> str:
     """Give each numbered reference a stable anchor for the bibliography page."""
     marker = "<h2>References</h2>"
@@ -237,17 +271,19 @@ def anchor_references(text: str) -> str:
             nonlocal number
             anchor = f'<li id="ref-{number}">'
             number += 1
-            content = re.sub(
-                r"(https?://[^\s<]+)",
-                r'<a href="\1">\1</a>',
-                match.group(1),
-            )
+            content = link_urls(match.group(1))
             return anchor + content + "</li>"
 
         body = re.sub(r"<li>(.*?)</li>", item, body, flags=re.DOTALL)
         return f"<ol{attrs}>{body}</ol>"
 
     after = re.sub(r"<ol\b([^>]*)>(.*?)</ol>", ordered_list, after, flags=re.DOTALL)
+    after = re.sub(
+        r"<ul\b([^>]*)>(.*?)</ul>",
+        lambda match: f"<ul{match.group(1)}>{link_list_items(match.group(2))}</ul>",
+        after,
+        flags=re.DOTALL,
+    )
     return before + after
 
 
