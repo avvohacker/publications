@@ -164,19 +164,23 @@ structured fields needed by BibTeX and CSL-JSON (type, title, authors, editors,
 translators, container, publisher, year, volume, issue, pages, edition, version,
 ISSN/ISBN and language), derived from the printed citation and existing links.
 An `author_source` is added when an author list was completed from a primary
-source. The `_meta` object records the local source, preparation date, scope and
-count.
+source. `citation_title` and `pages_source` record cases where the export
+title or page range comes from the cited version rather than the printed
+citation. The `_meta` object records the local source, preparation date, scope
+and count.
 
 The local records are checked against their citations: title, first author,
-year and page range must occur in the bibliography text; a local record may not
-invent a DOI. When a printed citation truncates the author list with "et al."
+year and page range must occur in the bibliography text unless a documented
+`citation_title` or `pages_source` covers an aligned version; a local record may
+not invent a DOI. When a printed citation truncates the author list with "et al."
 or an ellipsis, the local record stores the full list and names its source in
 `author_source`; the verifier rejects a truncated citation without that
 provenance. The three abbreviated records (`bai-2022`, `brown-2020`, `casper-2023`) use
 the full arXiv author lists. `lee-2024` is a separate case: the citation lists
-the eight authors of arXiv v1, while the cited ICML 2024 version has eleven, so
-its local record uses the PMLR list. All completed lists are summarized in
-`_meta.author_sources`; the published citation text is unchanged. `references.bib` and `references.csl.json` combine the 23 Crossref
+the eight authors of arXiv v1, while the cited ICML 2024 version has eleven,
+a different title and pages 26874–26901, so its local record uses the PMLR
+metadata. All completed lists are summarized in `_meta.author_sources`; the
+published citation text is unchanged. `references.bib` and `references.csl.json` combine the 23 Crossref
 records and the 55 local records, so both exports cover all 78 works.
 
 ## Official sources

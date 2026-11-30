@@ -447,7 +447,8 @@ def check_local_reference_metadata(references: dict, local_metadata: dict) -> li
             errors.append(f"{key}: local record must not invent a DOI")
         if entry.get("type") not in reference_formats.BIBTEX_TYPES:
             errors.append(f"{key}: unknown local record type {entry.get('type')!r}")
-        if not entry.get("title") or reference_norm(entry["title"]) not in reference_norm(citation):
+        citation_title = entry.get("citation_title", entry.get("title"))
+        if not entry.get("title") or not citation_title or reference_norm(citation_title) not in reference_norm(citation):
             errors.append(f"{key}: local title does not match the citation")
         authors = entry.get("authors")
         if not isinstance(authors, list) or not authors:
@@ -460,7 +461,11 @@ def check_local_reference_metadata(references: dict, local_metadata: dict) -> li
         if str(entry.get("year", "")) not in citation:
             errors.append(f"{key}: local year is absent from the citation")
         page = entry.get("pages")
-        if page and reference_norm(str(page)) not in reference_norm(citation):
+        pages_source = entry.get("pages_source")
+        if page and pages_source:
+            if reference_norm(str(page)) not in reference_norm(str(pages_source)):
+                errors.append(f"{key}: local pages do not match pages_source")
+        elif page and reference_norm(str(page)) not in reference_norm(citation):
             errors.append(f"{key}: local pages do not match the citation")
     return errors
 

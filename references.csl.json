@@ -1914,7 +1914,7 @@
   {
     "id": "lee-2024",
     "type": "paper-conference",
-    "title": "RLAIF: Scaling reinforcement learning from human feedback with AI feedback",
+    "title": "RLAIF vs. RLHF: Scaling Reinforcement Learning from Human Feedback with AI Feedback",
     "author": [
       {
         "family": "Lee",
@@ -1969,6 +1969,7 @@
         ]
       ]
     },
+    "page": "26874-26901",
     "URL": "https://arxiv.org/abs/2309.00267",
     "language": "en"
   },

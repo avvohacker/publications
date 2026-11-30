@@ -204,8 +204,11 @@ browser check.
   A citation that truncates its authors with "et al." or an ellipsis must have
   a full author list with an `author_source` in the local record; record the
   same provenance when a list is completed from a primary source without such a
-  marker. The generated exports `references.bib` and `references.csl.json` must
-  match the build byte-for-byte and contain all 78 works.
+  marker. If the export title or page range comes from the cited version rather
+  than the printed citation, record `citation_title`/`pages_source` and leave
+  the citation unchanged. The generated exports `references.bib` and
+  `references.csl.json` must match the build byte-for-byte and contain all 78
+  works.
 - Full-text mode checks the official PDFs and the four proceedings bodies:
   `python3 scripts/verify_sources.py --proceedings … --boa … --full` (requires
   `pypdf`). It must pass; it exits non-zero on any published body sentence that

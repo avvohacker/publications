@@ -1207,7 +1207,7 @@
   },
   "lee-2024": {
     "type": "proceedings-article",
-    "title": "RLAIF: Scaling reinforcement learning from human feedback with AI feedback",
+    "title": "RLAIF vs. RLHF: Scaling Reinforcement Learning from Human Feedback with AI Feedback",
     "authors": [
       {
         "family": "Lee",
@@ -1258,7 +1258,10 @@
     "year": 2024,
     "issued": "2024",
     "language": "en",
-    "author_source": "PMLR 235:26874-26901 (ICML 2024) and arXiv:2309.00267v3, author list retrieved 2026-11-30"
+    "author_source": "PMLR 235:26874-26901 (ICML 2024) and arXiv:2309.00267v3, author list retrieved 2026-11-30",
+    "citation_title": "RLAIF: Scaling reinforcement learning from human feedback with AI feedback",
+    "pages": "26874-26901",
+    "pages_source": "PMLR 235:26874-26901 (ICML 2024)"
   },
   "lehmann-2015": {
     "type": "journal-article",

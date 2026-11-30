@@ -153,6 +153,7 @@ def export_page(entry: dict, citation: str) -> str:
     return (
         citation_page_range(citation)
         or entry.get("page")
+        or entry.get("pages")
         or entry.get("article_number")
         or ""
     )
