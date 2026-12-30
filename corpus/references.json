@@ -1,0 +1,1140 @@
+{
+  "abbott-1988": {
+    "citation": "Abbott, A. (1988). The system of professions: An essay on the division of expert labor. University of Chicago Press.",
+    "cited_in": {
+      "alis": 1,
+      "kcp": 1
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.7208/chicago/9780226189666.001.0001"
+      }
+    ]
+  },
+  "abiri-2025": {
+    "citation": "Abiri, G. (2025). Public constitutional AI. Georgia Law Review, 59(2), 601–670.",
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://digitalcommons.law.uga.edu/glr/vol59/iss2/5/"
+      }
+    ],
+    "cited_in": {
+      "rlcf": 1
+    }
+  },
+  "alexy-2002": {
+    "citation": "Alexy, R. (2002). A theory of constitutional rights. Oxford University Press.",
+    "cited_in": {
+      "alis": 2,
+      "kcp": 2,
+      "merlt": 1
+    },
+    "links": [
+      {
+        "label": "Library catalogue",
+        "url": "https://opac.mku.ac.ke/cgi-bin/koha/opac-detail.pl?biblionumber=73374"
+      }
+    ]
+  },
+  "allega-2025": {
+    "citation": "Allega, D. (2025). The artificial legal intelligence society (ALIS) as an open, multi-sided platform for law-as-computation. In M. Panait, I. Rădulescu, B. Tudorică, C. Popescu, & M. Cătălin Voica (Eds.), Creativity and Innovation in Digital Economy: Book of Abstracts (pp. 136–138). Petroleum-Gas University of Ploiești Publishing House. ISSN: 2971-9798",
+    "cited_in": {
+      "alis": 3,
+      "kcp": 3,
+      "merlt": 2,
+      "rlcf": 2
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://cide25.upg-elearning.ro/wp-content/uploads/2025/11/Abstracts-Book_CIDE2025v4.pdf#page=135"
+      }
+    ],
+    "published_citation": "Allega, D. (2025). The artificial legal intelligence society as an open, multi-sided platform for law-as-computation. In M. Panait, I. Rădulescu, B. Tudorică, C. Popescu, & M. Cătălin Voica (Eds.), Creativity and Innovation in Digital Economy: Book of Abstracts (pp. 136–138). Petroleum-Gas University of Ploiești Publishing House. ISSN: 2971-9798"
+  },
+  "allega-puzio-2025a": {
+    "citation": "Allega, D., & Puzio, G. (2025a). The knowledge commoditization paradox (KCP): Theoretical and practical challenges of AI-driven value extraction in information-intensive organizations. In M. Panait, I. Rădulescu, B. Tudorică, C. Popescu, & M. Cătălin Voica (Eds.), Creativity and Innovation in Digital Economy: Book of Abstracts (pp. 66–68). Petroleum-Gas University of Ploiești Publishing House. ISSN: 2971-9798",
+    "cited_in": {
+      "alis": 4,
+      "kcp": 4,
+      "merlt": 3,
+      "rlcf": 3
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://cide25.upg-elearning.ro/wp-content/uploads/2025/11/Abstracts-Book_CIDE2025v4.pdf#page=66"
+      }
+    ],
+    "published_citation": "Allega, D., & Puzio, G. (2025a). The knowledge commoditization paradox: Theoretical and practical challenges of AI-driven value extraction in information-intensive organizations. In M. Panait, I. Rădulescu, B. Tudorică, C. Popescu, & M. Cătălin Voica (Eds.), Creativity and Innovation in Digital Economy: Book of Abstracts (pp. 66–68). Petroleum-Gas University of Ploiești Publishing House. ISSN: 2971-9798"
+  },
+  "allega-puzio-2025b": {
+    "citation": "Allega, D., & Puzio, G. (2025b). MERL-T: A multi-expert architecture for trustworthy artificial legal intelligence. In M. Panait, I. Rădulescu, B. Tudorică, C. Popescu, & M. Cătălin Voica (Eds.), Creativity and Innovation in Digital Economy: Book of Abstracts (pp. 170–171). Petroleum-Gas University of Ploiești Publishing House. ISSN: 2971-9798",
+    "cited_in": {
+      "alis": 5,
+      "kcp": 5,
+      "merlt": 4,
+      "rlcf": 4
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://cide25.upg-elearning.ro/wp-content/uploads/2025/11/Abstracts-Book_CIDE2025v4.pdf#page=167"
+      }
+    ]
+  },
+  "allega-puzio-2025c": {
+    "citation": "Allega, D., & Puzio, G. (2025c). Reinforcement learning from community feedback (RLCF): A novel framework for artificial intelligence in social science domains. In M. Panait, I. Rădulescu, B. Tudorică, C. Popescu, & M. Cătălin Voica (Eds.), Creativity and Innovation in Digital Economy: Book of Abstracts (pp. 92–94). Petroleum-Gas University of Ploiești Publishing House. ISSN: 2971-9798",
+    "cited_in": {
+      "alis": 6,
+      "kcp": 6,
+      "merlt": 5,
+      "rlcf": 5
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://cide25.upg-elearning.ro/wp-content/uploads/2025/11/Abstracts-Book_CIDE2025v4.pdf#page=91"
+      }
+    ]
+  },
+  "allega-puzio-rizzo-2026-merlt-software": {
+    "citation": "Allega, D., Puzio, G., & Rizzo, G. (2026). *MERL-T* (0.1 alpha) [Software]. GitHub.",
+    "links": [
+      {
+        "label": "Dedicated repository",
+        "url": "https://github.com/ALI-Society/MERL-T"
+      },
+      {
+        "label": "Integrated implementation",
+        "url": "https://github.com/ALI-Society/IT-ALI-System/tree/main/merlt"
+      },
+      {
+        "label": "Empirical traces",
+        "url": "https://github.com/ALI-Society/IT-ALI-System/tree/main/empirical-evidence/merlt"
+      }
+    ],
+    "cited_in": {
+      "alis": 7,
+      "kcp": 7,
+      "merlt": 6,
+      "rlcf": 6
+    }
+  },
+  "allega-puzio-rizzo-2026-merlt": {
+    "citation": "Allega, D., Puzio, G., & Rizzo, G. (2026). MERL-T: A multi-expert architecture for trustworthy artificial legal intelligence. In M. Panait, I. G. Rădulescu, B. Tudorică, C. Popescu, M. C. Voica, & M. Nica (Eds.), Proceedings of the 4th International Conference Creativity and Innovation in Digital Economy (pp. 76–83). Petroleum-Gas University of Ploiești Publishing House. ISBN 978-973-719-956-0.",
+    "cited_in": {
+      "kcp": 8
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://cide25.upg-elearning.ro/wp-content/uploads/2026/03/2025-CIDE-BOOKv8-final-10.03.2026-corect-ed_FINAL-1.pdf#page=77"
+      }
+    ]
+  },
+  "allega-puzio-rizzo-2026-rlcf-software": {
+    "citation": "Allega, D., Puzio, G., & Rizzo, G. (2026). *RLCF* (0.1 alpha) [Software]. GitHub.",
+    "links": [
+      {
+        "label": "Dedicated repository",
+        "url": "https://github.com/ALI-Society/RLCF"
+      },
+      {
+        "label": "Integrated implementation",
+        "url": "https://github.com/ALI-Society/IT-ALI-System/tree/main/merlt/merlt/rlcf"
+      },
+      {
+        "label": "Empirical traces",
+        "url": "https://github.com/ALI-Society/IT-ALI-System/tree/main/empirical-evidence/rlcf"
+      }
+    ],
+    "cited_in": {
+      "alis": 8,
+      "kcp": 9,
+      "merlt": 7,
+      "rlcf": 7
+    }
+  },
+  "anthropic-2024": {
+    "citation": "Anthropic (2024). *Claude 3 model card* (Technical Report).",
+    "cited_in": {
+      "merlt": 8
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://assets.anthropic.com/m/61e7d27f8c8f5919/original/Claude-3-Model-Card.pdf"
+      }
+    ]
+  },
+  "arrow-1962": {
+    "citation": "Arrow, K. J. (1962). Economic welfare and the allocation of resources for invention. In The rate and direction of inventive activity: Economic and social factors (pp. 609–626). Princeton University Press.",
+    "cited_in": {
+      "alis": 9,
+      "kcp": 10
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1515/9781400879762-024"
+      }
+    ]
+  },
+  "ashley-2017": {
+    "citation": "Ashley, K. D. (2017). *Artificial intelligence and legal analytics*. Cambridge University Press.",
+    "cited_in": {
+      "merlt": 9
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://www.cambridge.org/core/books/artificial-intelligence-and-legal-analytics/E7D705EEF392501A1DB180645917E7E0"
+      }
+    ]
+  },
+  "bai-2022": {
+    "citation": "Bai, Y., Kadavath, S., Kundu, S., Askell, A., Kernion, J., Jones, A., Chen, A., Goldie, A., Mirhoseini, A., McKinnon, C., et al. (2022). Constitutional AI: Harmlessness from AI feedback. arXiv preprint arXiv:2212.08073.",
+    "cited_in": {
+      "rlcf": 8
+    },
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2212.08073"
+      }
+    ]
+  },
+  "bakker-2022": {
+    "citation": "Bakker, M., Chadwick, M., Sheahan, H., Tessler, M., Campbell-Gillingham, L., Balaguer, J., McAleese, N., Glaese, A., Aslanides, J., Botvinick, M., & Summerfield, C. (2022). Fine-tuning language models to find agreement among humans with diverse preferences. In Advances in Neural Information Processing Systems, 35 (NeurIPS 2022).",
+    "cited_in": {
+      "rlcf": 9
+    },
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2211.15006"
+      }
+    ]
+  },
+  "barney-1991": {
+    "citation": "Barney, J. (1991). Firm resources and sustained competitive advantage. Journal of Management, 17(1), 99–120.",
+    "cited_in": {
+      "kcp": 11
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1177/014920639101700108"
+      }
+    ]
+  },
+  "bench-capon-2003": {
+    "citation": "Bench-Capon, T., & Sartor, G. (2003). A model of legal reasoning with cases incorporating theories and values. *Artificial Intelligence, 150* (1-2), 97-143.",
+    "cited_in": {
+      "merlt": 10
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0004370203001085"
+      }
+    ],
+    "published_citation": "Bench-Capon, T., & Sartor, G. (2003). A model of legal reasoning with cases. *Artificial Intelligence, 150* (1-2), 97-143."
+  },
+  "bender-2020": {
+    "citation": "Bender, E. M., & Koller, A. (2020). Climbing towards NLU: On meaning, form, and understanding in the age of data. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (pp. 5185–5198).",
+    "cited_in": {
+      "kcp": 12
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.18653/v1/2020.acl-main.463"
+      }
+    ]
+  },
+  "benkler-2006": {
+    "citation": "Benkler, Y. (2006). The wealth of networks: How social production transforms markets and freedom. Yale University Press.",
+    "cited_in": {
+      "alis": 10
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://www.jstor.org/stable/j.ctt1njknw"
+      }
+    ]
+  },
+  "bordes-2013": {
+    "citation": "Bordes, A., Usunier, N., Garcia-Duran, A., Weston, J., & Yakhnenko, O. (2013). Translating embeddings for modeling multi-relational data. In *Advances in Neural Information Processing Systems 26* (pp. 2787–2795).",
+    "cited_in": {
+      "merlt": 11
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2013/file/1cecc7a77928ca8133fa24680a88d2f9-Paper.pdf"
+      }
+    ]
+  },
+  "brown-2020": {
+    "citation": "Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., Neelakantan, A., Shyam, P., Sastry, G., Askell, A., Agarwal, S., Herbert-Voss, A., Krueger, G., Henighan, T., Child, R., Ramesh, A., Ziegler, D. M., Wu, J., Winter, C., … Amodei, D. (2020). Language models are few-shot learners. In *Advances in Neural Information Processing Systems 33* (pp. 1877-1901).",
+    "cited_in": {
+      "merlt": 12
+    },
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2005.14165"
+      }
+    ]
+  },
+  "brynjolfsson-2019": {
+    "citation": "Brynjolfsson, E., Collis, A., & Eggers, F. (2019). Using massive online choice experiments to measure changes in well-being. Proceedings of the National Academy of Sciences, 116(15), 7250–7255.",
+    "cited_in": {
+      "kcp": 13
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1073/pnas.1815663116"
+      }
+    ]
+  },
+  "budescu-chen-2015": {
+    "citation": "Budescu, D. V., & Chen, E. (2015). Identifying expertise to extract the wisdom of crowds. Management Science, 61(2), 267–280.",
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1287/mnsc.2014.1909"
+      }
+    ],
+    "cited_in": {
+      "rlcf": 10
+    }
+  },
+  "casper-2023": {
+    "citation": "Casper, S., Davies, X., Shi, C., Gilbert, T. K., Scheurer, J., Rando, J., Freedman, R., Korbak, T., Lindner, D., Freire, P., Wang, T., Marks, S., Segerie, C.-R., Carroll, M., Peng, A., Christoffersen, P., Damani, M., Slocum, S., Anwar, U.,... Hadfield-Menell, D. (2023). Open problems and fundamental limitations of reinforcement learning from human feedback. arXiv preprint arXiv:2307.15217.",
+    "cited_in": {
+      "rlcf": 11
+    },
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2307.15217"
+      }
+    ]
+  },
+  "castells-2015": {
+    "citation": "Castells, M. (2015). Networks of outrage and hope: Social movements in the Internet age (2nd ed.). Polity Press.",
+    "cited_in": {
+      "alis": 11
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://www.wiley.com/en-gb/shop/general-introductory-political-science/networks-of-outrage-and-hope-social-movements-in-the-internet-age-2nd-edition-p-9780745695792"
+      }
+    ]
+  },
+  "chakraborty-2024": {
+    "citation": "Chakraborty, S., Qiu, J., Yuan, H., Koppel, A., Manocha, D., Huang, F., Bedi, A., & Wang, M. (2024). MaxMin-RLHF: Alignment with diverse human preferences. In Proceedings of the 41st International Conference on Machine Learning (PMLR 235, pp. 6116–6135).",
+    "cited_in": {
+      "kcp": 14,
+      "rlcf": 12
+    },
+    "links": [
+      {
+        "label": "Published proceedings",
+        "url": "https://proceedings.mlr.press/v235/chakraborty24b.html"
+      },
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2402.08925"
+      }
+    ]
+  },
+  "chalkidis-2020": {
+    "citation": "Chalkidis, I., Fergadiotis, M., Malakasiotis, P., Aletras, N., & Androutsopoulos, I. (2020). LEGAL-BERT: The muppets straight out of law school. In *Findings of the Association for Computational Linguistics: EMNLP 2020* (pp. 2898-2904).",
+    "cited_in": {
+      "merlt": 13
+    },
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2010.02559"
+      }
+    ]
+  },
+  "christiano-2017": {
+    "citation": "Christiano, P., Leike, J., Brown, T., Martic, M., Legg, S., & Amodei, D. (2017). Deep reinforcement learning from human preferences. In Advances in Neural Information Processing Systems, 30 (NIPS 2017) (pp. 4299–4307).",
+    "cited_in": {
+      "rlcf": 13
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2017/hash/d5e2c0adad503c91f91df240d0cd4e49-Abstract.html"
+      }
+    ]
+  },
+  "constantinides-2018": {
+    "citation": "Constantinides, P., Henfridsson, O., & Parker, G. G. (2018). Platforms and infrastructures in the digital age. Information Systems Research, 29(2), 381–400.",
+    "cited_in": {
+      "alis": 12
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1287/isre.2018.0794"
+      }
+    ]
+  },
+  "devlin-2019": {
+    "citation": "Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. In Proceedings of the 2019 Conference of NAACL-HLT (pp. 4171–4186).",
+    "cited_in": {
+      "kcp": 15
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.18653/v1/N19-1423"
+      }
+    ]
+  },
+  "durand-2020": {
+    "citation": "Durand, C. (2020). Techno-féodalisme: Critique de l'économie numérique. Zones.",
+    "cited_in": {
+      "alis": 13
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://www.editions-zones.fr/livres/technofeodalisme/"
+      }
+    ]
+  },
+  "dwork-2014": {
+    "citation": "Dwork, C., & Roth, A. (2014). The algorithmic foundations of differential privacy. Foundations and Trends in Theoretical Computer Science, 9(3–4), 211–407.",
+    "cited_in": {
+      "kcp": 16
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1561/0400000042"
+      }
+    ]
+  },
+  "dworkin-1977": {
+    "citation": "Dworkin, R. (1977). The model of rules. In *Taking rights seriously* (pp. 14-45). Harvard University Press.",
+    "cited_in": {
+      "merlt": 14,
+      "alis": 14
+    },
+    "links": [
+      {
+        "label": "Library catalogue",
+        "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000006175790"
+      }
+    ]
+  },
+  "dworkin-1986": {
+    "citation": "Dworkin, R. (1986). Law's empire. Harvard University Press.",
+    "cited_in": {
+      "alis": 15,
+      "kcp": 17,
+      "merlt": 15
+    },
+    "links": [
+      {
+        "label": "Library catalogue",
+        "url": "https://elibrary.african-court.org/Record/2261"
+      }
+    ]
+  },
+  "eaton-2015": {
+    "citation": "Eaton, B., Elaluf-Calderwood, S., Sørensen, C., & Yoo, Y. (2015). Distributed tuning of boundary resources: The case of Apple's iOS service system. MIS Quarterly, 39(1), 217–243.",
+    "cited_in": {
+      "alis": 16
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.25300/MISQ/2015/39.1.10"
+      }
+    ]
+  },
+  "eu-ai-act-2024": {
+    "citation": "European Parliament and Council of the European Union. (2024). Regulation (EU) 2024/1689 (Artificial Intelligence Act). Official Journal of the European Union, L, 2024/1689.",
+    "cited_in": {
+      "alis": 17
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"
+      }
+    ]
+  },
+  "eu-hleg-2019": {
+    "citation": "EU’s High-Level Expert Group on Artificial Intelligence. (2019). Ethics guidelines for trustworthy AI. European Commission.",
+    "cited_in": {
+      "merlt": 16
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://digital-strategy.ec.europa.eu/en/library/ethics-guidelines-trustworthy-ai"
+      }
+    ]
+  },
+  "flood-2019": {
+    "citation": "Flood, J. A. (2019). Legal professionals of the future: Their ethos, role and skills. In M. DeStefano & G. Dobrauz-Saldapenna (Eds.), New suits: Appetite for disruption in the legal world. Stämpfli Verlag.",
+    "cited_in": {
+      "alis": 18
+    },
+    "links": [
+      {
+        "label": "Author manuscript",
+        "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3315855"
+      }
+    ]
+  },
+  "floridi-2011": {
+    "citation": "Floridi, L. (2011). The philosophy of information. Oxford University Press.",
+    "cited_in": {
+      "kcp": 18
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://academic.oup.com/book/32518"
+      }
+    ]
+  },
+  "geva-2019": {
+    "citation": "Geva, M., Goldberg, Y., & Berant, J. (2019). Are we modeling the task or the annotator? An investigation of annotator bias in natural language understanding datasets. In proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP) (pp. 1161–1166).",
+    "cited_in": {
+      "rlcf": 14
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.18653/v1/D19-1107"
+      }
+    ]
+  },
+  "hamilton-2017": {
+    "citation": "Hamilton, W. L., Ying, R., & Leskovec, J. (2017). Inductive representation learning on large graphs. In *Advances in Neural Information Processing Systems 30* (pp. 1024-1034).",
+    "cited_in": {
+      "merlt": 17
+    },
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/1706.02216"
+      }
+    ]
+  },
+  "hanninen-2018": {
+    "citation": "Hänninen, M., Rusanen, O., & Paavola, L. (2018). Creating the foundation for a functioning internal platform. In A. Smedlund, A. Lindblom, & L. Mitronen (Eds.), Collaborative value co-creation in the platform economy (pp. 147–165). Springer.",
+    "cited_in": {
+      "alis": 19
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1007/978-981-10-8956-5_8"
+      }
+    ]
+  },
+  "hart-1961": {
+    "citation": "Hart, H. L. A. (1961). The concept of law. Oxford University Press.",
+    "cited_in": {
+      "alis": 20,
+      "kcp": 19,
+      "merlt": 18
+    },
+    "links": [
+      {
+        "label": "Library catalogue",
+        "url": "https://catalogue.bnf.fr/ark%3A/12148/cb330386120"
+      }
+    ]
+  },
+  "hevner-2004": {
+    "citation": "Hevner, A. R., March, S. T., Park, J., & Ram, S. (2004). Design science in information systems research. MIS Quarterly, 28(1), 75–105.",
+    "cited_in": {
+      "alis": 21
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.2307/25148625"
+      }
+    ]
+  },
+  "hildebrandt-2018": {
+    "citation": "Hildebrandt, M. (2018). Law as computation in the era of artificial legal intelligence: Speaking law to the power of statistics. University of Toronto Law Journal, 68(S1), 12–35.",
+    "cited_in": {
+      "alis": 22,
+      "kcp": 20
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.3138/utlj.2017-0044"
+      }
+    ]
+  },
+  "holmes-1897": {
+    "citation": "Holmes, O. W. (1897). The path of the law. *Harvard Law Review, 10* (8), 457-478.",
+    "cited_in": {
+      "merlt": 19
+    },
+    "links": [
+      {
+        "label": "Text",
+        "url": "https://www.gutenberg.org/files/2373/2373-h/2373-h.htm"
+      }
+    ]
+  },
+  "huang-2024": {
+    "citation": "Huang, S., Siddarth, D., Lovitt, L., Liao, T. I., Durmus, E., Tamkin, A., & Ganguli, D. (2024). Collective constitutional AI: Aligning a language model with public input. Proceedings of the 2024 ACM Conference on Fairness, Accountability, and Transparency, 1395–1417.",
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1145/3630106.3658979"
+      }
+    ],
+    "cited_in": {
+      "rlcf": 15
+    }
+  },
+  "jacobs-1991": {
+    "citation": "Jacobs, R. A., Jordan, M. I., Nowlan, S. J., & Hinton, G. E. (1991). Adaptive mixtures of local experts. *Neural Computation, 3* (1), 79-87.",
+    "cited_in": {
+      "merlt": 20
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://www.cs.toronto.edu/~fritz/absps/jjnh91.pdf"
+      }
+    ]
+  },
+  "kahneman-klein-2009": {
+    "citation": "Kahneman, D., & Klein, G. (2009). Conditions for intuitive expertise: A failure to disagree. American Psychologist, 64(6), 515–526.",
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1037/a0016755"
+      }
+    ],
+    "cited_in": {
+      "rlcf": 16
+    }
+  },
+  "katsh-2017": {
+    "citation": "Katsh, E., & Rabinovich-Einy, O. (2017). Digital justice: Technology and the Internet of disputes. Oxford University Press.",
+    "cited_in": {
+      "alis": 23
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1093/acprof:oso/9780190464585.001.0001"
+      }
+    ]
+  },
+  "katz-1985": {
+    "citation": "Katz, M. L., & Shapiro, C. (1985). Network externalities, competition, and compatibility. American Economic Review, 75(3), 424–440.",
+    "cited_in": {
+      "kcp": 21
+    },
+    "links": [
+      {
+        "label": "Bibliographic record",
+        "url": "https://econpapers.repec.org/article/aeaaecrev/v_3a75_3ay_3a1985_3ai_3a3_3ap_3a424-40.htm"
+      }
+    ]
+  },
+  "katz-2024": {
+    "citation": "Katz, D. M., Bommarito, M. J., Gao, S., & Arredondo, P. (2024). GPT-4 passes the bar exam. Philosophical Transactions of the Royal Society A, 382(2270), 20230254.",
+    "cited_in": {
+      "alis": 24
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1098/rsta.2023.0254"
+      }
+    ]
+  },
+  "kelsen-1960": {
+    "citation": "Kelsen, H. (1967). *Pure theory of law* (M. Knight, Trans.). University of California Press.",
+    "published_citation": "Kelsen, H. (1960). *Pure theory of law*. University of California Press.",
+    "cited_in": {
+      "merlt": 21
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://www.ucpress.edu/books/pure-theory-of-law/hardcover"
+      }
+    ]
+  },
+  "kipf-2017": {
+    "citation": "Kipf, T. N., & Welling, M. (2017). Semi-supervised classification with graph convolutional networks. In *5th International Conference on Learning Representations*.",
+    "cited_in": {
+      "merlt": 22
+    },
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/1609.02907"
+      }
+    ]
+  },
+  "kretschmer-2022": {
+    "citation": "Kretschmer, T., Leiponen, A., Schilling, M. A., & Vasudeva, G. (2022). Platform ecosystems as meta-organizations: Implications for platform strategies. Strategic Management Journal, 43(3), 405–424.",
+    "cited_in": {
+      "alis": 25
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1002/smj.3250"
+      }
+    ]
+  },
+  "lee-2024": {
+    "citation": "Lee, H., Phatale, S., Mansoor, H., Mesnard, T., Ferret, J., Lu, K. R., Bishop, C., Hall, E., Carbune, V., Rastogi, A., & Prakash, S. (2024). RLAIF vs. RLHF: Scaling reinforcement learning from human feedback with AI feedback. In Proceedings of the 41st International Conference on Machine Learning (PMLR 235, pp. 26874–26901).",
+    "cited_in": {
+      "rlcf": 17
+    },
+    "links": [
+      {
+        "label": "Published proceedings",
+        "url": "https://proceedings.mlr.press/v235/lee24t.html"
+      },
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2309.00267"
+      }
+    ]
+  },
+  "lehmann-2015": {
+    "citation": "Lehmann, J., Isele, R., Jakob, M., Jentzsch, A., Kontokostas, D., Mendes, P. N., Hellmann, S., Morsey, M., van Kleef, P., Auer, S., & Bizer, C. (2015). DBpedia – A large-scale, multilingual knowledge base extracted from Wikipedia. *Semantic Web Journal, 6* (2), 167-195.",
+    "cited_in": {
+      "merlt": 23
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://www.semantic-web-journal.net/system/files/swj499.pdf"
+      }
+    ]
+  },
+  "lewis-2020": {
+    "citation": "Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. In *Advances in Neural Information Processing Systems 33* (pp. 9459-9474).",
+    "cited_in": {
+      "merlt": 24
+    },
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2005.11401"
+      }
+    ]
+  },
+  "luhmann-1993": {
+    "citation": "Luhmann, N. (1993). Das Recht der Gesellschaft. Suhrkamp.",
+    "cited_in": {
+      "alis": 26
+    },
+    "links": [
+      {
+        "label": "Library catalogue",
+        "url": "https://katalog.bibliothek.kit.edu/bib/96224"
+      }
+    ]
+  },
+  "mikolov-2013": {
+    "citation": "Mikolov, T., Sutskever, I., Chen, K., Corrado, G. S., & Dean, J. (2013). Distributed representations of words and phrases and their compositionality. In Advances in Neural Information Processing Systems, 26 (pp. 3111–3119).",
+    "cited_in": {
+      "kcp": 22
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://proceedings.neurips.cc/paper/2013/hash/9aa42b31882ec039965f3c4923ce901b-Abstract.html"
+      }
+    ]
+  },
+  "nonaka-1995": {
+    "citation": "Nonaka, I., & Takeuchi, H. (1995). The knowledge-creating company: How Japanese companies create the dynamics of innovation. Oxford University Press.",
+    "cited_in": {
+      "kcp": 23
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://academic.oup.com/book/52097"
+      }
+    ]
+  },
+  "noordegraaf-2015": {
+    "citation": "Noordegraaf, M. (2015). Hybrid professionalism and beyond: (New) forms of public professionalism in changing organizational and societal contexts. Journal of Professions and Organization, 2(2), 187–206.",
+    "cited_in": {
+      "alis": 27
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1093/jpo/jov002"
+      }
+    ]
+  },
+  "ouyang-2022": {
+    "citation": "Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C. L., Mishkin, P., Zhang, C., Agarwal, S., Slama, K., Ray, A., et al. (2022). Training language models to follow instructions with human feedback. Advances in Neural Information Processing Systems, 35, 27730–27744.",
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2203.02155"
+      }
+    ],
+    "cited_in": {
+      "rlcf": 18
+    }
+  },
+  "pachidi-2021": {
+    "citation": "Pachidi, S., Berends, H., Faraj, S., & Huysman, M. (2021). Make way for the algorithms: Symbolic actions and change in a regime of knowing. Organization Science, 32(1), 18–41.",
+    "cited_in": {
+      "kcp": 24
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1287/orsc.2020.1377"
+      }
+    ]
+  },
+  "parker-2016": {
+    "citation": "Parker, G. G., Van Alstyne, M. W., & Choudary, S. P. (2016). Platform revolution: How networked markets are transforming the economy — and how to make them work for you. W. W. Norton & Company.",
+    "cited_in": {
+      "alis": 28,
+      "kcp": 25
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://wwnorton.co.uk/books/9780393249132-platform-revolution"
+      }
+    ]
+  },
+  "pasquale-2015": {
+    "citation": "Pasquale, F. (2015). The black box society: The secret algorithms that control money and information. Harvard University Press.",
+    "cited_in": {
+      "alis": 29,
+      "kcp": 26
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.4159/harvard.9780674736061"
+      }
+    ]
+  },
+  "pennington-2014": {
+    "citation": "Pennington, J., Socher, R., & Manning, C. D. (2014). GloVe: Global vectors for word representation. In Proceedings of EMNLP 2014 (pp. 1532–1543).",
+    "cited_in": {
+      "kcp": 27
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.3115/v1/D14-1162"
+      }
+    ]
+  },
+  "polanyi-1966": {
+    "citation": "Polanyi, M. (1966). The tacit dimension. Doubleday.",
+    "cited_in": {
+      "kcp": 28
+    },
+    "links": [
+      {
+        "label": "Bibliographic record",
+        "url": "https://casbs.stanford.edu/tacit-dimension"
+      }
+    ]
+  },
+  "prelec-2017": {
+    "citation": "Prelec, D., Seung, H. S., & McCoy, J. (2017). A solution to the single-question crowd wisdom problem. Nature, 541, 532–535.",
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1038/nature21054"
+      }
+    ],
+    "cited_in": {
+      "rlcf": 19
+    }
+  },
+  "remus-2017": {
+    "citation": "Remus, D., & Levy, F. (2017). Can robots be lawyers? Computers, lawyers, and the practice of law. Georgetown Journal of Legal Ethics, 30(3), 501–558.",
+    "cited_in": {
+      "alis": 30
+    },
+    "links": [
+      {
+        "label": "Author manuscript",
+        "url": "https://papers.ssrn.com/sol3/Papers.cfm?abstract_id=2701092"
+      }
+    ]
+  },
+  "shannon-1948": {
+    "citation": "Shannon, C. E. (1948). A mathematical theory of communication. The Bell System Technical Journal, 27(3), 379–423.",
+    "cited_in": {
+      "kcp": 29
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x"
+      }
+    ]
+  },
+  "shapiro-1999": {
+    "citation": "Shapiro, C., & Varian, H. R. (1999). Information rules: A strategic guide to the network economy. Harvard Business School Press.",
+    "cited_in": {
+      "kcp": 30
+    },
+    "links": [
+      {
+        "label": "Library catalogue",
+        "url": "https://wellcomecollection.org/works/a96xgz6f"
+      }
+    ]
+  },
+  "shazeer-2017": {
+    "citation": "Shazeer, N., Mirhoseini, A., Maziarz, K., Davis, A., Le, Q., Hinton, G., & Dean, J. (2017). Outrageously large neural networks: The sparsely-gated mixture-of-experts layer. In *5th International Conference on Learning Representations*.",
+    "cited_in": {
+      "merlt": 25
+    },
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/1701.06538"
+      }
+    ]
+  },
+  "sorensen-2024": {
+    "citation": "Sorensen, T., Moore, J., Fisher, J., Gordon, M. L., Mireshghallah, N., Rytting, C. M., Ye, A., Jiang, L., Lu, X., Dziri, N., Althoff, T., & Choi, Y. (2024). Position: A roadmap to pluralistic alignment. In Proceedings of the 41st International Conference on Machine Learning (PMLR 235, pp. 46280–46302).",
+    "cited_in": {
+      "rlcf": 20
+    },
+    "links": [
+      {
+        "label": "Published proceedings",
+        "url": "https://proceedings.mlr.press/v235/sorensen24a.html"
+      },
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2402.05070"
+      }
+    ]
+  },
+  "srnicek-2017": {
+    "citation": "Srnicek, N. (2017). Platform capitalism. Polity Press.",
+    "cited_in": {
+      "alis": 31,
+      "kcp": 31
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://www.wiley.com/en-gb/shop/general-philosophy/platform-capitalism-p-9781509504909"
+      }
+    ]
+  },
+  "stiennon-2020": {
+    "citation": "Stiennon, N., Ouyang, L., Wu, J., Ziegler, D. M., Lowe, R., Voss, C., Radford, A., Amodei, D., & Christiano, P. (2020). Learning to summarize from human feedback. In Advances in Neural Information Processing Systems, 33 (NeurIPS 2020) (pp. 3008–3021).",
+    "cited_in": {
+      "rlcf": 21
+    },
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2009.01325"
+      }
+    ]
+  },
+  "stiglitz-2000": {
+    "citation": "Stiglitz, J. E. (2000). The contributions of the economics of information to twentieth century economics. The Quarterly Journal of Economics, 115(4), 1441–1478.",
+    "cited_in": {
+      "kcp": 32
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1162/003355300555015"
+      }
+    ]
+  },
+  "sundararajan-2016": {
+    "citation": "Sundararajan, A. (2016). The sharing economy: The end of employment and the rise of crowd-based capitalism. MIT Press.",
+    "cited_in": {
+      "alis": 32
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://www.jstor.org/stable/j.ctt1c2cqh3"
+      }
+    ]
+  },
+  "surden-2014": {
+    "citation": "Surden, H. (2014). Machine learning and law. Washington Law Review, 89(1), 87–115.",
+    "cited_in": {
+      "alis": 33
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://digitalcommons.law.uw.edu/wlr/vol89/iss1/5"
+      }
+    ]
+  },
+  "susskind-2015": {
+    "citation": "Susskind, R., & Susskind, D. (2015). The future of the professions: How technology will transform the work of human experts. Oxford University Press.",
+    "cited_in": {
+      "kcp": 33
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://academic.oup.com/book/40589"
+      }
+    ]
+  },
+  "susskind-2017": {
+    "citation": "Susskind, R. (2017). Tomorrow's lawyers: An introduction to your future (2nd ed.). Oxford University Press.",
+    "cited_in": {
+      "alis": 34
+    },
+    "links": [
+      {
+        "label": "Library catalogue",
+        "url": "https://ci.nii.ac.jp/ncid/BB24916958"
+      }
+    ]
+  },
+  "tilson-2013": {
+    "citation": "Tilson, D., Sørensen, C., & Lyytinen, K. (2013). Platform complexity: Lessons from the music industry. Proceedings of the 46th Hawaii International Conference on System Sciences (HICSS), 4625–4634. IEEE.",
+    "cited_in": {
+      "alis": 35
+    },
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1109/HICSS.2013.449"
+      }
+    ]
+  },
+  "varoufakis-2023": {
+    "citation": "Varoufakis, Y. (2023). Technofeudalism: What killed capitalism. Bodley Head.",
+    "cited_in": {
+      "alis": 36,
+      "kcp": 34
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://www.penguin.co.uk/books/451795/technofeudalism-by-varoufakis-yanis/9781529194609"
+      }
+    ]
+  },
+  "vaswani-2017": {
+    "citation": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. In Advances in Neural Information Processing Systems, 30 (pp. 5998–6008).",
+    "cited_in": {
+      "kcp": 35
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html"
+      }
+    ]
+  },
+  "wang-2024": {
+    "citation": "Wang, H., Xiong, W., Xie, T., Zhao, H., & Zhang, T. (2024). Interpretable preferences via multi-objective reward modeling and mixture-of-experts. In Findings of the Association for Computational Linguistics: EMNLP 2024 (pp. 10582–10592).",
+    "cited_in": {
+      "rlcf": 22
+    },
+    "links": [
+      {
+        "label": "Published proceedings",
+        "url": "https://aclanthology.org/2024.findings-emnlp.620/"
+      },
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2406.12845"
+      }
+    ]
+  },
+  "welinder-2010": {
+    "citation": "Welinder, P., Branson, S., Perona, P., & Belongie, S. J. (2010). The multidimensional wisdom of crowds. Advances in Neural Information Processing Systems, 23, 2424–2432.",
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2010/hash/0f9cafd014db7a619ddb4276af0d692c-Abstract.html"
+      }
+    ],
+    "cited_in": {
+      "rlcf": 23
+    }
+  },
+  "xiao-2024": {
+    "citation": "Xiao, J., Li, Z., Xie, X., Getzen, E., Fang, C., Long, Q., & Su, W. J. (2024). On the algorithmic bias of aligning large language models with RLHF: Preference collapse and matching regularization. arXiv preprint arXiv:2405.16455.",
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2405.16455"
+      }
+    ],
+    "cited_in": {
+      "rlcf": 24
+    }
+  },
+  "yu-2024": {
+    "citation": "Yu, T., Yao, Y., Zhang, H., He, T., Han, Y., Cui, G., Hu, J., Liu, Z., Zheng, H.-T., Sun, M., & Chua, T.S. (2024). RLHF-V: Towards trustworthy MLLMs via behavior alignment from fine-grained correctional human feedback. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2024).",
+    "cited_in": {
+      "rlcf": 25
+    },
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2312.00849"
+      }
+    ]
+  },
+  "zuboff-2019": {
+    "citation": "Zuboff, S. (2019). The age of surveillance capitalism: The fight for a human future at the new frontier of power. PublicAffairs.",
+    "cited_in": {
+      "alis": 37,
+      "kcp": 36
+    },
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://www.hachettebookgroup.com/titles/shoshana-zuboff/the-age-of-surveillance-capitalism/9781610395694/?lens=publicaffairs"
+      }
+    ]
+  }
+}

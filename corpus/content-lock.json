@@ -1,0 +1,10 @@
+{
+  "corpus/publications.jsonl": "f39262952a90613b72e49a00fab6493c02a88d8d9581cf39d7a974d97f642f3b",
+  "corpus/formulas.json": "cff390ccf8ebf84c4d86fa658bfd29dbf3754246961220d7e144db0a9f35fd87",
+  "corpus/references.json": "f9cdccc57848703f5550d446d05a0f3fd0ee03d51a2103adf3c4222fe02f298f",
+  "corpus/text/alis.md": "0bc53c2a1462a577444df6fcc9de5d9496c880e39d903e8f966f05a7f25b82c4",
+  "corpus/text/merlt.md": "832e8438b6e2b453eb18642a6846e0572a0105c3a7c4305aedafc97223e0218f",
+  "corpus/text/rlcf.md": "eb2323df00991c4498b8a88b28aec778c03ea452630fcc811b863f6048ecc4f1",
+  "corpus/text/kcp.md": "1729fbe51ab3bd15d3bcc2a40d9f1657a61431dca34884118b1818d31722b922",
+  "corpus/text/open-finance.html": "7a471022827be7e58134d83527bda5d5c6558a6ee78060f5a0fa7e4cdc950205"
+}

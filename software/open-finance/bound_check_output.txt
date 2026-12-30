@@ -1,0 +1,7 @@
+Prop 1 bound: max(loss - bound) = -1.4723001839911376e-07 (must be <= 0)
+E[L^B] 0.17200781888070488
+E[L^0] 0.9282092118648565
+Prop 3: E[L_cmp]-E[L^B] (<= 0.25) 0.027029754678080553
+Prop 4, b=0.0: simulated vs eq.(6) (np.float64(0.32285613161866494), np.float64(0.32324809747753513))
+Prop 4, b=0.5: simulated vs eq.(6) (np.float64(0.6256111348338712), np.float64(0.6257286546711958))
+Prop 4, b=0.9: simulated vs eq.(6) (np.float64(0.8675421337320117), np.float64(0.8677131004261243))
